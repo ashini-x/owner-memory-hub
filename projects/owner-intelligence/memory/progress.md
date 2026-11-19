@@ -25,3 +25,5 @@ This is a source-linked checkpoint, not a complete summary of the transcript. Re
 2. Review, edit, and commit this initial project memory baseline to `owner-memory-hub`.
 3. After M4.3 acceptance, scope M4.4 and prepare an implementation brief for Owner approval before handoff to ChatGPT Software Engineer.
 4. Keep the 200,000-token conversation budget and planned M4.6 `O(N)` context replicator constraints in view during M4.4–M4.5 planning.
+
+<!-- M4.3 stale-preview test marker: external GitHub edit made after Owner preview on 2026-11-19. -->
