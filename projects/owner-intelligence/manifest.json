@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "projectId": "6d0bf6d4-59a2-4df2-9389-6d04100d8d84",
+  "displayName": "Owner Gemini Intelligence",
+  "projectRoot": "projects/owner-intelligence",
+  "sourceRepositories": [
+    {"fullName": "ashini-x/parmar-ai", "role": "application-source", "description": "Owner Intelligence implementation repository; source code is not copied into this hub."}
+  ],
+  "memory": {
+    "activeFiles": [
+      "projects/owner-intelligence/memory/project-memory.md",
+      "projects/owner-intelligence/memory/progress.md",
+      "projects/owner-intelligence/memory/decisions.md"
+    ]
+  },
+  "workstreams": []
+}

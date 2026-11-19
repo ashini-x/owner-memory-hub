@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "projectId": "6d0bf6d4-59a2-4df2-9389-6d04100d8d84",
+  "slug": "owner-intelligence",
+  "displayName": "Owner Gemini Intelligence",
+  "projectRoot": "projects/owner-intelligence",
+  "manifestPath": "projects/owner-intelligence/manifest.json"
+}
