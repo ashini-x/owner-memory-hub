@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brvin.in/schemas/owner-memory/project-manifest.v1.schema.json",
+  "title": "Owner Memory Project Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "displayName", "projectRoot", "sourceRepositories", "memory", "workstreams"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "projectId": {"type": "string", "format": "uuid"},
+    "displayName": {"type": "string", "minLength": 1, "maxLength": 120},
+    "projectRoot": {"type": "string", "minLength": 1, "maxLength": 180},
+    "sourceRepositories": {"type": "array", "maxItems": 20, "items": {"type": "object", "additionalProperties": false, "required": ["fullName", "role"], "properties": {"fullName": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"}, "role": {"type": "string", "maxLength": 80}, "description": {"type": "string", "maxLength": 300}}}},
+    "memory": {"$ref": "#/$defs/memory"},
+    "workstreams": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/workstreamRef"}}
+  },
+  "$defs": {
+    "memory": {"type": "object", "additionalProperties": false, "required": ["activeFiles"], "properties": {"activeFiles": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "maxLength": 240}}}},
+    "workstreamRef": {"type": "object", "additionalProperties": false, "required": ["workstreamId", "slug", "displayName", "manifestPath"], "properties": {"workstreamId": {"type": "string", "format": "uuid"}, "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"}, "displayName": {"type": "string", "maxLength": 120}, "manifestPath": {"type": "string", "maxLength": 240}}}
+  }
+}

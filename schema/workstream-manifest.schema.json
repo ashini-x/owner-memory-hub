@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brvin.in/schemas/owner-memory/workstream-manifest.v1.schema.json",
+  "title": "Owner Memory Workstream Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "workstreamId", "slug", "displayName", "memory", "features"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "projectId": {"type": "string", "format": "uuid"},
+    "workstreamId": {"type": "string", "format": "uuid"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+    "displayName": {"type": "string", "maxLength": 120},
+    "memory": {"$ref": "project-manifest.schema.json#/$defs/memory"},
+    "features": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/featureRef"}}
+  },
+  "$defs": {
+    "featureRef": {"type": "object", "additionalProperties": false, "required": ["featureId", "slug", "displayName", "manifestPath"], "properties": {"featureId": {"type": "string", "format": "uuid"}, "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"}, "displayName": {"type": "string", "maxLength": 120}, "manifestPath": {"type": "string", "maxLength": 240}}}
+  }
+}

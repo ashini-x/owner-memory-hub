@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brvin.in/schemas/owner-memory/project-catalog-entry.v1.schema.json",
+  "title": "Owner Memory Project Catalog Entry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "slug", "displayName", "projectRoot", "manifestPath"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "projectId": {"type": "string", "format": "uuid"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+    "displayName": {"type": "string", "minLength": 1, "maxLength": 120},
+    "projectRoot": {"type": "string", "minLength": 1, "maxLength": 180},
+    "manifestPath": {"type": "string", "minLength": 1, "maxLength": 200}
+  }
+}

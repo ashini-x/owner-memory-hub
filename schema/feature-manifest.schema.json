@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brvin.in/schemas/owner-memory/feature-manifest.v1.schema.json",
+  "title": "Owner Memory Feature Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "workstreamId", "featureId", "slug", "displayName", "memory"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "projectId": {"type": "string", "format": "uuid"},
+    "workstreamId": {"type": "string", "format": "uuid"},
+    "featureId": {"type": "string", "format": "uuid"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+    "displayName": {"type": "string", "maxLength": 120},
+    "memory": {"$ref": "project-manifest.schema.json#/$defs/memory"}
+  }
+}

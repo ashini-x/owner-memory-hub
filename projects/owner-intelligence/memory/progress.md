@@ -47,3 +47,16 @@ This is a source-linked checkpoint, not a complete summary of the transcript. Re
 - **Current Status (Assistant message `f9606d25-ecce-431e-aac0-3cb3771210ec`):** Test result is not yet recorded in the transcript excerpt; the assistant noted it lacks tool, repository, and GitHub runtime access in this session to execute or inspect the test directly.
 - **Open Work:** Record the observed outcome of the stale-preview rejection check, or share conflict-handling code, API payloads/error responses, or test logs if debugging or review is needed.
 <!-- owner-intelligence-gemini-progress-86534fbd-05ce-43c3-ae8b-866758efbe62:end -->
+
+
+---
+
+## M4.3 final closeout and M4.4 bootstrap baseline — 2026-11-19 IST
+
+This section supersedes earlier checkpoint language in this file that described M4.3 as pending or awaiting acceptance. Those earlier lines remain preserved as historical records of when the checkpoint was drafted.
+
+- **M4.3 is complete and accepted.** The Owner confirmed a real stale-preview Conflict followed by an explicit fresh Save and GitHub read-back. The manually authored marker in progress.md survived and generated progress appeared beneath it.
+- Final read-only reconciliation confirmed the active selected-only Owner GitHub App installation; topic/repository/branch/root association; Synced commit b40e46c50ee4e7663f5d2c2dd6ad85725979b656; all five saved files byte-for-byte at the saved commit and current main; and nine settled same-chat reservations totalling 40,496 tokens with zero reserved.
+- **M4.4 is the next milestone.** Its approved design introduces the versioned hub catalog and project/workstream/feature manifests, allowlisted active Markdown loading, immutable per-conversation commit snapshots and visible provenance. No source-code tree belongs in this repository.
+- The existing Owner Intelligence project uses stable project ID 6d0bf6d4-59a2-4df2-9389-6d04100d8d84. The current active files are project-memory.md, progress.md and decisions.md; index.md, session notes and archives are not runtime allowlist entries.
+- The exact 200,000 cumulative-token cap, Owner-only access, Vertex-only inference, D1 authority and M4.3 branch-head Conflict behaviour remain unchanged.
