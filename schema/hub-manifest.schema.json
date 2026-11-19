@@ -8,6 +8,18 @@
   "properties": {
     "schemaVersion": {"const": 1},
     "hubId": {"const": "owner-memory-hub"},
-    "projects": {"type": "array", "maxItems": 100, "items": {"$ref": "project-catalog-entry.schema.json"}}
+    "projects": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["projectId", "catalogPath"],
+        "properties": {
+          "projectId": {"type": "string", "format": "uuid"},
+          "catalogPath": {"type": "string", "pattern": "^catalog/projects/[0-9a-f-]{36}\\.json$"}
+        }
+      }
+    }
   }
 }
