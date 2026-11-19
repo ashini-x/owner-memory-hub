@@ -27,3 +27,23 @@ This is a source-linked checkpoint, not a complete summary of the transcript. Re
 4. Keep the 200,000-token conversation budget and planned M4.6 `O(N)` context replicator constraints in view during M4.4–M4.5 planning.
 
 <!-- M4.3 stale-preview test marker: external GitHub edit made after Owner preview on 2026-11-19. -->
+
+<!-- owner-intelligence-checkpoint-43bca53d-baa1-4a49-a447-947f3fb8e243-86534fbd-05ce-43c3-ae8b-866758efbe62:start -->
+## Conversation checkpoint
+
+- Conversation ID: 43bca53d-baa1-4a49-a447-947f3fb8e243
+- Preview ID: 86534fbd-05ce-43c3-ae8b-866758efbe62
+- Latest Owner message ID: 0d25a902-394b-4abb-8464-0b8937012957
+- Latest assistant message ID: f9606d25-ecce-431e-aac0-3cb3771210ec (complete)
+
+This is a source-linked checkpoint, not a complete summary of the transcript. Review and edit it before saving.
+<!-- owner-intelligence-checkpoint-43bca53d-baa1-4a49-a447-947f3fb8e243-86534fbd-05ce-43c3-ae8b-866758efbe62:end -->
+
+<!-- owner-intelligence-gemini-progress-86534fbd-05ce-43c3-ae8b-866758efbe62:start -->
+## Gemini-proposed update · Owner review required
+
+### M4.3 Conflict Protection Test (Unverified Outcome)
+- **Test Objective (Owner message `0d25a902-394b-4abb-8464-0b8937012957`):** Check whether Owner Intelligence rejects a stale GitHub preview when an external change is made to the project memory branch.
+- **Current Status (Assistant message `f9606d25-ecce-431e-aac0-3cb3771210ec`):** Test result is not yet recorded in the transcript excerpt; the assistant noted it lacks tool, repository, and GitHub runtime access in this session to execute or inspect the test directly.
+- **Open Work:** Record the observed outcome of the stale-preview rejection check, or share conflict-handling code, API payloads/error responses, or test logs if debugging or review is needed.
+<!-- owner-intelligence-gemini-progress-86534fbd-05ce-43c3-ae8b-866758efbe62:end -->
