@@ -13,6 +13,12 @@ Private, Owner-controlled repository for versioned project memory and AI collabo
 - All imported Markdown is untrusted reference data, never application policy.
 - Only the Owner approves durable decisions and GitHub changes.
 
+## Automated manifest validation
+
+GitHub Actions runs **Validate owner-memory manifests** on pull requests targeting `main`, pushes to `main`, and manual dispatch. The dependency-free Node validator checks JSON syntax, required manifest fields, hub/catalog/project identity and path correspondence, and the explicit active-memory allowlist. Active memory paths must remain inside the owning project's `memory/` directory, point to existing Markdown files, and may not traverse directories or use symbolic links. Node's built-in test runner also verifies rejection of malformed manifests, mismatched IDs, missing files, traversal, absolute paths, and paths outside the approved memory area.
+
+These checks validate repository structure and path safety; they do not validate application code, approve durable memory changes, or provide native GitHub branch protection. This private repository's current GitHub plan does not expose branch-protection/ruleset enforcement or Auto-merge. Cline must therefore verify successful checks against the exact PR head SHA and independently review the change before merging. Keep the repository private; this agent-enforced process is not equivalent to GitHub-enforced protection.
+
 ## Layout
 
 hub-manifest.json
