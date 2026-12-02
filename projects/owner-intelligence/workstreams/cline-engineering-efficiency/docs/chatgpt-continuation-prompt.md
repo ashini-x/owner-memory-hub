@@ -33,7 +33,7 @@ At the start of each new conversation, fetch the latest versions from the curren
 10. docs/benchmark-01-personalized-revision.md
 11. docs/chatgpt-continuation-prompt.md
 
-Use exact repository paths under the workstream. The main SHA before the current Founder Council documentation branch was b52fdcece73e567c6aff7a51461881c5e5921668. The branch docs/founder-council-vision-20261202 contains the new Council vision and handoffs; verify whether its PR is open, merged or blocked before relying on it. Never assume the branch is already on main. The latest merged main and current-state.md supersede this prompt.
+Use exact repository paths under the workstream. Founder Council documentation PR #5 is merged. Reviewed PR head: `e16f3eefe2f983a7335395b5015998efdd066ef7`. Merge commit / verified main SHA at the latest recorded checkpoint: `b972811ce823c67222201b06e49c961ae392377b`. Validation workflow run `46826904201` passed. The new vision, skill register, templates, operating model and Cline/ChatGPT handoffs are now on main. Verify the live default-branch head before relying on this checkpoint. The latest merged main and current-state.md supersede this prompt.
 
 ### 2. Current Owner environment and roles
 

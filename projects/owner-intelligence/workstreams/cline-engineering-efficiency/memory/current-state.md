@@ -4,11 +4,11 @@ Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Overall status
 
-**Founder Council vision and documentation are being added. Runtime implementation is not yet complete.**
+**Founder Council vision and documentation are merged. Runtime implementation is not yet complete.**
 
 Phase 0 baseline/discovery and Benchmark 1 are complete. The Owner reports that the Phase 1 cproj correction prompt has already been submitted to Cline and Cline is currently running it. No final report or acceptance evidence has been reviewed yet. Do not interrupt, replace or duplicate that live task.
 
-The Owner has now approved the direction to document and build a two-model AI Founder Council: ChatGPT as Product and Systems Strategist; Cline/GPT-6.2 Astra as Technical Co-Founder/CTO; GitHub as the initial shared discussion room; Owner as final decision-maker. Detailed vision, skill review, templates and Cline handoff documents have been created on branch docs/founder-council-vision-20261202. The documentation PR has not yet been opened or merged as of this snapshot.
+The Owner has approved the two-model AI Founder Council direction: ChatGPT as Product and Systems Strategist; Cline/GPT-6.2 Astra as Technical Co-Founder/CTO; GitHub as the initial shared discussion room; Owner as final decision-maker. The detailed vision, skill review register, discussion templates, operating model and both handoff prompts are merged in owner-memory-hub PR #5. PR #5 head: `e16f3eefe2f983a7335395b5015998efdd066ef7`. Merge/main SHA: `b972811ce823c67222201b06e49c961ae392377b`. The PR validation workflow run `46826904201` completed successfully; its `Validate owner-memory manifests` job `143274111715` passed manifest validation and negative tests. This is documentation and process design only; the Council is not yet operational.
 
 ## Phase status
 
@@ -17,7 +17,7 @@ The Owner has now approved the direction to document and build a two-model AI Fo
 | 0 | Baseline and environment investigation | Complete |
 | 1 | Make cproj open Cline idle; remove automatic startup task | In progress — Owner reports prompt submitted and Cline running; verification pending |
 | 2 | Task-aware context loading and evidence-based delegation | Pending — do not start before Phase 1 acceptance |
-| 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | Vision documented on current docs branch; operational implementation pending |
+| 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | Vision and artefact templates merged on main; operational implementation pending |
 | 4 | Review compatibility and selectively adopt native/external skills | Research register documented; nothing installed; implementation pending |
 | 5 | Cline implementation-to-PR handoff contract | Pending |
 | 6 | ChatGPT independent PR review | Pending |
@@ -25,25 +25,18 @@ The Owner has now approved the direction to document and build a two-model AI Fo
 | 8 | Main-session and aggregate usage observability | Pending |
 | 9 | Medium and large real-world benchmarks | Pending |
 
-## Current documentation change
+## Founder Council documentation merge
 
-- Repository: ashini-x/owner-memory-hub.
-- Verified main before this documentation branch: b52fdcece73e567c6aff7a51461881c5e5921668.
-- Working branch: docs/founder-council-vision-20261202.
-- New documents created on the branch:
-  - docs/founder-council-vision.md
-  - docs/skill-adoption-register.md
-  - docs/council-artifact-templates.md
-  - docs/cline-founder-council-handoff.md
-- Existing workstream documents being updated:
-  - memory/overview.md
-  - memory/current-state.md
-  - memory/decisions.md
-  - docs/roadmap.md
-  - docs/operating-model.md
-  - docs/chatgpt-continuation-prompt.md
-- All changes are documentation-only. No application source, Cline runtime config, global rules, provider/key, launcher, Cloudflare, production binding or secrets have been changed by this documentation task.
-- Do not claim the docs are on main until the PR is reviewed, checks pass and the merge is verified.
+- Repository: `ashini-x/owner-memory-hub`.
+- Documentation PR: [#5](https://github.com/ashini-x/owner-memory-hub/pull/5).
+- Branch: `docs/founder-council-vision-20261202`.
+- Reviewed PR head: `e16f3eefe2f983a7335395b5015998efdd066ef7`.
+- Merge commit and verified latest main SHA at checkpoint: `b972811ce823c67222201b06e49c961ae392377b`.
+- PR #5 changed 10 documentation files (1,550 additions, 651 deletions): Founder Council vision, skill register, discussion templates, Cline handoff, ChatGPT continuation prompt, operating model, roadmap, and three active memory files.
+- PR validation workflow run: https://github.com/ashini-x/owner-memory-hub/actions/runs/46826904201. Job `Validate owner-memory manifests` (#143274111715) completed successfully, including manifest validation and negative tests.
+- Independent content review was performed against the exact PR head. GitHub did not allow a formal approval because the connected account authored the PR; the repository does not expose branch-protection enforcement requiring a second reviewer. The documented agent-enforced process and passing validation were used.
+- All changes were documentation-only. No application source, Cline runtime config, global rules, provider/key, cproj launcher, Cloudflare resource, production binding or secret was changed.
+- The new docs are on `main`, but the Council's runtime workflows and skills have not been installed or activated.
 
 ## Verified environment baseline
 

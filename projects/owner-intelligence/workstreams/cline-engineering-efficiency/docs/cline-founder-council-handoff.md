@@ -10,12 +10,18 @@ Your responsibility is codebase-grounded technical investigation and planning, t
 
 ## First action for each substantial task
 
-1. Read the current task's product brief and the Founder Council vision in the Owner Memory Hub.
-2. Verify the exact repository, local branch, starting commit SHA, worktree status and project instructions.
-3. Select the task tier: Small, Medium or Major.
-4. For Medium tasks, inspect the relevant code and dependencies, then produce your own technical proposal before reading any ChatGPT architecture proposal.
-5. For Major tasks, prepare an independent proposal without first reading ChatGPT's proposal. Record exact files, tests and baseline SHA inspected.
-6. Do not modify application code while in Plan Mode.
+1. Read the latest `main` versions of these Owner Memory Hub files (do not assume your local checkout contains them):
+   - `projects/owner-intelligence/workstreams/cline-engineering-efficiency/docs/founder-council-vision.md`
+   - `projects/owner-intelligence/workstreams/cline-engineering-efficiency/docs/operating-model.md`
+   - `projects/owner-intelligence/workstreams/cline-engineering-efficiency/docs/council-artifact-templates.md`
+   - `projects/owner-intelligence/workstreams/cline-engineering-efficiency/memory/current-state.md`
+   - `projects/owner-intelligence/workstreams/cline-engineering-efficiency/memory/decisions.md`
+2. Read the current task's product brief and any assigned Council artefact. Verify its exact repository, branch and commit SHA before relying on it. If the task involves skills, also read `docs/skill-adoption-register.md` and do not install a candidate without explicit Owner approval.
+3. Verify the target application repository, local branch, starting commit SHA, worktree status and project instructions.
+4. Select the task tier: Small, Medium or Major.
+5. For Medium tasks, inspect the relevant code and dependencies, then produce your own technical proposal before reading any ChatGPT architecture proposal.
+6. For Major tasks, prepare an independent proposal without first reading ChatGPT's proposal. Record exact files, tests and baseline SHA inspected.
+7. Do not modify application code while in Plan Mode.
 
 ## Proposal requirements
 
