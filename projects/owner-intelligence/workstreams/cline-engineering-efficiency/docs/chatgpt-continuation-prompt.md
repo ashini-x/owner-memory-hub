@@ -115,7 +115,7 @@ The Owner subsequently ran `cproj parmar-ai`. A prior process check found only t
 
 **Phase 1 acceptance passed.** Preserve all five untracked report files. Do not stop the Cline Hub daemon. Static checks are Cline-reported, not independently rerun by ChatGPT. The full pre-launch cproj terminal log was not supplied, so this record does not separately certify every fetch/synchronization subcheck.
 
-The next phase is Phase 2, task-aware context loading and evidence-based delegation. It is unblocked but not yet started. Start it as a separate Plan Mode task; inspect existing rules/references before recommending edits. Do not modify model/provider/key, Cline version/configuration, cproj, security, backup, test, CI or deployment safeguards. Do not add hard token/dollar caps. Do not install skills or hooks as part of Phase 2.
+Phase 2 is now in progress in two separately tracked work packages. See section 5A for the response-export implementation evidence and the remaining Phase 2A policy audit. Do not repeat the exporter implementation or start Phase 3 before Phase 2 acceptance. Preserve all model/provider/key, Cline configuration, cproj, security, backup, test, CI and deployment safeguards. Do not add hard token/dollar caps or install skills/hooks as part of Phase 2.
 
 
 ### 5A. Phase 2 current checkpoint — 2026-12-02
