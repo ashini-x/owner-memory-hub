@@ -44,17 +44,18 @@ Rollback information is retained in memory/current-state.md. Preserve the cproj 
 
 ## Phase 2 — Task-aware context and evidence-based delegation
 
-**Status: In progress. Phase 2A implementation audit: PASS. Runtime acceptance: NOT VERIFIED and blocked in current Cloud Shell because isolation preflight failed. Phase 2B response exporter: 29 synthetic tests reported passing and first multi-section live Markdown download received by Owner.**
+**Status: In progress. Phase 2A implementation audit: PASS. Runtime acceptance: NOT VERIFIED (deferred). Phase 2B response exporter: 29 synthetic tests reported passing and first multi-section live Markdown download received by Owner.**
 
 Phase 2 has two separate work packages.
 
 **Phase 2A — task-aware policy:** the Owner approved three changes to `~/.cline/rules/20-autonomous-engineering-workflow.md`: scope/mode-limited lifecycle; provisional task tiers with explicit risk-based escalation; and delegation with inherited authority and main-agent accountability. The supplied read-only audit reports an exact byte-for-byte match to the approved wording and retained diff, all 19 lifecycle steps in order, verified backup/restore evidence, and six untouched control-file hashes. Original SHA-256: `4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951`; live SHA-256: `1142eafcbb9982023d5a53044ff5d09b51ac0638ebffe6d85af7566177142635`. Implementation audit is PASS. ChatGPT reviewed Cline's supplied report rather than independently reading the live Cloud Shell filesystem.
 
-The same-day isolation preflight failed for the current Cloud Shell/Cline launch: the session can access the real home/workspace, Cline settings and credential directories, general command tools, GitHub/Cloudflare connectors and local Docker socket. The existing `cproj` launcher does not sandbox Cline. Network restrictions, brokered provider communication and complete isolated-session telemetry remain unverified. No fixture or acceptance session was created or run. **Do not run the nine-case suite in the current environment.** First obtain and review the specification of an already-approved isolated runner; if none exists, provisioning requires a separate Owner authorization decision.
+The same-day isolation preflight failed for the current Cloud Shell/Cline launch: the session can access the real home/workspace, Cline settings and credential directories, general command tools, GitHub/Cloudflare connectors and local Docker socket. The existing `cproj` launcher does not sandbox Cline. Network restrictions, brokered provider communication and complete isolated-session telemetry remain unverified. No fixture or acceptance session was created or run. **Do not run the nine-case suite in the current environment.** Isolated runner investigation and build are **PARKED**. Reconsider only for a concrete engineering need and with separate Owner authorization.
 
 **Phase 2B — response export:** `$HOME/bin/save-cline-response` is reported installed at mode `0700`, new SHA-256 `99fa36620f08660016bc1e4e15a655e0a9d15bb40eebfb3b6d43cc45e24e73b4`. Cline reports 29 synthetic tests passed. The no-argument selector uses the uniquely latest timezone-aware session-record `updated_at`; tied or invalid activity fails closed. A running session is refused. Detached idle sessions require the Owner to confirm the visible answer by typing `EXPORT`. The Owner has received `latest_response_20261202_160303_IST.md`, a UTF-8 Markdown file of 6,279 bytes and 68 lines containing multiple sections, tables and a fenced code block. This confirms one real multi-section browser download. ChatGPT did not independently compare the file byte-for-byte against the original Cline message artifact.
 
-Keep Phase 2 open. The Phase 2A implementation audit has passed, but runtime acceptance remains blocked until an approved isolated runner satisfies all common safety gates and the required behavioral cases are executed there. Preserve the working exporter; no reimplementation is needed absent a concrete regression. Do not move to Phase 3 prematurely.
+Keep Phase 2 open and preserve the installed rule and exporter. Deferred synthetic acceptance does not block the first Medium Council round or Benchmark 2.
+
 Desired behavior:
 - Read applicable mandatory instructions.
 - Identify the requested outcome, affected components, interfaces and dependency edges.
@@ -80,11 +81,11 @@ Scope:
 - Establish Cline/GPT-6.2 Astra as Technical Co-Founder/CTO.
 - Owner remains CEO/Product Owner and decision authority.
 - Use Small/Medium/Major task tiers.
-- Medium: ChatGPT product brief -> Astra local investigation/proposal -> ChatGPT challenge -> Astra evidence-based response -> Owner acceptance of material design.
+- Medium: ChatGPT product brief → Astra repository-grounded proposal in Plan Mode → ChatGPT independent challenge → Astra evidence-based response → Owner approval of material design → Astra implementation in Act Mode → Astra validation and PR handoff → ChatGPT independent PR review and release coordination.
 - Major: both models prepare independent first proposals from same repository baseline before seeing the other's architecture; then cross-review and resolve material disagreements with evidence.
 - Store proposals, reviews, responses and accepted decisions in separate GitHub artefacts under council/<repository-slug>/<task-id>/.
 - Explicitly transfer exact branches, commit SHAs and file paths between environments.
-- Keep first release semi-manual; no claim of automatic agent-to-agent communication.
+- Exchange versioned GitHub artefacts manually; there is no automatic agent-to-agent communication or shared session.
 - Preserve role-owned documents and avoid concurrent writes.
 
 Acceptance:
@@ -187,10 +188,18 @@ Do not claim provider-billed usage or token savings without matching provider ev
 
 Benchmark 1, Personalized Revision Quiz, PR #439, is complete in docs/benchmark-01-personalized-revision.md.
 
-Benchmark 2: genuine Medium feature using the Council.
+**Next practical priority — Benchmark 2:** The Owner selects a genuine Medium engineering task from an actual product backlog for the first operational Medium Founder Council round (Phase 3). It must be worth delivering without the benchmark; do not invent a feature to collect data.
+
 Benchmark 3: genuine Major/large engineering task using independent proposals and cross-review.
 
-Record task complexity, baseline SHA, model/provider/config, session IDs, duration, main and aggregate telemetry separately, agent activity, changed files, tests, CI, review findings, corrections, PR/merge/deploy evidence and Owner acceptance.
+Record the following evidence for Benchmark 2; mark unavailable fields as unknown:
+
+- **Baseline:** repository, starting SHA, exact task and complexity; Cline version, model, provider, settings and session ID.
+- **Usage:** main-session input, cache-read and output separately; aggregate input, cache-read and output separately. Record reasoning usage where available. Never add cache-read to input or equate Cline-native counters with FreeModel billing.
+- **Work performed:** relevant files read, repeated reads where observable, duration, changed files, and teammate count and assignments only where evidenced.
+- **Quality and delivery:** mandatory tests and exact results; independent review findings and corrections; PR, CI, merge and applicable deployment evidence; Owner acceptance. Record pending outcomes as pending.
+
+Use the same evidence categories for the later large benchmark. Do not claim token savings from unmatched comparisons.
 
 Compare the Council against a simpler workflow where practical. Do not invent token thresholds or claim superiority from one task. Quality-adjusted delivery is the metric.
 

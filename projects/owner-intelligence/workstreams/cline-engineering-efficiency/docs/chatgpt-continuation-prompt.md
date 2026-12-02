@@ -115,7 +115,7 @@ The Owner subsequently ran `cproj parmar-ai`. A prior process check found only t
 
 **Phase 1 acceptance passed.** Preserve all five untracked report files. Do not stop the Cline Hub daemon. Static checks are Cline-reported, not independently rerun by ChatGPT. The full pre-launch cproj terminal log was not supplied, so this record does not separately certify every fetch/synchronization subcheck.
 
-Phase 2 is now in progress in two separately tracked work packages. See section 5A for the response-export implementation evidence and the remaining Phase 2A policy audit. Do not repeat the exporter implementation or start Phase 3 before Phase 2 acceptance. Preserve all model/provider/key, Cline configuration, cproj, security, backup, test, CI and deployment safeguards. Do not add hard token/dollar caps or install skills/hooks as part of Phase 2.
+See section 5A for the Phase 2 evidence. Leave the installed rule and exporter unchanged. Preserve all model/provider/key, Cline configuration, cproj, security, backup, test, CI and deployment safeguards. Do not add hard token/dollar caps or install skills/hooks as part of Phase 2.
 
 
 ### 5A. Phase 2 current checkpoint — 2026-12-02
@@ -124,13 +124,11 @@ Phase 2 is in progress and has two separately tracked work packages. Do not trea
 
 **Phase 2A — task-aware engineering policy:** The Owner approved three wording changes in `~/.cline/rules/20-autonomous-engineering-workflow.md`: limit the lifecycle to Owner-authorized scope and current mode; use provisional Small/Medium/Major tiers with explicit risk-based escalation; and add evidence-based delegation with inherited authority, narrow context, no recursive spawning and main-agent accountability. The supplied read-only audit reports an exact byte-for-byte match to the approved wording and retained installation diff; only lifecycle step 3 changed, all 19 lifecycle steps remain in order, and mandatory specialist reads, testing, independent review, Git/release protections and stop conditions are preserved. Pre-edit original SHA-256: `4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951`; live SHA-256: `1142eafcbb9982023d5a53044ff5d09b51ac0638ebffe6d85af7566177142635`. The retained backup, restore rehearsal, diff and six untouched control hashes were reported verified. **Implementation audit: PASS.** This is based on the supplied Cline audit report; ChatGPT did not independently inspect the live Cloud Shell filesystem.
 
-The Phase 2A runtime preflight then found that the current Cloud Shell/Cline launch is not a safe test environment. The real home/workspace, Cline settings and credential directories, general command tool, GitHub/Cloudflare connectors and Docker socket are accessible. The `cproj` launcher does not sandbox the process. Network egress enforcement, provider brokering and complete isolated-session telemetry are not established. **Do not run any acceptance case in this environment.** No fixture or session was created and no runtime test was run. First identify and review an already-approved isolated runner specification. If none exists, treat provisioning as a separate authorization decision.
+The Phase 2A runtime preflight then found that the current Cloud Shell/Cline launch is not a safe test environment. The real home/workspace, Cline settings and credential directories, general command tool, GitHub/Cloudflare connectors and Docker socket are accessible. The `cproj` launcher does not sandbox the process. Network egress enforcement, provider brokering and complete isolated-session telemetry are not established. **Do not run any acceptance case in this environment.** No fixture or session was created and no runtime test was run. **Runtime behavioral acceptance: NOT VERIFIED (deferred).** Isolated runner investigation and build are **PARKED**. Reconsider only for a concrete engineering need and with separate Owner authorization.
 
 **Phase 2B — permanent response export:** `$HOME/bin/save-cline-response` is reported installed at mode `0700`. Cline reported 29 synthetic tests passing. The old script hash was `d5097c5479e133d50a8293499556a4f6cb7e426a6a61b47a3ad72ca41d44c284`; the repaired script hash is `99fa36620f08660016bc1e4e15a655e0a9d15bb40eebfb3b6d43cc45e24e73b4`. Backup: `/home/thenewtongs/save-cline-response-backup-20261202T102444Z-ND5edd/`. The repaired no-argument selector uses the unique latest timezone-aware session-record `updated_at`; ties or invalid timestamps fail closed, a running session is refused, and a detached idle session requires the Owner's exact `EXPORT` confirmation. Do not use historical idle rows as proof of active agents or successful completion.
 
 The Owner supplied the downloaded file `latest_response_20261202_160303_IST.md`. ChatGPT independently inspected the upload: UTF-8 Markdown, 6,279 bytes, 68 lines, with multiple sections, tables and a fenced code block; uploaded-copy SHA-256 `f23af76a06d59bcc1e0c70ee03e81fe94f34209d299a589c974b9bfdec3fcafd`. The actual browser-delivered file confirms one live multi-section response export. Exact byte-for-byte comparison against the source Cline message artifact was not independently performed by ChatGPT.
-
-**Immediate next action:** read-only audit the Phase 2A live workflow rule, current hash, backup and three untouched rules/three references. Run the already approved Small/Medium/Major and delegation policy fixtures only after verifying the rule. Preserve Phase 2B; do not reimplement it absent a concrete regression. Phase 2 remains open until A is independently verified and behaviorally accepted.
 
 
 
@@ -140,7 +138,7 @@ Use the latest roadmap as authoritative. The sequence is:
 
 - Phase 0: baseline/discovery — complete.
 - Phase 1: idle project launch — **complete**; Owner-observed idle launch and explicit read-only task passed on 2026-12-02.
-- Phase 2: task-aware context and evidence-based delegation — **in progress**; response exporter has 29 reported synthetic passes and one Owner-received multi-section live Markdown download; policy-rule verification and controlled behavior acceptance pending.
+- Phase 2: task-aware context and evidence-based delegation — **in progress**; response exporter has 29 reported synthetic passes and one Owner-received multi-section live Markdown download; policy implementation audit PASS; runtime behavioral acceptance NOT VERIFIED (deferred).
 - Phase 3: dual-model Founder Council, shared GitHub artefacts, independent proposals/challenges and Owner approval gates.
 - Phase 4: skill compatibility review and selective adoption; no external candidates currently installed by this workstream.
 - Phase 5: Cline implementation-to-PR handoff.
@@ -149,7 +147,7 @@ Use the latest roadmap as authoritative. The sequence is:
 - Phase 8: main vs aggregate usage observability.
 - Phase 9: medium and large real-world benchmarks.
 
-Phase 1's idle-start smoke test is accepted. Phase 2 is now in progress; inspect and verify its existing implementation rather than repeating it. The next action is a read-only Phase 2A rule audit and controlled task-tier/delegation fixtures. Preserve the working Phase 2B exporter. Do not mark Phase 2 complete or start Phase 3 until the remaining Phase 2 acceptance gate passes. Do not install skills before the planned compatibility-review phase.
+Phase 2 remains open without blocking the first operational Medium Council round or Benchmark 2. Skill compatibility review remains Phase 4; no installation is authorized.
 
 ### 7. Founder Council artefact rules
 
@@ -157,7 +155,7 @@ Read docs/founder-council-vision.md and docs/council-artifact-templates.md.
 
 Use task tiers:
 - Small: concise plan and implementation.
-- Medium: ChatGPT product brief -> Astra local investigation/proposal -> ChatGPT evidence-based challenge -> Astra response -> Owner accepts material design -> implementation.
+- Medium: ChatGPT product brief → Astra repository-grounded proposal in Plan Mode → ChatGPT independent challenge → Astra evidence-based response → Owner approval of material design → Astra implementation in Act Mode → Astra validation and PR handoff → ChatGPT independent PR review and release coordination.
 - Major: independent ChatGPT and Astra proposals from the same baseline before either sees the other's architecture; cross-review, challenge resolution, final architecture and Owner approval before Act Mode.
 
 Shared Council documents live under:
@@ -222,7 +220,7 @@ After each meaningful phase:
 
 The Owner is a product owner, not a professional programmer. Provide beginner-friendly step-by-step directions and ready-to-paste prompts. Do not ask the Owner to inspect diffs manually. Do not repeat answered questions. Explain exactly what is verified versus assumed.
 
-Start by fetching current main and reading all relevant workstream documents. Report the current phase and any divergence from this prompt. Phase 1 is complete: Cline opened idle after `cproj parmar-ai`, waited for the Owner's harmless read-only instruction, and reported only repository/branch/HEAD/status with no source reads or modifications, commit or push. Preserve the five untracked reports recorded in memory/current-state.md. Phase 2 is in progress. The permanent `save-cline-response` utility now has a reported 29-test synthetic pass and one Owner-received multi-section Markdown download (`latest_response_20261202_160303_IST.md`). Preserve it and do not reimplement absent a concrete regression. The immediate next action is to identify and review an already-approved isolated runner specification, if one exists. Verify enforced filesystem allowlisting and read-only mounts; no real home or application repositories; host socket and remote-connector exclusion; enforced network-egress policy; provider credential brokering; exact global-policy loading; and complete parent/child tool telemetry. Do not create fixtures, launch acceptance sessions or provision a runner until its specification is reviewed and any required Owner authorization is obtained. The current Cloud Shell/Cline launch is explicitly unsuitable. Do not change model/provider/key, Cline configuration, cproj, security/backup/test/CI/deployment safeguards, and do not add hard token/dollar caps.
+Verify current main and report any divergence from this checkpoint. Ask the Owner which genuine Medium engineering task from an actual product backlog is worth delivering independently of benchmarking. Do not choose or invent a feature. Once selected, write the product brief and use the manual, GitHub-mediated sequence in section 7. Follow the Benchmark 2 checklist in `docs/roadmap.md`. Preserve the five untracked reports recorded in `memory/current-state.md`.
 
 ## END OF PROMPT
 
