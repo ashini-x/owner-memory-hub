@@ -1,27 +1,37 @@
-# Decisions — Cline Engineering Efficiency
+# Decisions — Cline Engineering Efficiency and AI Founder Council
 
-This file records Owner-approved decisions and distinguishes them from implementation proposals. A proposal must not be described as completed work.
+This file records Owner-approved directions and distinguishes them from proposals. A proposal must not be described as implemented or accepted without evidence.
 
 ## Owner-approved direction
 
-1. **Primary objective:** Build an intelligent, economical and professionally governed AI-assisted engineering workflow. Reduce unnecessary context and redundant coordination without sacrificing engineering correctness, security, verification or production reliability.
-2. **Role separation:** ChatGPT is the planning/architecture, independent PR-review and release-coordination layer. Cline is the local implementation and validation engineer.
-3. **Project launch behavior:** Selecting a project with cproj should open Cline ready for the Owner's instruction. Project selection alone should not trigger an autonomous engineering discovery task.
-4. **Preserve the current Cline configuration:** Keep GPT-6.2 Astra, Medium reasoning, agentic compaction, the existing FreeModel API key/provider/endpoint and the current autonomous implementation capability.
-5. **Preserve safeguards:** Keep cproj repository identity/origin checks, Git synchronization safeguards, dirty-work and divergence handling, storage guard, backups, required tests, independent review, GitHub CI/branch protections and existing deployment controls.
-6. **Cline's PR boundary:** Cline should complete relevant investigation, implementation, full mandatory local validation, self-review, commit, push, PR creation and a structured handoff. It should not spend routine context on prolonged PR polling, merging or release coordination after handoff.
-7. **ChatGPT's PR/release role:** ChatGPT should independently inspect the PR change set and exact head SHA, inspect required checks/reviews, return specific defects to Cline, and coordinate merge/deployment verification once all gates pass. Owner authorization remains required during initial rollout.
-8. **No artificial caps:** Do not introduce hard token or dollar caps to solve context inefficiency.
-9. **Measurement discipline:** Keep main-session, aggregate, input, cache-read, output and reasoning metrics separate. Do not claim Cline-native counters equal provider billing.
-10. **Benchmark requirement:** Validate the new workflow using genuine medium and large engineering tasks. Judge tokens together with task complexity, engineering quality, review findings, test completeness, CI and deployment success.
+1. **Primary objective:** Build an intelligent, economical and professionally governed AI-assisted engineering workflow. Reduce unnecessary context and coordination without sacrificing correctness, security, verification, maintainability or production reliability.
+2. **Two-model Founder Council:** ChatGPT and Cline should operate as complementary, independent AI co-founders. They must be able to propose, challenge and correct each other's reasoning rather than treating one model's architecture as automatically authoritative.
+3. **ChatGPT role:** Product and Systems Strategist; translates the Owner's vision into product requirements and acceptance criteria; uses available connected GitHub/Cloudflare actions; provides independent technical/system challenge; reviews actual PRs and release evidence; maintains durable memory.
+4. **Cline role:** Technical Co-Founder/CTO using GPT-6.2 Astra; investigates the selected local codebase; proposes codebase-grounded technical architecture in Plan Mode; answers challenges with evidence; implements approved plans in Act Mode; validates, self-reviews and creates PR handoffs.
+5. **Owner authority:** Owner remains the CEO/Product Owner and final authority for material product/architecture decisions, scope changes and production release during rollout.
+6. **Tiered planning:** Small changes use a lightweight plan. Medium features use Astra-first repository-grounded planning followed by ChatGPT challenge. Major architecture/security/data/provider changes use independent first proposals from both models, cross-review, evidence-based resolution and Owner approval before implementation.
+7. **Shared GitHub communication:** GitHub/Owner Memory Hub is the initial shared record for product briefs, independent proposals, challenges, responses, accepted architecture, handoffs and closure. Every handoff names exact file paths, branch and commit SHA. This does not imply shared live sessions, credentials or tools.
+8. **Separate document ownership:** Each model writes to its own proposal/review/response artefact. No concurrent overwrite of the same file. Do not manufacture consensus; use source code, tests, bounded experiments and Owner decisions.
+9. **Manual-first automation:** Start with a controlled semi-manual GitHub-mediated process. Automate safe transitions only after repeated rounds show value; do not introduce an orchestration service or unbounded agent swarm prematurely.
+10. **Curated skills:** Skills should be on-demand specialist procedures. Review upstream code, licence, compatibility, scripts/hooks and overlap before adoption. No external skill bundle is implicitly approved or installed.
+11. **Preserve the current Cline configuration:** Keep Cline 3.0.76, GPT-6.2 Astra, Medium reasoning, agentic compaction and the existing FreeModel API key/provider/endpoint unless the Owner explicitly approves a separate change.
+12. **Preserve safeguards:** Keep cproj repository identity/origin checks, Git synchronization safeguards, dirty-work/divergence handling, storage guard, backups, required tests, independent review, GitHub CI and existing deployment controls.
+13. **Cline's PR boundary:** Cline completes relevant investigation, implementation, full mandatory local validation, self-review, commit, push, PR creation and structured handoff. Routine PR polling, merge and release coordination end at handoff unless a focused correction or explicit task is returned.
+14. **ChatGPT's PR/release role:** ChatGPT independently inspects the PR change set and exact head SHA, required checks/reviews, returns specific defects to Cline and coordinates merge/deployment verification when all gates pass. Owner authorization remains required during rollout.
+15. **No artificial caps:** Do not introduce hard token or dollar caps to solve context inefficiency.
+16. **Measurement discipline:** Keep main-session, aggregate, input, cache-read, output and reasoning metrics separate. Do not claim Cline-native counters equal provider billing.
+17. **Benchmark requirement:** Validate the new workflow with genuine medium and large engineering tasks. Judge usage alongside task complexity, engineering quality, review findings, test completeness, CI, deployment and user acceptance.
 
 ## Proposals awaiting implementation/acceptance evidence
 
-- Phase 1: remove the initial discovery prompt from cproj while preserving all other launcher behavior.
-- Phase 2: make context loading task-aware and reduce redundant teammate spawning.
-- Phase 3: formalize the Cline PR handoff contract in the existing global workflow rule.
-- Phase 4: use ChatGPT as independent PR reviewer through connected GitHub capabilities.
-- Phase 5: use ChatGPT for merge and release coordination, with expected-head-SHA protection and all required gates.
-- Phase 6: extend the existing usage report to surface native aggregate usage separately, if the source metadata supports a safe and non-misleading implementation.
-- Phase 7: complete medium and large benchmarks.
-- No proposal is considered implemented until its own acceptance criteria and evidence are recorded in current-state.md.
+- Phase 1: remove the initial discovery prompt from cproj while preserving all other launcher behavior. Owner reports the prompt is submitted and Cline is running; acceptance not yet verified.
+- Phase 2: make context loading task-aware and delegation evidence-based.
+- Phase 3: implement the documented Founder Council workflow, shared task artefacts, independent proposals/challenges and Owner approval gates.
+- Phase 4: verify Cline 3.0.76 skill discovery; review and selectively adapt appropriate skills.
+- Phase 5: formalize Cline's PR handoff contract in existing workflow rules.
+- Phase 6: use ChatGPT as independent PR reviewer through connected GitHub capabilities.
+- Phase 7: use ChatGPT for merge/release coordination with exact-head-SHA guards and all required gates.
+- Phase 8: extend the existing usage report to surface native aggregate usage separately, if source metadata supports a safe implementation.
+- Phase 9: complete medium and large benchmarks.
+
+A proposal is not implemented until its acceptance criteria and evidence are recorded in memory/current-state.md.
