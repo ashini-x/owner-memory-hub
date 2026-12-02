@@ -20,9 +20,9 @@ Exit evidence: December 2, 2026 startup diagnostic recorded in memory/current-st
 
 ## Phase 1 — Idle project launch
 
-**Status: In progress per Owner report; acceptance evidence pending.**
+**Status: Launcher edit and static verification reported complete; end-to-end idle-start acceptance pending.**
 
-Owner reports that the Phase 1 prompt has been submitted to Cline and Cline is currently running. Do not interrupt, replace or duplicate the active task.
+The Owner supplied Cline's final report on 2026-12-02. Cline reports the one-hunk removal, backup/hash verification, unchanged permissions, successful bash -n, exact prompt-free final invocation and preservation of all preceding cproj logic. The task is no longer reported as running. ChatGPT has not independently rerun the Cloud Shell checks.
 
 Scope: edit only $HOME/bin/cproj; remove only the automatically generated discovery prompt and its "$prompt" argument from the final Cline invocation. Expected launch:
 
@@ -32,17 +32,23 @@ exec cline -i --auto-approve true --thinking medium --compaction agentic
 
 Preserve all cproj safety/sync/environment logic: registry, identity/origin and fetch checks, dirty-work protection, divergence handling, safe fetch/fast-forward, storage guard, NVM/Node, PATH, npm cache and error handling.
 
-Acceptance:
-1. Timestamped backup outside active instruction folders with verified SHA-256.
-2. Exact minimal diff reviewed.
-3. bash -n and executable mode pass.
-4. Exact Cline command verified.
-5. Existing cproj checks/sync still operate.
-6. Cline opens with the same model, Medium, compaction, provider and auto-approval and waits for an explicit task.
-7. A small explicit task runs normally.
-8. Rollback command recorded.
+Reported static acceptance evidence (Cline final report; not independently rerun by ChatGPT):
+1. Backup: /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U.
+2. Original/backup SHA-256: 5624fc11bacfdaa7e6686b009728d882ff771339c245e0e301ec0742f876fccd.
+3. Modified launcher SHA-256: fdd18296e038999b70addacc9bf32a310412f412dd0dd9163814d8c3ebcda75e.
+4. Mode/owner: 0700, thenewtongs:thenewtongs; backup also 0700.
+5. One-hunk diff removed only the prompt assignment and prompt argument; preceding bytes reported unchanged.
+6. bash -n, checksum/byte comparisons, path/no-symlink, executable and exact-command checks reported passing.
+7. Exact invocation: exec cline -i --auto-approve true --thinking medium --compaction agentic.
+8. Rollback: cp --preserve=mode,timestamps -- /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U /home/thenewtongs/bin/cproj.
+9. Cline reports cproj registry, Git, worktree, storage, environment and error-handling logic unchanged.
 
-Do not begin Phase 2 until Phase 1 passes.
+Remaining runtime acceptance:
+- Run cproj parmar-ai once in Cloud Shell and observe normal checks/synchronization.
+- Confirm Cline opens idle with existing model/configuration and waits for the Owner's instruction.
+- Give a harmless explicit read-only task and confirm it executes normally.
+
+Do not begin Phase 2 until this runtime acceptance passes.
 
 ## Phase 2 — Task-aware context and evidence-based delegation
 

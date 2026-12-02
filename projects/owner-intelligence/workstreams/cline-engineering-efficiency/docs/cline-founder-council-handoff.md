@@ -1,6 +1,6 @@
 # Cline Founder Council Handoff — GPT-6.2 Astra
 
-Use this handoff only after the currently running cproj Phase 1 task has completed and its result has been independently checked. Do not interrupt, replace or modify the active Phase 1 task.
+Phase 1's launcher edit is reported complete. Before any later engineering phase, the Owner must complete the cproj idle-start smoke test described in memory/current-state.md. Do not repeat or modify Phase 1 unless that smoke test reveals a concrete defect.
 
 ## Role
 

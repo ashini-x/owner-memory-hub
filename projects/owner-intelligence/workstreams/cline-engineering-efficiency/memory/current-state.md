@@ -4,9 +4,9 @@ Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Overall status
 
-**Founder Council vision and documentation are merged. Runtime implementation is not yet complete.**
+**Founder Council vision and documentation are merged. Phase 1's launcher edit and static verification are complete according to Cline's final report; end-to-end idle-launch acceptance is still pending.**
 
-Phase 0 baseline/discovery and Benchmark 1 are complete. The Owner reports that the Phase 1 cproj correction prompt has already been submitted to Cline and Cline is currently running it. No final report or acceptance evidence has been reviewed yet. Do not interrupt, replace or duplicate that live task.
+Phase 0 baseline/discovery and Benchmark 1 are complete. The Owner supplied Cline's Phase 1 final report on 2026-12-02. It reports a one-hunk change removing only the startup task prompt assignment and the trailing prompt argument, a verified backup/hash, preserved mode, successful shell syntax check and preserved launcher safeguards. Cline did not run cproj parmar-ai end-to-end, so we have not yet observed the new prompt-free launcher open Cline and wait for an explicit instruction. Do not call the full Phase 1 acceptance gate passed until that smoke test and a harmless explicit-task check succeed.
 
 The Owner has approved the two-model AI Founder Council direction: ChatGPT as Product and Systems Strategist; Cline/GPT-6.2 Astra as Technical Co-Founder/CTO; GitHub as the initial shared discussion room; Owner as final decision-maker. The detailed vision, skill review register, discussion templates, operating model and both handoff prompts are merged in owner-memory-hub PR #5. PR #5 head: `e16f3eefe2f983a7335395b5015998efdd066ef7`. Merge/main SHA: `b972811ce823c67222201b06e49c961ae392377b`. The PR validation workflow run `46826904201` completed successfully; its `Validate owner-memory manifests` job `143274111715` passed manifest validation and negative tests. This is documentation and process design only; the Council is not yet operational.
 
@@ -15,8 +15,8 @@ The Owner has approved the two-model AI Founder Council direction: ChatGPT as Pr
 | Phase | Description | Status |
 |---|---|---|
 | 0 | Baseline and environment investigation | Complete |
-| 1 | Make cproj open Cline idle; remove automatic startup task | In progress — Owner reports prompt submitted and Cline running; verification pending |
-| 2 | Task-aware context loading and evidence-based delegation | Pending — do not start before Phase 1 acceptance |
+| 1 | Make cproj open Cline idle; remove automatic startup task | Launcher edit and static checks reported complete; end-to-end idle-start smoke test pending |
+| 2 | Task-aware context loading and evidence-based delegation | Pending — blocked until Phase 1 idle-start smoke test passes |
 | 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | Vision and artefact templates merged on main; operational implementation pending |
 | 4 | Review compatibility and selectively adopt native/external skills | Research register documented; nothing installed; implementation pending |
 | 5 | Cline implementation-to-PR handoff contract | Pending |
@@ -58,6 +58,24 @@ The Owner has approved the two-model AI Founder Council direction: ChatGPT as Pr
 
 These are values from December 2 diagnostics/handoffs. Reconfirm live values before any change.
 
+## Phase 1 — Cline-reported implementation and static verification
+
+Owner supplied the complete Cline final report on 2026-12-02. The following values and checks are reported by Cline; ChatGPT has not independently inspected the Cloud Shell files or rerun these commands.
+
+- Launcher: /home/thenewtongs/bin/cproj.
+- Backup directory: /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U.
+- Original and backup SHA-256: 5624fc11bacfdaa7e6686b009728d882ff771339c245e0e301ec0742f876fccd.
+- Modified launcher SHA-256: fdd18296e038999b70addacc9bf32a310412f412dd0dd9163814d8c3ebcda75e.
+- Mode and ownership preserved: launcher and backup 0700, thenewtongs:thenewtongs.
+- Exact final invocation: exec cline -i --auto-approve true --thinking medium --compaction agentic.
+- Complete diff: one hunk removing the prompt assignment and trailing prompt argument; Cline reports every byte before those lines unchanged.
+- Reported checks: exact regular-file/path/no-symlink checks; executable/mode/owner check; original/backup SHA and byte comparison; bash -n; complete one-hunk diff inspection; Python byte comparison confirming unchanged prefix, exact final invocation and absence of discovery prompt/prompt argument.
+- Cline reports all registry, identity, origin, fetch, dirty-work, divergence, fast-forward, storage, path, authentication, Node/NVM, PATH, npm-cache and error-handling logic remains intact.
+- Rollback command: cp --preserve=mode,timestamps -- /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U /home/thenewtongs/bin/cproj.
+- No verification failed in Cline's report.
+- Scope report: no provider/model/endpoint/key, global rule or application repository changes.
+
+**Acceptance boundary:** Cline did not run cproj parmar-ai end-to-end because it would perform the normal application-repository fetch/sync and open an interactive Cline session. Therefore static implementation verification is reported complete, but the essential behaviour—cproj opens Cline idle and it waits for the Owner's explicit task—remains unobserved. The next operator step is a controlled cproj parmar-ai smoke test, followed by a harmless read-only explicit task to verify normal task execution. Only after those pass may Phase 1 be marked fully accepted and Phase 2 start.
 ## Phase 0 findings
 
 The cproj launcher performs valuable safety checks and synchronization, changes to the selected repository, then launches Cline with an initial discovery prompt. That prompt tells Cline project selection authorizes engineering and to discover architecture/tests/workflows/deployment conditions before the Owner supplies a task.
@@ -112,11 +130,12 @@ No external skill has been installed or approved by this workstream. No global C
 
 ## Immediate next action
 
-1. Let the already-running Phase 1 Cline task finish.
-2. Obtain its complete report; verify backup path/hash, exact launcher diff, bash syntax, executable mode, preserved cproj safeguards and exact invocation.
-3. Confirm that cproj opens Cline idle and that Cline waits for an explicit task.
-4. Record evidence and update Phase 1 status through a reviewed PR.
-5. Only after Phase 1 acceptance, begin Phase 2 task-aware context/delegation policy.
-6. Then operationalise Phase 3 Founder Council using the vision and templates. Verify skill support/adoption in Phase 4 only after the current task is safely closed.
+1. Perform the controlled cproj parmar-ai smoke test in Cloud Shell.
+2. Confirm all normal cproj safety/synchronization output completes and Cline opens using the existing model/configuration without starting repository discovery.
+3. Confirm Cline waits for input, then give it one harmless read-only instruction: Report the current repository, branch and git status only. Do not modify files, commit, push or create a PR.
+4. Confirm that the explicit instruction works and does not trigger an unrelated broad scan.
+5. Send the observed result to ChatGPT. Update Phase 1 to fully accepted through a reviewed documentation PR.
+6. Only after Phase 1 acceptance, start Phase 2 task-aware context/delegation policy.
+7. Then operationalise Phase 3 Founder Council using the vision and templates. Verify skill support/adoption in Phase 4 only after the running environment is safely closed.
 
-Do not ask the Owner to resubmit the running prompt. Do not modify the active Cline session. The workstream must not start multiple Cline tasks that compete for the same environment.
+The Phase 1 implementation prompt has finished according to the supplied final report. Do not change or roll back the launcher unless the smoke test shows a concrete regression; if it fails, stop and diagnose before proceeding.
