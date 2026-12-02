@@ -22,7 +22,7 @@ This file records Owner-approved directions and distinguishes them from proposal
 16. **Measurement discipline:** Keep main-session, aggregate, input, cache-read, output and reasoning metrics separate. Do not claim Cline-native counters equal provider billing.
 17. **Benchmark requirement:** Validate the new workflow with genuine medium and large engineering tasks. Judge usage alongside task complexity, engineering quality, review findings, test completeness, CI, deployment and user acceptance.
 
-## Proposals awaiting implementation/acceptance evidence
+## Implementation and acceptance status
 
 - Phase 1: **Complete**. Cline reported the one-hunk launcher edit and static checks; the Owner then observed `cproj parmar-ai` open Cline idle, with no pre-instruction task. Cline performed only the explicitly requested read-only repository/branch/HEAD/status check and reported no source reads or modifications, commits or pushes. Five untracked reports were present and must be preserved. Detailed static evidence and the limitation about the unshared cproj pre-launch log are recorded in memory/current-state.md.
 - Phase 2: make context loading task-aware and delegation evidence-based.
