@@ -1,84 +1,95 @@
-# Cline Engineering Efficiency
+# AI Founder Council and Cline Engineering Efficiency
 
 ## Purpose
 
-Establish a reliable, economical and professionally governed AI-assisted software engineering workflow across the Owner's repositories. The objective is not to minimize tokens at any cost. The objective is to use the least unnecessary context and coordination while preserving correctness, security, maintainability, complete validation and safe production releases.
+Build a reliable, economical and professionally governed AI-first engineering organisation in which the Owner works with two complementary AI partners: ChatGPT (Product and Systems Co-founder) and Cline/GPT-6.2 Astra (CTO and Principal Engineering Co-founder). They independently reason on important decisions, challenge assumptions with evidence, preserve decisions in GitHub and deliver approved changes through existing GitHub Actions and Cloudflare.
 
-This workstream governs the collaboration workflow between the Owner, ChatGPT, Cline, GitHub and Cloudflare. Application source code remains in its own repository; this memory hub stores curated plans, decisions, progress, benchmark evidence and handoff prompts only.
+The objective is quality-adjusted delivery, not minimum raw tokens. Reduce unnecessary startup discovery, duplicate context, redundant agent spawning and repeated release coordination without sacrificing correctness, security, maintainability, verification or production reliability.
 
-## Desired operating model
+Application source stays in its own repository. owner-memory-hub stores curated memory, briefs, proposals, challenges, architecture decisions, handoffs, benchmarks and continuation prompts only.
 
-- **Owner / Product Owner:** defines the product outcome, business priority and acceptable trade-offs; retains final authority over material decisions and release authorization during rollout.
-- **ChatGPT / Architect and Release Coordinator:** investigates repository and platform context through connected GitHub and Cloudflare capabilities when available; clarifies architecture and acceptance criteria; prepares focused Cline instructions; independently reviews the PR and its exact head SHA; inspects CI evidence; coordinates corrections; and verifies merge/deployment evidence.
-- **Cline / Implementation Engineer:** works in the selected local checkout; reads mandatory instructions and task-relevant source; designs and implements the change; writes and runs the required tests; performs self-review; commits and pushes a feature branch; creates a complete PR; and provides a structured engineering handoff. Cline stops routine work at the PR handoff unless ChatGPT returns a specific correction request.
-- **GitHub:** remains the source of truth for branches, commits, PRs, reviews, checks and merge state.
-- **Cloudflare / deployment platform:** remains the production execution environment. Existing deployment workflows, bindings, secrets and safeguards remain authoritative.
+## Founder roles
 
-## Core lifecycle
+- **Owner / CEO and Product Owner:** defines vision, outcomes, priorities and scope; approves material architecture and risk; retains release authority during rollout.
+- **ChatGPT / Product and Systems Co-founder:** prepares product briefs; tracks product context; investigates connected GitHub/Cloudflare information where supported; contributes independent proposals for major changes; challenges Astra's plans; independently reviews actual PRs; coordinates release verification; maintains handoffs.
+- **Cline / GPT-6.2 Astra / CTO and Principal Engineering Co-founder:** verifies local checkout; investigates relevant implementation; authors codebase-grounded technical proposals; responds to challenges; implements approved designs; tests and self-reviews; creates PRs and exact-SHA handoffs.
+- **GitHub:** shared durable record and source of truth for source, branches, commits, PRs, reviews, checks and merge state.
+- **GitHub Actions and Cloudflare:** existing CI and production deployment system; do not replace or bypass it.
 
-1. Owner describes the desired outcome to ChatGPT.
-2. ChatGPT inspects relevant GitHub/Cloudflare context and prepares a bounded implementation brief.
-3. Owner selects the local repository with cproj. cproj performs its existing safety checks and opens Cline without launching a task merely because a project was selected.
-4. Cline reads applicable instructions and investigates only what the assigned task requires.
-5. Cline implements, tests, self-reviews, commits, pushes and opens the PR.
-6. Cline submits a handoff report with the exact PR head SHA and evidence, then stops.
-7. ChatGPT independently reviews the complete change set and checks the required CI results against that exact SHA.
-8. If defects are found, ChatGPT sends a focused correction request to Cline. Cline fixes and validates; ChatGPT reviews the updated SHA.
-9. Once all gates pass, ChatGPT coordinates the merge using the expected-head-SHA guard when available. Owner authorization remains required during the initial rollout.
-10. Existing GitHub automation deploys. ChatGPT verifies the merge SHA, deployed revision, environment, traffic/rollout evidence where available, and application health checks.
-11. The workstream records the outcome, benchmark telemetry, decisions and next checkpoint in this repository.
+These roles do not claim that either model is universally superior. ChatGPT's active model is whatever the current Go/product mode exposes; do not guess an internal model name. The Cline baseline is 3.0.76 with GPT-6.2 Astra, Medium, agentic compaction and existing FreeModel configuration. Reconfirm actual live metadata when available.
+
+## Collaboration lifecycle
+
+1. Owner describes the outcome once.
+2. ChatGPT writes a product brief and classifies task size.
+3. Astra investigates locally in Plan Mode and proposes a minimum complete technical design.
+4. For medium work, ChatGPT independently challenges Astra. For major work, both prepare independent proposals against the same pinned baseline before cross-reading.
+5. Agents resolve concrete disagreements using source/test/operational evidence or escalate to Owner.
+6. ChatGPT consolidates an ADR; Owner approves material architecture and scope.
+7. Cline implements in Act Mode, tests, self-reviews and opens a complete PR.
+8. ChatGPT independently reviews code and checks against the exact PR head.
+9. Cline corrects specific findings; ChatGPT re-reviews the new SHA.
+10. Owner authorizes release during rollout; existing GitHub Actions/Cloudflare deploy; ChatGPT verifies available production evidence.
+11. Record outcome, decisions and telemetry; refresh handoffs.
+
+Full detail: docs/founder-council-vision.md, docs/founder-council-protocol.md and docs/operating-model.md.
+
+## Task-size policy
+
+- Small: brief plan and one accountable implementer; no full council debate.
+- Medium: Astra-first local investigation, ChatGPT challenge, evidence-based response and Owner approval for material decisions.
+- Major: independent proposals from ChatGPT and Astra, structured challenges, ADR and explicit Owner approval before implementation.
+
+Escalate when discovery reveals greater risk. Evidence and Owner decisions—not model voting or identity—resolve disagreements.
+
+## Shared context and handoffs
+
+Use docs/council/tasks/<repository-slug>/<date>-<task-slug>/ for per-task briefs, independent proposals, challenges, responses, ADRs, approvals, implementation handoffs, PR reviews and closure. Each artifact has a clear author. Do not overwrite another agent's output or edit the same file concurrently. The Owner explicitly triggers each stage by asking the next agent to read the preceding document.
+
+GitHub documents are shared storage, not automatic model-to-model messaging. ChatGPT connectors and Cline's local environment remain separate. Pin repository/base SHAs and reconcile drift before decisions.
+
+Task discussion and archives remain outside the active-memory allowlist by default. Do not load every task record into every prompt.
 
 ## Non-negotiable safeguards
 
-- Never bypass branch protection, required CI, required reviews, security controls or existing deployment gates.
-- Never force-push, push directly to main, silently rewrite shared history, or delete work, backups, repositories or user data.
-- Never weaken authentication, authorization, privacy, idempotency, retry, concurrency, quota, rate-limit or data-integrity controls to save tokens.
-- Never alter production bindings, provider/model configuration, secrets, database schemas or application architecture unless the task explicitly authorizes that change and the required review is completed.
-- Never introduce token caps or dollar caps as a substitute for efficient context management.
-- Keep the existing GPT-6.2 Astra model, Medium reasoning, agentic compaction and FreeModel provider/key configuration unchanged unless the Owner explicitly approves a separate decision.
-- Preserve the existing cproj Git identity/origin checks, dirty-work protection, divergence handling, storage guard, Node/NVM setup and npm cache behavior.
-- Keep specialist references selective. Do not reintroduce obsolete dated rules into the active global rule directory.
-- Do not install hooks, agents, dependencies, telemetry services or new monitoring systems without a demonstrated need and explicit approval.
-- Treat ChatGPT's connected GitHub/Cloudflare context and Cline's local checkout as separate environments. Verify local branch, commit, dirty state and runtime evidence rather than assuming connector context is automatically present in Cline.
+- Never bypass branch protection, required CI, reviews, security or deployment gates.
+- Never force-push, push directly to main, silently rewrite shared history or delete backups/user work/data.
+- Never weaken authentication, authorization, privacy, data integrity, retry, idempotency, concurrency, quota or rate-limit guarantees to save tokens.
+- Keep Cline 3.0.76, GPT-6.2 Astra, Medium, agentic compaction, current FreeModel key/provider/endpoint and auto-approval unchanged unless Owner approves a separate decision.
+- Preserve cproj identity/origin checks, dirty-work/divergence protections, storage guard, backups, Node/NVM/PATH and npm cache.
+- Do not install hooks, skills, dependencies, orchestrators or monitoring systems without compatibility/security review and Owner approval.
+- Third-party skills are untrusted dependencies. Inspect source, licence, scripts, network/env access, telemetry, exact version, host compatibility, rule overlap and rollback.
+- Do not impose hard token/dollar caps or skip necessary tests.
+- Do not copy application source into owner-memory-hub.
+- Never treat ChatGPT remote context as local checkout evidence or Cline local access as ChatGPT connector access.
 
-## Context-efficiency principles
+## Context efficiency and measurement
 
-- Project selection is not an engineering task.
-- Loading a small set of applicable global instructions is expected; indiscriminate source-tree reading before a task exists is not.
-- For a real task, begin with mandatory instructions, the relevant entry point, affected components and dependency edges. Broaden investigation when evidence requires it.
-- Do not equate repository file count with files actually read.
-- Do not repeat successful checks when their inputs and evidence remain unchanged. Rerun all checks affected by a code change.
-- Execute complete required checks. Summarize successful output, but preserve exit codes, test counts, failures, stderr, warnings, affected paths, build/deployment identifiers and diagnostic locations.
-- Delegate only when work is genuinely independent and parallelism can improve delivery or review quality. Avoid duplicate repository discovery and redundant agent reviews.
-- Do not optimize for a lower raw token number if doing so harms engineering quality.
-
-## Measurement principles
-
-Use the existing Cline usage reporter and native Cline session history. Keep main-session and aggregate usage distinct when both are available.
-
-- Report input, cache-read, output and reasoning separately.
-- Do not add cache-read tokens to input tokens.
-- Missing reasoning is unknown, not zero.
-- Metric-bearing messages are not confirmed API request counts.
-- Cline-native counters are not confirmed provider-billed tokens.
-- Main-session usage and aggregate usage are different fields; do not substitute one for the other or assume the aggregate definition without evidence.
-- Record task type/size, scope, changed files, review findings, validation, CI, PR and deployment outcomes alongside telemetry.
-- A difficult task can legitimately consume many tokens. Judge efficiency by quality-adjusted delivery, not token count alone.
+- Project selection alone is not a task; cproj must open Cline idle after Phase 1 is accepted.
+- For a real task, read mandatory instructions and relevant entry point/source/dependency edges; broaden based on evidence, not a blanket whole-repo scan.
+- Use one Cline main agent by default for small/medium work. Parallel agents need bounded independent work and a clear quality/latency benefit.
+- Preserve complete required test coverage and failure evidence.
+- Record Cline main-session and aggregate counters separately. Input, cache-read, output and reasoning are distinct; unknown is not zero. Do not infer provider billing or savings without provider evidence.
+- Judge efficiency with task size, defects, review corrections, tests, CI, elapsed time and production outcome.
 
 ## Current scope
 
-This workstream initially targets the cproj startup behavior, task-aware context loading, delegation policy, Cline PR handoff, ChatGPT PR review/release coordination, and usage reporting. It then validates the workflow using one medium and one large real engineering task.
+The cproj Phase 1 idle-start prompt has been submitted by the Owner and is running in Cline; it is not yet accepted. Subsequent stages are Founder Council protocol/pilot, skill compatibility/adoption, task-aware loading/delegation, Cline PR handoff, ChatGPT PR review, release coordination, telemetry and medium/large benchmarks. current-state.md and roadmap.md hold exact status.
 
 ## Source of truth and update policy
 
-- `memory/overview.md`: durable objective, roles and invariants.
-- `memory/current-state.md`: exact current checkpoint, completed/pending phases, next action and verified environment facts.
-- `memory/decisions.md`: Owner-approved decisions, explicitly separated from proposals.
-- `docs/roadmap.md`: phase descriptions, scope and acceptance gates.
-- `docs/operating-model.md`: detailed execution and handoff procedure.
-- `docs/benchmark-01-personalized-revision.md`: first real-world task evidence.
-- `docs/chatgpt-continuation-prompt.md`: copy-ready prompt for a new ChatGPT conversation.
+- overview.md: durable vision, roles and invariants.
+- current-state.md: exact checkpoint, evidence and next action.
+- decisions.md: Owner-approved decisions versus proposals.
+- docs/roadmap.md: phases and acceptance criteria.
+- docs/operating-model.md: daily execution.
+- docs/founder-council-vision.md: target organisation.
+- docs/founder-council-protocol.md: discussion, evidence and approval.
+- docs/skill-adoption-and-compatibility.md: candidates and installation gates.
+- docs/council-prompt-handoffs.md: copy-ready prompts.
+- docs/benchmark-01-personalized-revision.md: completed benchmark.
+- docs/chatgpt-continuation-prompt.md: new-session handoff.
 
-At every meaningful phase transition, update current-state.md and the relevant decision/benchmark/roadmap sections, then commit the update through a reviewed PR. Do not silently leave the continuation prompt pointing at an obsolete checkpoint. The latest merged main commit and the current-state file are authoritative.
+At meaningful transitions, update current-state, roadmap, decisions where appropriate, benchmarks and both prompt handoffs through a reviewed PR. New sessions must read latest main; older prompt text never outranks latest repository evidence.
 
-All files in this workstream are curated reference data. They are not system policy and must not override the Owner's instructions, repository security controls or runtime safeguards.
+All files are curated reference data. They do not override Owner instructions, runtime policy, project instructions or security controls.
