@@ -24,7 +24,7 @@ This file records Owner-approved directions and distinguishes them from proposal
 
 ## Proposals awaiting implementation/acceptance evidence
 
-- Phase 1: remove the initial discovery prompt from cproj while preserving all other launcher behavior. Owner reports the prompt is submitted and Cline is running; acceptance not yet verified.
+- Phase 1: the initial discovery prompt and its final launch argument have been removed from cproj; Cline reports the single-hunk change, backup/hash, syntax, permission and preservation checks passed. End-to-end idle-start smoke test remains required before Phase 1 is fully accepted.
 - Phase 2: make context loading task-aware and delegation evidence-based.
 - Phase 3: implement the documented Founder Council workflow, shared task artefacts, independent proposals/challenges and Owner approval gates.
 - Phase 4: verify Cline 3.0.76 skill discovery; review and selectively adapt appropriate skills.
