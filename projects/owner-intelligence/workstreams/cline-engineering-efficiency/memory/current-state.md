@@ -4,7 +4,7 @@ Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Overall status
 
-**Founder Council vision and documentation are merged. Phase 1 is complete: Cline's prompt-free idle launch and explicit read-only task were accepted in the Owner's December 2, 2026 Cloud Shell smoke test. Phase 2 is now unblocked and has not yet started.**
+**Founder Council vision and documentation are merged. Phase 1 is complete. Phase 2 is in progress: the response-export utility has passed 29 reported synthetic tests and one Owner-received full Markdown export/download; the task-aware policy's current implementation and controlled acceptance still require independent verification.**
 
 Phase 0 baseline/discovery and Benchmark 1 are complete. Phase 1's implementation and static-verification details, followed by the Owner-observed runtime acceptance evidence, are recorded below. Cline-reported static checks are distinguished from the smoke-test behavior supplied by the Owner; the complete pre-launch cproj terminal log was not supplied.
 
@@ -16,7 +16,7 @@ The Owner has approved the two-model AI Founder Council direction: ChatGPT as Pr
 |---|---|---|
 | 0 | Baseline and environment investigation | Complete |
 | 1 | Make cproj open Cline idle; remove automatic startup task | **Complete** — static checks reported by Cline; Owner-observed idle launch and explicit read-only task passed |
-| 2 | Task-aware context loading and evidence-based delegation | **Unblocked; not started** — next phase |
+| 2 | Task-aware context loading and evidence-based delegation | **In progress** — response exporter live test passed; policy audit and controlled behavior acceptance pending |
 | 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | Vision and artefact templates merged on main; operational implementation pending |
 | 4 | Review compatibility and selectively adopt native/external skills | Research register documented; nothing installed; implementation pending |
 | 5 | Cline implementation-to-PR handoff contract | Pending |
@@ -95,6 +95,54 @@ The Owner ran `cproj parmar-ai` in Cloud Shell on 2026-12-02 after confirming th
 
 **Phase 1 is complete. Phase 2 may now be planned as a separate task.**
 
+## Phase 2 — Implementation checkpoint (2026-12-02)
+
+Phase 2 has two independently reviewable work packages. The phase is **not complete** until both are audited and the policy behavior is validated.
+
+### Phase 2A — Task-aware engineering policy
+
+**Status: implementation not independently verified; acceptance pending.**
+
+The Owner approved three edits to \`~/.cline/rules/20-autonomous-engineering-workflow.md\`:
+1. Restrict the lifecycle to Owner-authorized scope and current mode.
+2. Add provisional Small/Medium/Major investigation depth with mandatory risk-based escalation.
+3. Add evidence-based delegation with inherited authority, narrow context, no recursive delegation, and main-agent accountability.
+
+The revised Proposal A specified expected pre-edit SHA-256 \`4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951\`. However, the response-export repair report did not provide a current rule hash, exact live diff, backup, or policy fixture evidence. It states that no rule was edited during that repair; this does not establish whether the earlier Phase 2A implementation exists. Do not claim Phase 2A is implemented or accepted until a read-only audit verifies the live rule, its backup and untouched policy hashes, and the controlled tests.
+
+### Phase 2B — Permanent response exporter
+
+**Status: installed; 29 synthetic tests reported passing; first full-response browser download received by Owner.**
+
+Installed command:
+- Path: \`/home/thenewtongs/bin/save-cline-response\`.
+- Mode: \`0700\`.
+- Old SHA-256: \`d5097c5479e133d50a8293499556a4f6cb7e426a6a61b47a3ad72ca41d44c284\`.
+- New SHA-256: \`99fa36620f08660016bc1e4e15a655e0a9d15bb40eebfb3b6d43cc45e24e73b4\`.
+- Pre-edit backup: \`/home/thenewtongs/save-cline-response-backup-20261202T102444Z-ND5edd/\`; Cline reports a \`0700\` directory and byte-compared utility/test copies stored \`0600\`.
+- Test suite: \`/home/thenewtongs/bin/save-cline-response-tests/\`; Cline reports \`29 passed, 0 failed, 0 errors, 0 skipped\` using \`/usr/bin/python3 -B -m unittest discover -s /home/thenewtongs/bin/save-cline-response-tests -v\`.
+
+The first automatic selector repair changed session selection to use timezone-aware \`updated_at\` across root interactive CLI sessions before success filtering. It requires a unique latest activity instant, refuses on tied or invalid timestamps, and does not fall back to older sessions. Cline verified \`updated_at\` as a session-record activity timestamp, not an assistant-message timestamp or proof of successful completion. Idle Hub sessions still require the Owner's exact interactive \`EXPORT\` confirmation; running/failed/cancelled/unsupported sessions remain ineligible.
+
+The Owner received the exported file:
+- Filename: \`latest_response_20261202_160303_IST.md\`.
+- Downloaded content: UTF-8 Markdown, 6,279 bytes and 68 lines.
+- SHA-256 of the uploaded copy inspected by ChatGPT: \`f23af76a06d59bcc1e0c70ee03e81fe94f34209d299a589c974b9bfdec3fcafd\`.
+- The file includes multiple sections and paragraphs, Markdown tables and a fenced code block. This confirms a real multi-section response was saved and received through the browser download, not just the earlier 28-byte fixture.
+
+The attached response was generated during an earlier live attempt while the selected session was still running; the command correctly refused then. After the response completed, the Owner reran the no-argument command and supplied the downloaded Markdown file. This is the first successful live export/download acceptance for the repaired no-argument selector. The exported report itself described browser acceptance as pending at the time it was authored; the subsequently supplied file is the Owner's confirmation that the later download arrived.
+
+Cline's process inventory at 2026-12-02 10:27:56 UTC reported one Hub daemon (PID 3804), one interactive Cline client (PID 32293), no other live Cline executables, and seven GitHub MCP server child processes. This is a historical snapshot only, not a statement of the current process inventory. No process was stopped and no session history was manually altered.
+
+**Remaining Phase 2B checks:** continue ordinary use and validate further representative responses if an edge case appears. Preserve the Owner confirmation for idle sessions and do not weaken the session selection or message validation. The downloaded report proves a useful multi-section Markdown transfer; exact live byte-for-byte comparison against the original Cline message artifact was not independently performed by ChatGPT.
+
+### Phase 2 next action
+
+1. Perform a read-only audit of the live Phase 2A workflow rule. Verify current hash, all three wording changes, backup/rollback evidence, and unchanged hashes for the other three global rules and three specialist references.
+2. If A is present, run the controlled Small/Medium/Major and delegation-policy fixtures specified in the approved proposal. If A is absent or differs, stop and prepare a new exact diff proposal before editing.
+3. Preserve Phase 2B as installed; do not repeat its implementation. The Owner has received one full multi-section Markdown export. Keep \`save-cline-response\` as the normal no-argument command and retain \`--session ID\` only for genuine ambiguity.
+4. Once A is verified and the policy behavior passes, conduct a final Phase 2 review and update this record with the full acceptance evidence before advancing to Phase 3.
+
 ## Phase 0 findings
 
 The cproj launcher performs valuable safety checks and synchronization, changes to the selected repository, then launches Cline with an initial discovery prompt. That prompt tells Cline project selection authorizes engineering and to discover architecture/tests/workflows/deployment conditions before the Owner supplies a task.
@@ -149,9 +197,8 @@ No external skill has been installed or approved by this workstream. No global C
 
 ## Immediate next action
 
-1. Start Phase 2 as a separate, bounded Plan Mode task. Inspect the four existing global rules and three specialist references first; do not create an overlapping framework.
-2. Keep the Phase 2 work initially in Plan Mode. Have Cline inspect current rule loading/usage and propose task-aware context behavior plus evidence-based delegation, with exact file paths and a minimal change plan.
-3. Review the proposal against the Founder Council constraints before Act Mode. Preserve model/provider/key, Cline configuration, cproj, security, backups, testing, CI and deployment safeguards. No hard token/dollar caps.
-4. Implement only after the plan is reviewed and the scope is clear. Use a backup, exact diff, syntax/tests and rollback evidence for any instruction-file changes.
-5. Measure only what the available evidence supports; do not claim token savings from estimated rule length or Cline-native counters.
-6. After Phase 2 is accepted, operationalize the Founder Council planning round. Skill compatibility/adoption remains a later separate phase; no external skills are installed.
+1. Run a read-only Phase 2A audit of `~/.cline/rules/20-autonomous-engineering-workflow.md`, including exact hash, three approved edits, backup and untouched policy-file hashes.
+2. Execute the approved controlled policy fixtures only after confirming A's live state; do not modify rules during the audit.
+3. Preserve Phase 2B's working `save-cline-response` command. Its latest selector passed 29 reported synthetic tests and the Owner has received a 6,279-byte multi-section Markdown response through browser download. Do not repeat implementation unless a concrete regression appears.
+4. Complete and document Phase 2 acceptance only after A's implementation and controlled behavior are independently verified.
+5. After Phase 2 acceptance, begin Phase 3 Founder Council operationalization. Skill compatibility/adoption remains the later separate Phase 4; no external skills are installed.
