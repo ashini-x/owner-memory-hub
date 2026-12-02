@@ -93,7 +93,7 @@ The Owner ran `cproj parmar-ai` in Cloud Shell on 2026-12-02 after confirming th
 
 **Worktree preservation:** The five untracked report files are user/workspace data. Do not delete, clean, stash, overwrite or otherwise alter them as part of later efficiency work. The smoke-test response reports no file modification.
 
-**Phase 1 is complete. Phase 2 may now be planned as a separate task.**
+**Phase 1 is complete. Phase 2 subsequently began and remains in progress; see the Phase 2 checkpoint below.**
 
 ## Phase 2 — Implementation checkpoint (2026-12-02)
 
