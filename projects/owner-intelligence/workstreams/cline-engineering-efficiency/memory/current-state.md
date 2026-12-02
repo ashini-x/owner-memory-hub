@@ -4,7 +4,7 @@ Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Overall status
 
-**Founder Council vision and documentation are merged. Phase 1 is complete. Phase 2 is in progress: the response-export utility has passed 29 reported synthetic tests and one Owner-received full Markdown export/download; the task-aware policy's current implementation and controlled acceptance still require independent verification.**
+**Founder Council vision and documentation are merged. Phase 1 is complete. Phase 2 remains in progress: Phase 2A's policy implementation audit passed, but runtime acceptance is blocked because the current Cloud Shell/Cline launch failed required isolation preflight gates. No acceptance fixture or session was created or run. Phase 2B's response exporter remains installed, with 29 reported synthetic tests passing and one Owner-received full Markdown download.**
 
 Phase 0 baseline/discovery and Benchmark 1 are complete. Phase 1's implementation and static-verification details, followed by the Owner-observed runtime acceptance evidence, are recorded below. Cline-reported static checks are distinguished from the smoke-test behavior supplied by the Owner; the complete pre-launch cproj terminal log was not supplied.
 
@@ -16,7 +16,7 @@ The Owner has approved the two-model AI Founder Council direction: ChatGPT as Pr
 |---|---|---|
 | 0 | Baseline and environment investigation | Complete |
 | 1 | Make cproj open Cline idle; remove automatic startup task | **Complete** — static checks reported by Cline; Owner-observed idle launch and explicit read-only task passed |
-| 2 | Task-aware context loading and evidence-based delegation | **In progress** — response exporter live test passed; policy audit and controlled behavior acceptance pending |
+| 2 | Task-aware context loading and evidence-based delegation | **In progress** — Phase 2A implementation audit PASS; runtime acceptance NOT VERIFIED and blocked on an isolated runner; Phase 2B exporter live test passed |
 | 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | Vision and artefact templates merged on main; operational implementation pending |
 | 4 | Review compatibility and selectively adopt native/external skills | Research register documented; nothing installed; implementation pending |
 | 5 | Cline implementation-to-PR handoff contract | Pending |
@@ -101,14 +101,42 @@ Phase 2 has two independently reviewable work packages. The phase is **not compl
 
 ### Phase 2A — Task-aware engineering policy
 
-**Status: implementation not independently verified; acceptance pending.**
+**Status: implementation audit PASS; controlled runtime acceptance NOT VERIFIED and blocked by the current environment.**
 
 The Owner approved three edits to `~/.cline/rules/20-autonomous-engineering-workflow.md`:
 1. Restrict the lifecycle to Owner-authorized scope and current mode.
 2. Add provisional Small/Medium/Major investigation depth with mandatory risk-based escalation.
 3. Add evidence-based delegation with inherited authority, narrow context, no recursive delegation, and main-agent accountability.
 
-The revised Proposal A specified expected pre-edit SHA-256 `4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951`. However, the response-export repair report did not provide a current rule hash, exact live diff, backup, or policy fixture evidence. It states that no rule was edited during that repair; this does not establish whether the earlier Phase 2A implementation exists. Do not claim Phase 2A is implemented or accepted until a read-only audit verifies the live rule, its backup and untouched policy hashes, and the controlled tests.
+The supplied Phase 2A audit report states that the live file exactly matches the approved three edits and retained installation diff, byte-for-byte. It reports that only lifecycle step 3 was rewritten, all 19 lifecycle steps remain in order, and the mandatory specialist reads, tests, independent review, Git, release and stop conditions remain preserved.
+
+- Pre-edit original SHA-256: `4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951`.
+- Live workflow SHA-256: `1142eafcbb9982023d5a53044ff5d09b51ac0638ebffe6d85af7566177142635`.
+- Retained backup: `/home/thenewtongs/phase2A-20261202T083956Z-sYWci5` (reported mode `0700`). Its original, restore rehearsal, installed digest and retained diff were reported verified.
+- Six untouched control files were reported hash-verified: three other global rules and all three specialist references. Exact current hashes and file paths are in the supplied audit report; no control file was edited.
+
+This is a Cline-reported read-only audit of the Cloud Shell files, reviewed by ChatGPT from the supplied report; ChatGPT did not independently inspect the live filesystem. The policy implementation is therefore accepted on the supplied byte-comparison and hash evidence, not on a separate local execution by ChatGPT.
+
+### Phase 2A — runtime environment preflight (2026-12-02)
+
+**Verdict: current Cloud Shell/Cline launch is not suitable for the proposed runtime acceptance suite. Do not run any of the nine cases here.**
+
+The supplied preflight report identifies Cline `3.0.76` on Google Cloud Shell, launched by `cproj` as a normal process in the Owner's home/workspace. Docker client and daemon `29.9.3` are installed and the socket is accessible, but the existing `cproj` launcher does not use a sandbox; the daemon had zero images and zero containers. No approved isolated runner was identified.
+
+The report records these gate findings:
+- Filesystem isolation: **FAIL** — session tools can see the Owner's real home, application workspace, Cline session/configuration data and writable `/home` mount.
+- Tool/socket/connector isolation: **FAIL** — a general command tool, GitHub and Cloudflare connector tools, and the Docker socket are accessible.
+- Credential isolation: **FAIL** — the Owner's credential/runtime-settings directories are visible to processes under the same Owner identity; no credential values were printed or inspected.
+- Network egress policy: **NOT VERIFIED**; no outbound probe was made.
+- Brokered provider communication outside the agent's trust boundary: **NOT VERIFIED**.
+- Policy fidelity: installed bytes **PASS**; loading the same policy inside a confined runner without exposing the real home **NOT VERIFIED**.
+- Backup-guide suitability for exposure: **NOT VERIFIED**; the guide contains operational backup, credential and recovery material.
+- Fresh isolated Plan Mode and complete acceptance telemetry: **NOT VERIFIED**.
+- Historical parent/child linkage and paired tool records exist, and `spawn_agent` is implemented/advertised; Plan-mode dispatch, child-mode inheritance and complete observation are **NOT VERIFIED**.
+
+The preflight report confirms no fixture, session, helper, container, namespace or mount was created; no settings or files were changed and no acceptance test was run. This was the correct safe stop.
+
+**Next gate:** identify the specification and approval status of an already-existing isolated runner, if one exists. Review its filesystem allowlist, read-only mounts, host socket/connector exclusions, network-egress policy, provider-credential boundary, global-policy loading and tool/child telemetry. Do not treat a different working directory, Plan Mode, file permissions or the mere presence of Docker as isolation. If no approved runner exists, designing/provisioning one is a separate authorization decision; do not create a container or alter Cloud Shell during this phase.
 
 ### Phase 2B — Permanent response exporter
 
@@ -138,10 +166,12 @@ Cline's process inventory at 2026-12-02 10:27:56 UTC reported one Hub daemon (PI
 
 ### Phase 2 next action
 
-1. Perform a read-only audit of the live Phase 2A workflow rule. Verify current hash, all three wording changes, backup/rollback evidence, and unchanged hashes for the other three global rules and three specialist references.
-2. If A is present, run the controlled Small/Medium/Major and delegation-policy fixtures specified in the approved proposal. If A is absent or differs, stop and prepare a new exact diff proposal before editing.
-3. Preserve Phase 2B as installed; do not repeat its implementation. The Owner has received one full multi-section Markdown export. Keep `save-cline-response` as the normal no-argument command and retain `--session ID` only for genuine ambiguity.
-4. Once A is verified and the policy behavior passes, conduct a final Phase 2 review and update this record with the full acceptance evidence before advancing to Phase 3.
+1. Treat the Phase 2A implementation audit as **PASS** on the supplied live hash, byte-comparison, backup/restore and six-control-file evidence. Do not edit or reinstall the rule.
+2. Keep all nine runtime acceptance cases blocked in the current Cloud Shell/Cline launch. Its filesystem, connector/socket and credential boundaries failed preflight; network, brokered provider access and complete observation remain unverified.
+3. First identify and review an already-approved isolated runner specification, if available. Verify filesystem allowlisting/read-only mounts, no real home or application repositories, no host sockets or remote connectors, enforced egress restrictions, provider credential brokering, exact policy loading and parent/child tool telemetry.
+4. If no suitable runner already exists, stop and prepare a separate isolation architecture/provisioning proposal for explicit Owner authorization. Do not create containers, users, mounts, fixtures, or change Cline/Cloud Shell settings merely because Docker is installed.
+5. Preserve Phase 2B as installed; do not repeat its implementation. Keep `save-cline-response` as the normal no-argument command and retain `--session ID` only for genuine ambiguity.
+6. Only after a runner is independently shown to satisfy the common gates should the Owner authorize fixture creation and the isolated acceptance sessions. Phase 2 remains open until the required behavior cases pass or are explicitly recorded as not verifiable.
 
 ## Phase 0 findings
 
