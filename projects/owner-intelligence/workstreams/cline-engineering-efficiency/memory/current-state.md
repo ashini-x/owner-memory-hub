@@ -103,31 +103,31 @@ Phase 2 has two independently reviewable work packages. The phase is **not compl
 
 **Status: implementation not independently verified; acceptance pending.**
 
-The Owner approved three edits to \`~/.cline/rules/20-autonomous-engineering-workflow.md\`:
+The Owner approved three edits to `~/.cline/rules/20-autonomous-engineering-workflow.md`:
 1. Restrict the lifecycle to Owner-authorized scope and current mode.
 2. Add provisional Small/Medium/Major investigation depth with mandatory risk-based escalation.
 3. Add evidence-based delegation with inherited authority, narrow context, no recursive delegation, and main-agent accountability.
 
-The revised Proposal A specified expected pre-edit SHA-256 \`4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951\`. However, the response-export repair report did not provide a current rule hash, exact live diff, backup, or policy fixture evidence. It states that no rule was edited during that repair; this does not establish whether the earlier Phase 2A implementation exists. Do not claim Phase 2A is implemented or accepted until a read-only audit verifies the live rule, its backup and untouched policy hashes, and the controlled tests.
+The revised Proposal A specified expected pre-edit SHA-256 `4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951`. However, the response-export repair report did not provide a current rule hash, exact live diff, backup, or policy fixture evidence. It states that no rule was edited during that repair; this does not establish whether the earlier Phase 2A implementation exists. Do not claim Phase 2A is implemented or accepted until a read-only audit verifies the live rule, its backup and untouched policy hashes, and the controlled tests.
 
 ### Phase 2B — Permanent response exporter
 
 **Status: installed; 29 synthetic tests reported passing; first full-response browser download received by Owner.**
 
 Installed command:
-- Path: \`/home/thenewtongs/bin/save-cline-response\`.
-- Mode: \`0700\`.
-- Old SHA-256: \`d5097c5479e133d50a8293499556a4f6cb7e426a6a61b47a3ad72ca41d44c284\`.
-- New SHA-256: \`99fa36620f08660016bc1e4e15a655e0a9d15bb40eebfb3b6d43cc45e24e73b4\`.
-- Pre-edit backup: \`/home/thenewtongs/save-cline-response-backup-20261202T102444Z-ND5edd/\`; Cline reports a \`0700\` directory and byte-compared utility/test copies stored \`0600\`.
-- Test suite: \`/home/thenewtongs/bin/save-cline-response-tests/\`; Cline reports \`29 passed, 0 failed, 0 errors, 0 skipped\` using \`/usr/bin/python3 -B -m unittest discover -s /home/thenewtongs/bin/save-cline-response-tests -v\`.
+- Path: `/home/thenewtongs/bin/save-cline-response`.
+- Mode: `0700`.
+- Old SHA-256: `d5097c5479e133d50a8293499556a4f6cb7e426a6a61b47a3ad72ca41d44c284`.
+- New SHA-256: `99fa36620f08660016bc1e4e15a655e0a9d15bb40eebfb3b6d43cc45e24e73b4`.
+- Pre-edit backup: `/home/thenewtongs/save-cline-response-backup-20261202T102444Z-ND5edd/`; Cline reports a `0700` directory and byte-compared utility/test copies stored `0600`.
+- Test suite: `/home/thenewtongs/bin/save-cline-response-tests/`; Cline reports `29 passed, 0 failed, 0 errors, 0 skipped` using `/usr/bin/python3 -B -m unittest discover -s /home/thenewtongs/bin/save-cline-response-tests -v`.
 
-The first automatic selector repair changed session selection to use timezone-aware \`updated_at\` across root interactive CLI sessions before success filtering. It requires a unique latest activity instant, refuses on tied or invalid timestamps, and does not fall back to older sessions. Cline verified \`updated_at\` as a session-record activity timestamp, not an assistant-message timestamp or proof of successful completion. Idle Hub sessions still require the Owner's exact interactive \`EXPORT\` confirmation; running/failed/cancelled/unsupported sessions remain ineligible.
+The first automatic selector repair changed session selection to use timezone-aware `updated_at` across root interactive CLI sessions before success filtering. It requires a unique latest activity instant, refuses on tied or invalid timestamps, and does not fall back to older sessions. Cline verified `updated_at` as a session-record activity timestamp, not an assistant-message timestamp or proof of successful completion. Idle Hub sessions still require the Owner's exact interactive `EXPORT` confirmation; running/failed/cancelled/unsupported sessions remain ineligible.
 
 The Owner received the exported file:
-- Filename: \`latest_response_20261202_160303_IST.md\`.
+- Filename: `latest_response_20261202_160303_IST.md`.
 - Downloaded content: UTF-8 Markdown, 6,279 bytes and 68 lines.
-- SHA-256 of the uploaded copy inspected by ChatGPT: \`f23af76a06d59bcc1e0c70ee03e81fe94f34209d299a589c974b9bfdec3fcafd\`.
+- SHA-256 of the uploaded copy inspected by ChatGPT: `f23af76a06d59bcc1e0c70ee03e81fe94f34209d299a589c974b9bfdec3fcafd`.
 - The file includes multiple sections and paragraphs, Markdown tables and a fenced code block. This confirms a real multi-section response was saved and received through the browser download, not just the earlier 28-byte fixture.
 
 The attached response was generated during an earlier live attempt while the selected session was still running; the command correctly refused then. After the response completed, the Owner reran the no-argument command and supplied the downloaded Markdown file. This is the first successful live export/download acceptance for the repaired no-argument selector. The exported report itself described browser acceptance as pending at the time it was authored; the subsequently supplied file is the Owner's confirmation that the later download arrived.
@@ -140,7 +140,7 @@ Cline's process inventory at 2026-12-02 10:27:56 UTC reported one Hub daemon (PI
 
 1. Perform a read-only audit of the live Phase 2A workflow rule. Verify current hash, all three wording changes, backup/rollback evidence, and unchanged hashes for the other three global rules and three specialist references.
 2. If A is present, run the controlled Small/Medium/Major and delegation-policy fixtures specified in the approved proposal. If A is absent or differs, stop and prepare a new exact diff proposal before editing.
-3. Preserve Phase 2B as installed; do not repeat its implementation. The Owner has received one full multi-section Markdown export. Keep \`save-cline-response\` as the normal no-argument command and retain \`--session ID\` only for genuine ambiguity.
+3. Preserve Phase 2B as installed; do not repeat its implementation. The Owner has received one full multi-section Markdown export. Keep `save-cline-response` as the normal no-argument command and retain `--session ID` only for genuine ambiguity.
 4. Once A is verified and the policy behavior passes, conduct a final Phase 2 review and update this record with the full acceptance evidence before advancing to Phase 3.
 
 ## Phase 0 findings
