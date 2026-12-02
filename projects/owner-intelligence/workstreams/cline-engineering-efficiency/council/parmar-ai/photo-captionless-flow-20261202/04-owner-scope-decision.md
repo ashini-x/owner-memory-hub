@@ -13,14 +13,14 @@ For the current Captionless Photo Doubt Benchmark 2, optional-caption support ap
 
 ## What this means
 
-1. Do not implement, modify, refactor, optimize, redesign, test, validate, document, or otherwise work on Fatman Mode.
+1. Do not implement, modify, refactor, optimize, redesign, specifically test/validate, document, or otherwise work on Fatman Mode.
 2. Do not inspect or alter Fatman-specific source code, tests, prompts, retrieval/query construction, citations, configuration, storage, runtime behavior, or release procedures as part of this work.
-3. Do not create Fatman-specific tests, acceptance criteria, follow-up tasks, backlog items, proposals, or roadmap recommendations.
+3. Do not create or run Fatman-specific tests, acceptance criteria, follow-up tasks, backlog items, proposals, or roadmap recommendations.
 4. Do not route the generic `DEFAULT_PHOTO_QUESTION` (or any equivalent placeholder) into Fatman retrieval.
 5. Keep this benchmark strictly within the ordinary SSC photo-doubt path. Captionless single photos and photo-only albums may be supported there, subject to the approved ordinary-SSC requirements.
 6. Do not change Fatman behavior indirectly through a shared helper, shared admission path, shared prompt, or refactor. A change is out of scope if it changes Fatman behavior, even when the changed code is shared.
 7. If the ordinary SSC implementation cannot be isolated without touching Fatman code or changing Fatman behavior, **stop and report the exact blocker**. Do not improvise a workaround, edit shared code, add a Fatman regression test, or proceed to Act implementation without a new explicit Owner decision.
-8. Do not interpret this decision as permission to preserve, repair, or characterize Fatman through code changes or tests. Leave it entirely alone.
+8. Do not interpret this decision as permission to preserve, repair, or characterize Fatman through code changes or targeted tests. Leave it entirely alone. A mandatory full-repository CI/test run may incidentally execute existing Fatman tests unchanged; do not inspect or edit those tests or investigate/fix a Fatman-specific failure under this task. Report such a failure as out of scope.
 
 ## Relationship to the product brief and cross-review
 
