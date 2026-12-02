@@ -21,11 +21,12 @@ This file records Owner-approved directions and distinguishes them from proposal
 15. **No artificial caps:** Do not introduce hard token or dollar caps to solve context inefficiency.
 16. **Measurement discipline:** Keep main-session, aggregate, input, cache-read, output and reasoning metrics separate. Do not claim Cline-native counters equal provider billing.
 17. **Benchmark requirement:** Validate the new workflow with genuine medium and large engineering tasks. Judge usage alongside task complexity, engineering quality, review findings, test completeness, CI, deployment and user acceptance.
+18. **Permanent Cline response export:** Maintain a global `save-cline-response` command under `$HOME/bin`, saving the latest uniquely selected root interactive Cline response as UTF-8 Markdown under `$HOME/cline-responses/`, using `Asia/Kolkata` filename timestamps, restrictive permissions, no-overwrite behavior and Owner confirmation for detached idle Hub sessions. Export only supported final user-visible assistant text, never hidden reasoning, progress or tool output. A downloaded file must be verified before claiming success; retain server-side copies when browser download fails.
 
 ## Implementation and acceptance status
 
 - Phase 1: **Complete**. Cline reported the one-hunk launcher edit and static checks; the Owner then observed `cproj parmar-ai` open Cline idle, with no pre-instruction task. Cline performed only the explicitly requested read-only repository/branch/HEAD/status check and reported no source reads or modifications, commits or pushes. Five untracked reports were present and must be preserved. Detailed static evidence and the limitation about the unshared cproj pre-launch log are recorded in memory/current-state.md.
-- Phase 2: make context loading task-aware and delegation evidence-based.
+- Phase 2: **In progress.** Phase 2A's live workflow-rule implementation and controlled acceptance are not yet independently verified. Phase 2B's `save-cline-response` selector repair has 29 synthetic tests reported passing and one Owner-confirmed full multi-section Markdown browser download; continue preserving exact-content, idle-session confirmation, IST naming, no-overwrite and security requirements.
 - Phase 3: implement the documented Founder Council workflow, shared task artefacts, independent proposals/challenges and Owner approval gates.
 - Phase 4: verify Cline 3.0.76 skill discovery; review and selectively adapt appropriate skills.
 - Phase 5: formalize Cline's PR handoff contract in existing workflow rules.

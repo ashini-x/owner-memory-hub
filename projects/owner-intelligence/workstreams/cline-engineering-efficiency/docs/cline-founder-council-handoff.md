@@ -1,6 +1,10 @@
 # Cline Founder Council Handoff — GPT-6.2 Astra
 
-Phase 1 is complete. The Owner observed `cproj parmar-ai` open Cline idle, then supplied a harmless read-only instruction. Cline reported only repository identity/branch/HEAD/status, no broad source reads, no modifications, no commit and no push. Preserve the five untracked reports listed in memory/current-state.md. Do not repeat or modify Phase 1 unless a concrete regression appears. The next workstream phase is Phase 2: task-aware context loading and evidence-based delegation. Begin in Plan Mode and inspect existing rules/references before proposing minimal changes.
+Phase 1 is complete. Phase 2 is in progress with two separately tracked packages. Phase 2A's task-aware policy was approved for three edits to `~/.cline/rules/20-autonomous-engineering-workflow.md`, but its current live hash, exact diff, backup and unchanged policy-control hashes still require read-only independent verification and controlled behavior tests. Do not repeat implementation without first auditing the live state.
+
+Phase 2B's `~/bin/save-cline-response` selector repair is reported installed at mode `0700`, with 29 synthetic tests passing. The no-argument selector uses unique latest session-record `updated_at`, refuses a running or failed latest session, and requires explicit `EXPORT` confirmation for a detached idle session. The Owner received `latest_response_20261202_160303_IST.md`, a 6,279-byte, 68-line UTF-8 Markdown response with tables and a fenced code block. Preserve the utility and its backup; do not reimplement absent a concrete regression.
+
+Next: read-only audit Phase 2A, then run its controlled Small/Medium/Major and delegation fixtures. Keep Phase 2 open until A passes. Preserve the five untracked Parmar reports and the Cline Hub daemon. Do not start Phase 3 or install skills yet.
 
 ## Role
 
