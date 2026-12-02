@@ -20,39 +20,31 @@ Exit evidence: December 2, 2026 startup diagnostic recorded in memory/current-st
 
 ## Phase 1 — Idle project launch
 
-**Status: Launcher edit and static verification reported complete; end-to-end idle-start acceptance pending.**
+**Status: Complete — Owner-observed idle launch and explicit read-only task passed on 2026-12-02.**
 
-The Owner supplied Cline's final report on 2026-12-02. Cline reports the one-hunk removal, backup/hash verification, unchanged permissions, successful bash -n, exact prompt-free final invocation and preservation of all preceding cproj logic. The task is no longer reported as running. ChatGPT has not independently rerun the Cloud Shell checks.
+The Owner supplied Cline's final report on 2026-12-02. Cline reported the one-hunk removal of the startup discovery prompt and its trailing argument, backup/hash verification, unchanged permissions, successful `bash -n`, exact prompt-free final invocation and preservation of all preceding cproj logic. These static checks were reported by Cline and were not independently rerun by ChatGPT.
 
-Scope: edit only $HOME/bin/cproj; remove only the automatically generated discovery prompt and its "$prompt" argument from the final Cline invocation. Expected launch:
+The Owner then ran `cproj parmar-ai` in Cloud Shell. The initial process check showed the Cline Hub daemon (PID 3804) with no child processes; it was intentionally left running. Cline opened and waited for an explicit instruction. In response to a harmless read-only prompt, Cline reported:
+- Repository `ashini-x/parmar-ai`, branch `main`, HEAD `d69fab1028eb41519193d208824e7ce295fe46da`.
+- No staged or unstaged tracked-file changes.
+- Five untracked reports (2026-11-30 remove-flowtest, 2026-12-02 repository-discovery, personalized-revision-quiz, scoped-discovery and `reports/latest.md`); preserve all five as user/workspace data.
+- No task began before the Owner's prompt; Cline read only local Git metadata/status and reported no source reads, file modifications, commits or pushes.
+
+This satisfies the Phase 1 idle-start objective and the explicit-task smoke test. The full pre-launch cproj terminal log was not supplied, so detailed fetch/synchronization subchecks are not separately evidenced in this record. The static report says the existing cproj safety/synchronization logic was preserved. The Cline Hub daemon was not stopped.
+
+The reported final invocation remains:
 
 ~~~bash
 exec cline -i --auto-approve true --thinking medium --compaction agentic
 ~~~
 
-Preserve all cproj safety/sync/environment logic: registry, identity/origin and fetch checks, dirty-work protection, divergence handling, safe fetch/fast-forward, storage guard, NVM/Node, PATH, npm cache and error handling.
+Rollback information is retained in memory/current-state.md. Preserve the cproj backup; do not change the launcher again absent a concrete regression.
 
-Reported static acceptance evidence (Cline final report; not independently rerun by ChatGPT):
-1. Backup: /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U.
-2. Original/backup SHA-256: 5624fc11bacfdaa7e6686b009728d882ff771339c245e0e301ec0742f876fccd.
-3. Modified launcher SHA-256: fdd18296e038999b70addacc9bf32a310412f412dd0dd9163814d8c3ebcda75e.
-4. Mode/owner: 0700, thenewtongs:thenewtongs; backup also 0700.
-5. One-hunk diff removed only the prompt assignment and prompt argument; preceding bytes reported unchanged.
-6. bash -n, checksum/byte comparisons, path/no-symlink, executable and exact-command checks reported passing.
-7. Exact invocation: exec cline -i --auto-approve true --thinking medium --compaction agentic.
-8. Rollback: cp --preserve=mode,timestamps -- /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U /home/thenewtongs/bin/cproj.
-9. Cline reports cproj registry, Git, worktree, storage, environment and error-handling logic unchanged.
-
-Remaining runtime acceptance:
-- Run cproj parmar-ai once in Cloud Shell and observe normal checks/synchronization.
-- Confirm Cline opens idle with existing model/configuration and waits for the Owner's instruction.
-- Give a harmless explicit read-only task and confirm it executes normally.
-
-Do not begin Phase 2 until this runtime acceptance passes.
+**Phase 1 acceptance: PASS. Phase 2 is unblocked but has not started.**
 
 ## Phase 2 — Task-aware context and evidence-based delegation
 
-**Status: Pending.**
+**Status: Next; unblocked; not started.**
 
 Inspect existing global rules and observed Cline behavior. Make the smallest edits to existing instructions; do not create a second always-on framework.
 
