@@ -4,11 +4,15 @@ Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Overall status
 
-**Phase 1 is complete; Phase 2 remains in progress.** Phase 2A policy implementation audit: PASS. Runtime behavioral acceptance: NOT VERIFIED (deferred). The current Cloud Shell/Cline launch is unsuitable for the proposed isolated suite; none of its nine cases ran. Phase 2B’s exporter remains installed: 29 synthetic tests were reported passing, and the Owner received one real multi-section Markdown download. Exact byte equality with the original Cline message was not independently verified.
+**Phases 0 and 1 are complete. Phase 2 remains in progress. The first manual Medium Founder Council round (Phase 3) and Benchmark 2 (Phase 9) are now underway through Owner Memory Hub PR #14.** Phase 2A policy implementation audit: PASS; runtime behavioral acceptance: NOT VERIFIED and deferred. Phase 2B response exporter remains installed; 29 synthetic tests were reported passing and one multi-section Markdown download was received, but byte-for-byte equality with the original Cline message was not independently verified.
 
-Phase 0 baseline/discovery and Benchmark 1 are complete. Phase 1's implementation and static-verification details, followed by the Owner-observed runtime acceptance evidence, are recorded below. Cline-reported static checks are distinguished from the smoke-test behavior supplied by the Owner; the complete pre-launch cproj terminal log was not supplied.
+The first genuine Medium task has already been selected and briefed. PR #14 contains the product brief, ChatGPT cross-review and the Owner's binding scope decision. Do not ask the Owner to select another task. The immediate gate is Astra's evidence-backed Plan Mode response to the remaining cross-review items, followed by ChatGPT review and Owner approval. No Act Mode or application-source implementation is authorized yet.
 
-The Owner has approved the two-model AI Founder Council direction: ChatGPT as Product and Systems Strategist; Cline/GPT-6.2 Astra as Technical Co-Founder/CTO; GitHub as the initial shared discussion room; Owner as final decision-maker. The detailed vision, skill review register, discussion templates, operating model and both handoff prompts are merged in owner-memory-hub PR #5. PR #5 head: `e16f3eefe2f983a7335395b5015998efdd066ef7`. Merge/main SHA: `b972811ce823c67222201b06e49c961ae392377b`. The PR validation workflow run `46826904201` completed successfully; its `Validate owner-memory manifests` job `143274111715` passed manifest validation and negative tests. This is documentation and process design only; the Council is not yet operational.
+The primary objective remains quality-adjusted engineering efficiency: reduce unnecessary FreeModel/Cline context and coordination tokens without weakening correctness, security, tests or release safeguards. Benchmark 2 is a real product task used to evaluate the workflow; it is not a claim that the product feature itself reduces tokens. No token savings have been established.
+
+Phase 0 baseline/discovery and Benchmark 1 are complete. Phase 1's implementation and static-verification details, followed by Owner-observed runtime acceptance, are recorded below. Cline-reported static checks are distinguished from Owner-supplied smoke-test evidence; the complete pre-launch cproj terminal log was not supplied.
+
+The Owner has approved the two-model AI Founder Council direction: ChatGPT as Product and Systems Strategist; Cline/GPT-6.2 Astra as Technical Co-Founder/CTO; GitHub as the initial shared discussion room; Owner as final decision-maker. The first manual Medium round is now being exercised through PR #14. This remains a manual GitHub-mediated process, not automatic agent-to-agent messaging or a shared session.
 
 ## Phase status
 
@@ -17,13 +21,13 @@ The Owner has approved the two-model AI Founder Council direction: ChatGPT as Pr
 | 0 | Baseline and environment investigation | Complete |
 | 1 | Make cproj open Cline idle; remove automatic startup task | **Complete** — static checks reported by Cline; Owner-observed idle launch and explicit read-only task passed |
 | 2 | Task-aware context loading and evidence-based delegation | **In progress** — 2A policy audit PASS, runtime NOT VERIFIED (deferred); 2B initial export evidence recorded |
-| 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | Vision and artefact templates merged on main; operational implementation pending |
+| 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | **In progress** — first manual Medium round underway in PR #14; Astra Plan Mode response to CR-02–CR-04 and Owner review remain
 | 4 | Review compatibility and selectively adopt native/external skills | Research register documented; nothing installed; implementation pending |
 | 5 | Cline implementation-to-PR handoff contract | Pending |
 | 6 | ChatGPT independent PR review | Pending |
 | 7 | ChatGPT merge/release coordination | Pending |
 | 8 | Main-session and aggregate usage observability | Pending |
-| 9 | Medium and large real-world benchmarks | Pending |
+| 9 | Medium and large real-world benchmarks | **In progress** — Benchmark 2 task selected and briefed; implementation, measurement and acceptance pending
 
 ## Founder Council documentation merge
 
@@ -220,6 +224,44 @@ Reviewed candidates documented in docs/skill-adoption-register.md:
 
 No external skill has been installed or approved by this workstream. No global Cline rule/configuration changes have been made for skill adoption.
 
+## December 2, 2026 — live repository and Benchmark 2 checkpoint
+
+### Owner Memory Hub commits and pull requests
+
+- Latest verified Owner Memory Hub `main` before this refresh: `7e2031a6759a43f227cffa27cbe70c8785d64ef9`.
+- PR #13, “Park isolated runner work and prioritize the first Medium Founder Council benchmark,” is merged at that SHA. Its reviewed head was `f281c14e32b3d1adf82787757fc5835942a8497c`. It records that runner investigation/build is parked and not a prerequisite for Council planning or Benchmark 2.
+- PR #13's description reports local `git diff --check`, `node scripts/validate-manifests.mjs`, and `node --test test/manifest-validation.test.mjs` (11/11) passing. GitHub's combined-status query for merge commit `7e2031a` returned no status entries; do not claim an unobserved CI run passed.
+- PR #14, “council: add Parmar AI photo-doubt product brief,” is open and unmerged. Branch: `council/parmar-photo-caption-optional-20261202`; base: `main` at `7e2031a6759a43f227cffa27cbe70c8785d64ef9`. Before this refresh, its head was `554989f6452e04b1574f9530e812571fa288c5c1`; this same-branch documentation update will advance it.
+- PR #14 task artefacts: `council/parmar-ai/photo-captionless-flow-20261202/00-product-brief.md`, `03-chatgpt-cross-review.md`, and `04-owner-scope-decision.md`.
+
+### Parmar AI baseline and selected task
+
+- Source repository: `ashini-x/parmar-ai`.
+- Latest commit search on December 2 returned `d69fab1028eb41519193d208824e7ce295fe46da` as the latest `main` commit, matching the product brief. Verify again before any source work.
+- The selected task is optional-caption support for the ordinary SSC Photo Doubt flow: one supported photo or a photo-only album of up to five images may be sent with or without a caption. A caption guides the task when present; captionless input uses the existing image-task generation path.
+- Preserve authentication, privacy, bot isolation, one-photo/album-one-quota-unit, retry/idempotency, lease, message-order, file-ID cleanup, MIME and image-size/count safeguards in the product brief.
+- The Owner's decision in `04-owner-scope-decision.md` is binding and supersedes conflicting earlier artefact wording. Do not inspect or change the permanently excluded area, including indirectly through shared code. If a shared-code change could affect it or the ordinary SSC task cannot be isolated, stop and report the exact blocker.
+
+### Council and Benchmark 2 state
+
+- Astra's initial technical proposal was supplied as `latest_response_20261202_181233_IST.md` and cross-reviewed in PR #14. It was Plan Mode only: no application files changed, no implementation tests/builds ran, and no application branch/commit/deployment was created by that planning session.
+- ChatGPT cross-review CR-01 is superseded by the Owner's decision in `04-owner-scope-decision.md`. Do not reopen it. CR-02, CR-03 and CR-04 remain for Astra's evidence-backed Plan Mode response, restricted to the ordinary SSC task.
+- Next gate: Astra responds to CR-02–CR-04 in Plan Mode, confirms ordinary SSC implementation can be isolated without affecting the excluded area, updates its own response artefact without overwriting ChatGPT's review, and stops for ChatGPT review and Owner approval. **No Act Mode until that gate passes.**
+- Benchmark 2 has no implementation or quality result yet. Plan Mode session ID, main/aggregate input, cache-read, output, reasoning and duration were not exposed. Zero teammates were reported. Some repeated/path-correction reads were noted, but token impact is unknown. Do not invent metrics or claim savings.
+- Capture subsequent session usage through existing Cline reporting/export tools only. Keep main and aggregate input/cache-read/output separate; cache-read is not added to input, unknown is not zero, and Cline-native counters are not FreeModel invoice data.
+- No matched token-saving comparison exists. Benchmark 1 remains the prior measured real task; do not claim a percentage improvement from unmatched tasks.
+
+The runner remains parked and is not a prerequisite. Phase 2 remains open but does not block this manual Medium Council round. Do not introduce a new phase, substitute a different product task, or divert this workstream into unrelated product or Cloudflare architecture investigation.
+
 ## Immediate next action
 
-Ask the Owner to select a genuine Medium engineering task from a product backlog, useful independently of measurement. Use it for the first operational Medium Founder Council round and Benchmark 2. ChatGPT writes the product brief; follow the Council sequence and quality-adjusted measurement checklist in `docs/roadmap.md`. The goal is less unnecessary FreeModel API / Cline token use without sacrificing engineering quality.
+Resume the existing PR #14 task; do not ask the Owner to select another feature.
+
+1. Verify current Owner Memory Hub `main` and PR #14's exact live head.
+2. Read PR #14's product brief, ChatGPT cross-review and binding Owner scope decision, plus `docs/benchmark-02-photo-caption-optional.md`.
+3. Keep Astra in Plan Mode for CR-02, CR-03 and CR-04 only. CR-01 is superseded; do not reopen it.
+4. Confirm ordinary SSC work can be isolated without inspecting or changing the permanently excluded area. If a shared change could affect it, stop and report the exact blocker.
+5. ChatGPT independently reviews Astra's response. The Owner approves material design before Act Mode.
+6. Capture usage through existing Cline reporting/export tools; unavailable values remain unknown.
+
+The goal remains less unnecessary FreeModel/Cline token consumption with equal or better engineering quality. The runner is parked; no new phase, synthetic runner, unrelated M4.6/Cloudflare task or replacement product feature is part of the next step. Preserve the five untracked reports and existing environment/settings.
