@@ -66,7 +66,7 @@ Acceptance: policy diffs do not weaken safeguards; a controlled task demonstrate
 
 ## Phase 3 — Dual-model Founder Council
 
-**Status: Vision and artefact templates documented on the current documentation branch; operational implementation pending.**
+**Status: Vision and artefact templates merged to main in PR #5 (merge SHA `b972811ce823c67222201b06e49c961ae392377b`); operational implementation pending.**
 
 Read docs/founder-council-vision.md, docs/council-artifact-templates.md and docs/cline-founder-council-handoff.md.
 
