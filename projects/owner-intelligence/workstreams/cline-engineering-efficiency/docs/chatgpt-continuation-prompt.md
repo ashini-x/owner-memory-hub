@@ -118,13 +118,27 @@ The Owner subsequently ran `cproj parmar-ai`. A prior process check found only t
 The next phase is Phase 2, task-aware context loading and evidence-based delegation. It is unblocked but not yet started. Start it as a separate Plan Mode task; inspect existing rules/references before recommending edits. Do not modify model/provider/key, Cline version/configuration, cproj, security, backup, test, CI or deployment safeguards. Do not add hard token/dollar caps. Do not install skills or hooks as part of Phase 2.
 
 
+### 5A. Phase 2 current checkpoint — 2026-12-02
+
+Phase 2 is in progress and has two separately tracked work packages. Do not treat Phase 2 as complete yet.
+
+**Phase 2A — task-aware engineering policy:** The Owner approved three wording changes in \`~/.cline/rules/20-autonomous-engineering-workflow.md\`: limit the lifecycle to Owner-authorized scope and current mode; use provisional Small/Medium/Major tiers with explicit risk-based escalation; and add delegation with inherited authority, narrow context, no recursive spawning and main-agent accountability. The latest response-export repair report did not supply the live rule hash, exact diff, backup or untouched control hashes. It says no rule was edited during that exporter repair, but does not establish whether an earlier A implementation exists. A read-only audit and controlled behavior acceptance remain the next priority.
+
+**Phase 2B — permanent response export:** \`$HOME/bin/save-cline-response\` is reported installed at mode \`0700\`. Cline reported 29 synthetic tests passing. The old script hash was \`d5097c5479e133d50a8293499556a4f6cb7e426a6a61b47a3ad72ca41d44c284\`; the repaired script hash is \`99fa36620f08660016bc1e4e15a655e0a9d15bb40eebfb3b6d43cc45e24e73b4\`. Backup: \`/home/thenewtongs/save-cline-response-backup-20261202T102444Z-ND5edd/\`. The repaired no-argument selector uses the unique latest timezone-aware session-record \`updated_at\`; ties or invalid timestamps fail closed, a running session is refused, and a detached idle session requires the Owner's exact \`EXPORT\` confirmation. Do not use historical idle rows as proof of active agents or successful completion.
+
+The Owner supplied the downloaded file \`latest_response_20261202_160303_IST.md\`. ChatGPT independently inspected the upload: UTF-8 Markdown, 6,279 bytes, 68 lines, with multiple sections, tables and a fenced code block; uploaded-copy SHA-256 \`f23af76a06d59bcc1e0c70ee03e81fe94f34209d299a589c974b9bfdec3fcafd\`. The actual browser-delivered file confirms one live multi-section response export. Exact byte-for-byte comparison against the source Cline message artifact was not independently performed by ChatGPT.
+
+**Immediate next action:** read-only audit the Phase 2A live workflow rule, current hash, backup and three untouched rules/three references. Run the already approved Small/Medium/Major and delegation policy fixtures only after verifying the rule. Preserve Phase 2B; do not reimplement it absent a concrete regression. Phase 2 remains open until A is independently verified and behaviorally accepted.
+
+
+
 ### 6. Revised roadmap
 
 Use the latest roadmap as authoritative. The sequence is:
 
 - Phase 0: baseline/discovery — complete.
 - Phase 1: idle project launch — **complete**; Owner-observed idle launch and explicit read-only task passed on 2026-12-02.
-- Phase 2: task-aware context and evidence-based delegation — **next; unblocked; not started**.
+- Phase 2: task-aware context and evidence-based delegation — **in progress**; response exporter has 29 reported synthetic passes and one Owner-received multi-section live Markdown download; policy-rule verification and controlled behavior acceptance pending.
 - Phase 3: dual-model Founder Council, shared GitHub artefacts, independent proposals/challenges and Owner approval gates.
 - Phase 4: skill compatibility review and selective adoption; no external candidates currently installed by this workstream.
 - Phase 5: Cline implementation-to-PR handoff.
@@ -133,7 +147,7 @@ Use the latest roadmap as authoritative. The sequence is:
 - Phase 8: main vs aggregate usage observability.
 - Phase 9: medium and large real-world benchmarks.
 
-Phase 1's idle-start smoke test is accepted. Start Phase 2 as a separate, bounded Plan Mode task; do not combine phases. Do not rerun or roll back Phase 1 absent a concrete regression. Do not install skills before the planned compatibility-review phase.
+Phase 1's idle-start smoke test is accepted. Phase 2 is now in progress; inspect and verify its existing implementation rather than repeating it. The next action is a read-only Phase 2A rule audit and controlled task-tier/delegation fixtures. Preserve the working Phase 2B exporter. Do not mark Phase 2 complete or start Phase 3 until the remaining Phase 2 acceptance gate passes. Do not install skills before the planned compatibility-review phase.
 
 ### 7. Founder Council artefact rules
 
@@ -206,7 +220,7 @@ After each meaningful phase:
 
 The Owner is a product owner, not a professional programmer. Provide beginner-friendly step-by-step directions and ready-to-paste prompts. Do not ask the Owner to inspect diffs manually. Do not repeat answered questions. Explain exactly what is verified versus assumed.
 
-Start by fetching current main and reading all relevant workstream documents. Report the current phase and any divergence from this prompt. Phase 1 is complete: Cline opened idle after `cproj parmar-ai`, waited for the Owner's harmless read-only instruction, and reported only repository/branch/HEAD/status with no source reads or modifications, commit or push. Preserve the five untracked reports recorded in memory/current-state.md. The immediate next action is to plan Phase 2 separately: inspect existing global rules/references and current behavior, then propose minimal task-aware context-loading and evidence-based delegation changes. Keep this in Plan Mode until the plan is reviewed. Do not change model/provider/key, Cline configuration, cproj, safety/backup/test/CI/deployment safeguards, and do not add hard token/dollar caps.
+Start by fetching current main and reading all relevant workstream documents. Report the current phase and any divergence from this prompt. Phase 1 is complete: Cline opened idle after `cproj parmar-ai`, waited for the Owner's harmless read-only instruction, and reported only repository/branch/HEAD/status with no source reads or modifications, commit or push. Preserve the five untracked reports recorded in memory/current-state.md. Phase 2 is in progress. The permanent `save-cline-response` utility now has a reported 29-test synthetic pass and one Owner-received multi-section Markdown download (`latest_response_20261202_160303_IST.md`). Preserve it and do not reimplement absent a concrete regression. The immediate next action is a read-only audit of `~/.cline/rules/20-autonomous-engineering-workflow.md`, its expected three edits, backup and untouched policy hashes, followed by controlled Small/Medium/Major and delegation behavior tests. Phase 2A's live implementation is not yet independently verified. Do not change model/provider/key, Cline configuration, cproj, security/backup/test/CI/deployment safeguards, and do not add hard token/dollar caps.
 
 ## END OF PROMPT
 
