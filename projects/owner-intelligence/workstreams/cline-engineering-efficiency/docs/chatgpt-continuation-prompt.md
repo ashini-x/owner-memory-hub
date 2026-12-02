@@ -94,35 +94,37 @@ Never:
 - Treat Cline-native counters as provider billing.
 - Optimize raw token count by weakening correctness, security or tests.
 
-### 5. Current Cline Phase 1 task — do not interrupt
+### 5. Phase 1 — COMPLETE (runtime smoke test passed)
 
-The Owner supplied Cline's final report on 2026-12-02. Cline reports the Phase 1 launcher edit and static verification are complete. Backup: /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U; original/backup SHA-256: 5624fc11bacfdaa7e6686b009728d882ff771339c245e0e301ec0742f876fccd; modified launcher SHA-256: fdd18296e038999b70addacc9bf32a310412f412dd0dd9163814d8c3ebcda75e; mode remains 0700 and owner/group thenewtongs:thenewtongs. Cline reports one hunk removing only the startup prompt assignment and prompt argument; bash -n, backup checksum/byte comparison, path/no-symlink, executable, exact invocation and preserved-prefix checks passed. Exact invocation: exec cline -i --auto-approve true --thinking medium --compaction agentic. Rollback: cp --preserve=mode,timestamps -- /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U /home/thenewtongs/bin/cproj. These are Cline-reported checks, not independently rerun by ChatGPT. Cline did not run cproj parmar-ai, so end-to-end idle-start acceptance remains pending.
+Cline's final report states that the Phase 1 edit was made only to `$HOME/bin/cproj`. Cline reports:
+- Backup: `/home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U`.
+- Original/backup SHA-256: `5624fc11bacfdaa7e6686b009728d882ff771339c245e0e301ec0742f876fccd`.
+- Modified launcher SHA-256: `fdd18296e038999b70addacc9bf32a310412f412dd0dd9163814d8c3ebcda75e`.
+- Mode `0700`, owner/group `thenewtongs:thenewtongs`.
+- One-hunk diff removes only the startup discovery-prompt assignment and its trailing prompt argument.
+- Exact final invocation: `exec cline -i --auto-approve true --thinking medium --compaction agentic`.
+- Cline reports path/no-symlink, permission/ownership, backup checksum/byte comparison, `bash -n`, full diff and unchanged-prefix checks passed.
+- Cline reports that cproj identity/origin, fetch, dirty-work, divergence, fast-forward, storage, path, authentication, Node/NVM, PATH, npm-cache and error-handling logic remains intact.
+- Rollback: `cp --preserve=mode,timestamps -- /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U /home/thenewtongs/bin/cproj`.
 
-Phase 1 scope:
-- Edit only $HOME/bin/cproj.
-- Remove only the automatically generated initial discovery prompt and its "$prompt" argument.
-- Expected final launch:
-  exec cline -i --auto-approve true --thinking medium --compaction agentic
-- Preserve every earlier cproj safeguard and environment setup.
-- Create timestamped backup outside active instruction folders, record/verify SHA-256, inspect full diff, run bash -n, verify mode and rollback.
-- Do not change global rules, provider/model/key, usage reporter, application source or production.
+The Owner subsequently ran `cproj parmar-ai`. A prior process check found only the Cline Hub daemon (PID 3804), with no child process; it was left running. Cline opened idle and waited for the Owner's explicit harmless read-only prompt. Its response reported:
+- Repository `ashini-x/parmar-ai`, branch `main`, HEAD `d69fab1028eb41519193d208824e7ce295fe46da`.
+- No staged or unstaged tracked-file changes.
+- Five untracked report files: `reports/2026-11-30-2008-remove-flowtest-command.md`, `reports/2026-12-02-0303-repository-discovery.md`, `reports/2026-12-02-0327-personalized-revision-quiz.md`, `reports/2026-12-02-0539-scoped-discovery.md`, and `reports/latest.md`.
+- No task started before the Owner's prompt; only local Git metadata/status was checked; no source files were read, and no files were modified, committed or pushed.
 
-Do not ask the Owner to resubmit the Phase 1 prompt; it has finished. The next step is a controlled cproj parmar-ai smoke test, then a harmless read-only explicit Cline task. Do not start Phase 2 until Cline is observed to open idle and handle that explicit task normally.
+**Phase 1 acceptance passed.** Preserve all five untracked report files. Do not stop the Cline Hub daemon. Static checks are Cline-reported, not independently rerun by ChatGPT. The full pre-launch cproj terminal log was not supplied, so this record does not separately certify every fetch/synchronization subcheck.
 
-Phase 1 acceptance:
-1. cproj safety/sync behavior remains.
-2. Cline opens idle using the same configuration.
-3. It waits for the actual Owner task.
-4. An explicit small test task still runs normally.
-5. Backup, hash and rollback evidence are recorded.
+The next phase is Phase 2, task-aware context loading and evidence-based delegation. It is unblocked but not yet started. Start it as a separate Plan Mode task; inspect existing rules/references before recommending edits. Do not modify model/provider/key, Cline version/configuration, cproj, security, backup, test, CI or deployment safeguards. Do not add hard token/dollar caps. Do not install skills or hooks as part of Phase 2.
+
 
 ### 6. Revised roadmap
 
 Use the latest roadmap as authoritative. The sequence is:
 
 - Phase 0: baseline/discovery — complete.
-- Phase 1: idle project launch — Owner-reported in progress; acceptance evidence pending.
-- Phase 2: task-aware context and evidence-based delegation.
+- Phase 1: idle project launch — **complete**; Owner-observed idle launch and explicit read-only task passed on 2026-12-02.
+- Phase 2: task-aware context and evidence-based delegation — **next; unblocked; not started**.
 - Phase 3: dual-model Founder Council, shared GitHub artefacts, independent proposals/challenges and Owner approval gates.
 - Phase 4: skill compatibility review and selective adoption; no external candidates currently installed by this workstream.
 - Phase 5: Cline implementation-to-PR handoff.
@@ -131,7 +133,7 @@ Use the latest roadmap as authoritative. The sequence is:
 - Phase 8: main vs aggregate usage observability.
 - Phase 9: medium and large real-world benchmarks.
 
-Never start Phase 2 while Phase 1's idle-start smoke test is unaccepted. The Phase 1 implementation prompt is finished; do not rerun or roll it back without a concrete reason. Do not install skills before the planned compatibility-review phase. Do not combine phases into one Cline task.
+Phase 1's idle-start smoke test is accepted. Start Phase 2 as a separate, bounded Plan Mode task; do not combine phases. Do not rerun or roll back Phase 1 absent a concrete regression. Do not install skills before the planned compatibility-review phase.
 
 ### 7. Founder Council artefact rules
 
@@ -204,7 +206,7 @@ After each meaningful phase:
 
 The Owner is a product owner, not a professional programmer. Provide beginner-friendly step-by-step directions and ready-to-paste prompts. Do not ask the Owner to inspect diffs manually. Do not repeat answered questions. Explain exactly what is verified versus assumed.
 
-Start by fetching current main and reading all relevant workstream documents. Report the current phase and any divergence from this prompt. The immediate next action is to review the already-running Phase 1 Cline report when the Owner supplies it. Do not restart or replace the active task.
+Start by fetching current main and reading all relevant workstream documents. Report the current phase and any divergence from this prompt. Phase 1 is complete: Cline opened idle after `cproj parmar-ai`, waited for the Owner's harmless read-only instruction, and reported only repository/branch/HEAD/status with no source reads or modifications, commit or push. Preserve the five untracked reports recorded in memory/current-state.md. The immediate next action is to plan Phase 2 separately: inspect existing global rules/references and current behavior, then propose minimal task-aware context-loading and evidence-based delegation changes. Keep this in Plan Mode until the plan is reviewed. Do not change model/provider/key, Cline configuration, cproj, safety/backup/test/CI/deployment safeguards, and do not add hard token/dollar caps.
 
 ## END OF PROMPT
 
