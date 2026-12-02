@@ -1,215 +1,203 @@
-# Roadmap — Cline Engineering Efficiency
+# Roadmap — Cline Engineering Efficiency and AI Founder Council
 
 Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Outcome
 
-Use ChatGPT and Cline as complementary agents with clear boundaries. Avoid unnecessary startup discovery, duplicate source reading, avoidable team/subagent work and repeated PR/release coordination. Preserve full engineering validation and safe production delivery.
+Build a two-model AI Founder Council with clear role boundaries, independent technical planning, evidence-based challenge/resolution, shared GitHub records and a safe implementation-to-release process. Reduce avoidable startup discovery, repeated context, duplicate agent work and PR/release polling without sacrificing quality.
 
-This roadmap is sequential. A phase is not complete because a prompt was written or a code change was proposed. It is complete only after implementation, verification and recorded evidence.
+A phase is complete only after implementation, verification and recorded evidence. A document or prompt alone does not make a runtime workflow operational.
 
 ## Phase 0 — Baseline and discovery
 
 **Status: Complete.**
 
-Established Cline 3.0.76, GPT-6.2 Astra, Medium, agentic compaction, existing FreeModel-compatible provider, cproj launcher and registry, global instruction inventory, local repository mapping, usage reporter and the current workflow.
+Established Cline 3.0.76, GPT-6.2 Astra, Medium, agentic compaction, existing FreeModel-compatible provider, cproj launcher/registry, global instructions, local repository mapping and usage reporter.
 
-Verified the automatic initial prompt in cproj. It authorizes engineering when a project is selected and directs Cline to read repository instructions and discover architecture, tests, workflows and deployment conditions before implementation.
+Verified the initial cproj prompt starts a discovery task as soon as a project is selected. The diagnostic did not prove that all tracked source files are read.
 
-**Exit evidence:** December 2, 2026 startup diagnostic in the originating ChatGPT conversation; summarized in ../memory/current-state.md. The diagnostic did not prove that all tracked source files are read.
+Exit evidence: December 2, 2026 startup diagnostic recorded in memory/current-state.md.
 
 ## Phase 1 — Idle project launch
 
-**Status: Pending; first implementation phase.**
+**Status: In progress per Owner report; acceptance evidence pending.**
 
-### Scope
-Make cproj select/synchronize the repository and open Cline without a task prompt. Remove only the auto-discovery instruction and its argument from the final Cline invocation.
+Owner reports that the Phase 1 prompt has been submitted to Cline and Cline is currently running. Do not interrupt, replace or duplicate the active task.
 
-Expected final invocation:
+Scope: edit only $HOME/bin/cproj; remove only the automatically generated discovery prompt and its "$prompt" argument from the final Cline invocation. Expected launch:
 
 ~~~bash
 exec cline -i --auto-approve true --thinking medium --compaction agentic
 ~~~
 
-### Preserve
-- Project registry and name validation.
-- Canonical GitHub identity and origin checks.
-- Fetch configuration verification.
-- Dirty-work preservation and divergence handling.
-- Safe fast-forward behavior.
-- Storage guard and workspace checks.
-- NVM/Node activation, PATH and npm cache behavior.
-- Interactive mode, current model/provider, Medium, agentic compaction and auto-approval behavior.
+Preserve all cproj safety/sync/environment logic: registry, identity/origin and fetch checks, dirty-work protection, divergence handling, safe fetch/fast-forward, storage guard, NVM/Node, PATH, npm cache and error handling.
 
-### Required work
-1. Inspect the full current launcher and its safety comments.
-2. Create a timestamped backup outside active Cline instruction directories.
-3. Record and verify the backup hash.
-4. Change only the prompt creation/launch argument.
-5. Inspect the complete diff.
-6. Run shell syntax validation and relevant safe launcher checks.
-7. Verify executable mode, exact launch command and preserved safeguards.
-8. Record rollback instructions.
+Acceptance:
+1. Timestamped backup outside active instruction folders with verified SHA-256.
+2. Exact minimal diff reviewed.
+3. bash -n and executable mode pass.
+4. Exact Cline command verified.
+5. Existing cproj checks/sync still operate.
+6. Cline opens with the same model, Medium, compaction, provider and auto-approval and waits for an explicit task.
+7. A small explicit task runs normally.
+8. Rollback command recorded.
 
-### Acceptance
-- cproj completes the same safety checks and sync behavior as before.
-- Cline opens interactively and waits; no repository discovery starts before the Owner provides a task.
-- Model, reasoning, compaction, provider and credentials remain unchanged.
-- A subsequent explicit task can still run autonomously.
-- No source repo or production resource is modified.
+Do not begin Phase 2 until Phase 1 passes.
 
-Do not proceed to Phase 2 until Phase 1 passes.
-
-## Phase 2 — Task-aware context and delegation
+## Phase 2 — Task-aware context and evidence-based delegation
 
 **Status: Pending.**
 
-Inspect the current global rules and actual Cline behavior before changing policy. Make the smallest edits to the relevant existing rules; do not create another rule framework.
+Inspect existing global rules and observed Cline behavior. Make the smallest edits to existing instructions; do not create a second always-on framework.
 
 Desired behavior:
-- Always read applicable mandatory instructions.
-- Identify the requested outcome, affected components and critical dependency edges.
-- Read the relevant entry points, source files, schemas and tests.
-- Broaden investigation based on discovered dependencies, not a blanket request to inspect the entire repo.
-- Avoid duplicate reads when content/evidence has not changed.
-- Keep all mandatory tests complete and preserve diagnostics.
-- Use one main agent by default for small and medium work.
-- Spawn additional agents only for demonstrably independent parallel tasks or a justified high-value review on large work.
-- Avoid duplicate architecture discovery by multiple agents.
-- Keep specialist references additive and relevant.
+- Read applicable mandatory instructions.
+- Identify the requested outcome, affected components, interfaces and dependency edges.
+- Read task-relevant entry points, implementation, schemas/contracts and tests.
+- Broaden investigation when evidence requires it, not by a blanket entire-repo scan.
+- Avoid repeated reads when source/evidence is unchanged.
+- Preserve complete required validation and diagnostic output.
+- One main Cline agent by default for small/medium work.
+- Spawn only genuinely independent bounded tasks with demonstrated benefit.
+- Avoid multiple agents duplicating discovery or review.
+- Preserve specialist references selectively.
+
+Acceptance: policy diffs do not weaken safeguards; a controlled task demonstrates scoped discovery; main and aggregate usage separately recorded where available; no savings claims without comparable evidence.
+
+## Phase 3 — Dual-model Founder Council
+
+**Status: Vision and artefact templates documented on the current documentation branch; operational implementation pending.**
+
+Read docs/founder-council-vision.md, docs/council-artifact-templates.md and docs/cline-founder-council-handoff.md.
+
+Scope:
+- Establish ChatGPT as Product and Systems Strategist.
+- Establish Cline/GPT-6.2 Astra as Technical Co-Founder/CTO.
+- Owner remains CEO/Product Owner and decision authority.
+- Use Small/Medium/Major task tiers.
+- Medium: ChatGPT product brief -> Astra local investigation/proposal -> ChatGPT challenge -> Astra evidence-based response -> Owner acceptance of material design.
+- Major: both models prepare independent first proposals from same repository baseline before seeing the other's architecture; then cross-review and resolve material disagreements with evidence.
+- Store proposals, reviews, responses and accepted decisions in separate GitHub artefacts under council/<repository-slug>/<task-id>/.
+- Explicitly transfer exact branches, commit SHAs and file paths between environments.
+- Keep first release semi-manual; no claim of automatic agent-to-agent communication.
+- Preserve role-owned documents and avoid concurrent writes.
 
 Acceptance:
-- Rule diffs do not weaken security, testing, reporting, backup or release controls.
-- A controlled genuine task shows task-scoped discovery.
-- Main and aggregate usage are both recorded if available.
-- No savings claim without comparable evidence.
+1. Both roles have usable handoff prompts.
+2. Medium and Major workflows are distinct and repeatable.
+3. Each handoff identifies repository baseline and exact artefact commit/path.
+4. Material disagreements have evidence-based responses or remain visibly unresolved.
+5. Owner approval gates major architecture decisions.
+6. A real Medium task completes a Council planning round without implementation beginning before approval.
 
-## Phase 3 — Cline implementation-to-PR handoff
+## Phase 4 — Skill compatibility review and selective adoption
+
+**Status: Candidate register documented; no skill installed.**
+
+Review docs/skill-adoption-register.md.
+
+Tasks:
+- Verify actual Cline 3.0.76 CLI's Agent Skills discovery/loading/trigger support.
+- Review Ponytail's Cline-specific adapter, not just its marketing claims.
+- Review Superpowers methods individually; do not assume current native Cline harness support.
+- Review selected Founder Skill business procedures; do not treat simulated consumers as actual market validation.
+- Review Cline review-team only for appropriate high-risk tasks.
+- Build small custom skills only when recurring tasks justify them.
+- Keep all specialist procedures on-demand; do not duplicate global rules.
+- Pin upstream source/revision and record licence, provenance, modified files and rollback.
+
+Acceptance:
+- One skill adopted at a time after Owner approval.
+- Security/compatibility/overlap review recorded.
+- Controlled non-production task validates triggering and value.
+- Existing global rules, provider, launcher and safeguards remain.
+- No unbounded subagents, hooks or automatic update mechanism.
+
+## Phase 5 — Cline implementation-to-PR handoff
 
 **Status: Pending.**
 
-Update the existing autonomous workflow rule so Cline's normal engineering responsibility ends after a complete PR handoff.
+Update existing workflow rule so Cline's normal responsibility ends after a complete PR handoff.
 
 Cline must:
-- Investigate relevant local context.
-- Implement the task.
-- Add/update appropriate tests.
-- Run all mandatory local validation.
+- Verify local repository identity, branch, starting SHA and worktree.
+- Investigate task-relevant code and applicable project instructions.
+- Implement the approved design.
+- Add/update tests and run all mandatory local checks.
+- Preserve exit codes, failures, stderr and warnings.
 - Review the complete diff and correct defects.
-- Commit on a feature branch, push and create the PR.
-- Provide exact repository, branch, PR URL, base/head SHA, changed-file summary, test commands/results, warnings, review notes, risks and deployment considerations.
-- Identify its session ID and main/aggregate usage when available.
+- Commit on a feature branch, push and create/update the PR.
+- Report repository, branch, PR URL/number, base/head SHA, changed files, exact tests/counts, CI evidence, review findings, risks, deployment notes, Cline session ID and main/aggregate usage where available.
 
-After a valid handoff, Cline stops routine PR polling, merging and deployment coordination. It remains available for focused corrections returned by ChatGPT.
+After complete handoff, stop routine PR polling, merging and deployment coordination. Resume for focused correction requests.
 
-Do not stop Cline immediately after opening an incomplete or unvalidated PR.
+Acceptance: complete validated handoff, exact SHA, no direct push to main/force-push/gate bypass, correction loop works on the same PR branch.
 
-Acceptance:
-- A real PR handoff contains all required evidence.
-- All local mandatory checks were completed.
-- No direct push to main, force push or release-gate bypass.
-- Cline can resume and update the same PR branch for a correction.
-
-## Phase 4 — ChatGPT independent PR review
+## Phase 6 — ChatGPT independent PR review
 
 **Status: Pending.**
 
-Use connected GitHub capabilities when available. Review the PR independently from Cline.
+Review actual PR evidence, not Cline's summary alone:
+1. Verify repository, PR state, base and latest head SHA.
+2. Fetch complete changed-file list and patches.
+3. Inspect relevant neighbouring code and instructions.
+4. Evaluate correctness, architecture, maintainability and scope.
+5. Check security, privacy, auth, data integrity, idempotency, retries and concurrency as applicable.
+6. Assess tests and failure-case coverage.
+7. Check CI on the exact current PR head.
+8. Inspect reviews/comments/unresolved threads.
 
-Review sequence:
-1. Verify repository, PR state, base branch, latest head SHA and changed-file inventory.
-2. Fetch and inspect the full PR patch.
-3. Inspect relevant surrounding code and mandatory project instructions.
-4. Evaluate correctness, architecture, maintainability, regression risk and scope control.
-5. Review security, authentication/authorization, privacy, data integrity, idempotency, retries and concurrency where applicable.
-6. Inspect tests and determine whether they meaningfully exercise the changes.
-7. Check required GitHub Actions and status evidence for the exact PR head.
-8. Inspect reviews, comments and unresolved threads.
+Verdicts: PASS, FIX REQUIRED or NOT VERIFIED. Re-review after every new head SHA.
 
-Review verdicts:
-- PASS: no blocking issue found and evidence complete.
-- FIX REQUIRED: precise defects returned to Cline; no approval/merge.
-- NOT VERIFIED: required evidence unavailable or stale.
+Acceptance: exact-SHA review, no stale-head approval, blockers fixed and all required checks/approvals present.
 
-If Cline pushes a correction, restart review against the new exact head SHA.
-
-Acceptance:
-- Review report cites the exact head SHA.
-- No stale-head approval.
-- Blocking defects are fixed and re-reviewed.
-- All required CI and approval conditions are met.
-
-## Phase 5 — ChatGPT merge and release coordination
+## Phase 7 — ChatGPT merge and release coordination
 
 **Status: Pending.**
 
-Once review passes:
-- Recheck the PR's latest head SHA immediately before merge.
-- Confirm required checks, required approvals, conversation resolution, mergeability and branch policy.
-- During initial rollout, obtain Owner authorization before merge.
-- Use the GitHub merge action with an expected-head-SHA guard when available.
-- Never bypass required protections or use a force operation.
-- After merge, inspect the merge commit and existing deployment workflow.
+- Recheck latest PR head immediately before merge.
+- Confirm required checks, reviews, conversation resolution, mergeability and branch policy.
+- Obtain Owner authorization during rollout.
+- Use expected-head-SHA guard where available.
+- Do not bypass protections or use force operations.
+- Verify merge commit and existing deployment workflow.
 - Verify exact deployed revision, environment, rollout/traffic evidence and health checks where accessible.
-- Do not manually change Cloudflare configuration or secrets merely to complete verification.
-- If connector capability is insufficient, use the existing trusted deployment workflow and ask the Owner for the exact required local evidence.
+- If connector access is insufficient, request specific local evidence rather than guessing.
 
-Acceptance:
-- Merged SHA is known.
-- Deployment is tied to the intended revision.
-- Required production smoke checks pass.
-- Any deployment discrepancy is reported as unresolved, not assumed successful.
+Acceptance: known merge SHA, intended deployed revision, required production checks passed, discrepancies explicitly reported.
 
-## Phase 6 — Usage observability
+## Phase 8 — Usage observability
 
 **Status: Pending.**
 
-Investigate whether the existing `~/bin/cline-usage-report` can safely expose main-session and aggregate native usage separately. Do not create a second monitoring utility or install hooks.
+Investigate whether existing ~/bin/cline-usage-report can safely expose main-session and aggregate native usage separately. Do not create another monitor or install hooks.
 
-Show separately when available:
-- Main-session input, cache-read, output and reasoning.
-- Aggregate input, cache-read, output and reasoning.
-- Duration, metric-bearing messages and classification.
-- Subagent/team counts only when structurally evidenced.
-- Missing/unknown counters explicitly.
+Keep input, cache-read, output and reasoning separate. Show unknown fields as unknown. Report team counts only where structurally evidenced. Keep CSV compatibility and classifications. Test missing aggregate fields, mismatches and incomplete sessions.
 
-Preserve the existing reporter's classifications and safeguards. Keep CSV export and current commands compatible unless a separately tested change is justified.
+Do not claim provider-billed usage or token savings without matching provider evidence.
 
-Acceptance:
-- Main and aggregate values are not confused.
-- Synthetic tests cover missing aggregate fields, mismatches and incomplete sessions.
-- Existing tests pass.
-- No claim of provider billed usage or token savings without matching provider evidence.
-
-## Phase 7 — Real-world benchmarks
+## Phase 9 — Real-world benchmarks
 
 **Status: Pending.**
 
-Benchmark 1: personalized revision quiz, PR #439, is complete and recorded in benchmark-01-personalized-revision.md.
+Benchmark 1, Personalized Revision Quiz, PR #439, is complete in docs/benchmark-01-personalized-revision.md.
 
-Benchmark 2: one genuine medium engineering task in an existing application repository.
-Benchmark 3: one genuine large engineering task involving meaningful cross-component work.
+Benchmark 2: genuine Medium feature using the Council.
+Benchmark 3: genuine Major/large engineering task using independent proposals and cross-review.
 
-For each benchmark record:
-- Task statement, category, repository and starting commit.
-- Exact Cline session ID and duration.
-- Main and aggregate usage separately.
-- Input, cache-read, output and reasoning separately.
-- Team/subagent activity when available.
-- Changed files and task complexity.
-- Full test/TypeScript/build/CI evidence.
-- Independent review findings and correction rounds.
-- PR head, merge SHA, deployment evidence and manual acceptance.
-- Any limitations, unknowns and failures.
+Record task complexity, baseline SHA, model/provider/config, session IDs, duration, main and aggregate telemetry separately, agent activity, changed files, tests, CI, review findings, corrections, PR/merge/deploy evidence and Owner acceptance.
 
-Do not invent an industry-standard token threshold. Compare like task categories and evaluate quality-adjusted delivery.
+Compare the Council against a simpler workflow where practical. Do not invent token thresholds or claim superiority from one task. Quality-adjusted delivery is the metric.
 
-## Continuous documentation rule
+## Continuous documentation and handoff rules
 
-At the end of every phase or benchmark:
+After every phase:
 1. Update memory/current-state.md.
-2. Update the relevant roadmap status and evidence.
-3. Record any newly accepted Owner decision in memory/decisions.md.
-4. Add or update the benchmark record.
-5. Refresh the ChatGPT continuation prompt so it resumes from the latest exact checkpoint.
-6. Commit the documentation update through the repository's reviewed process.
+2. Update this roadmap and acceptance evidence.
+3. Record only Owner-approved decisions in memory/decisions.md.
+4. Update relevant benchmark.
+5. Refresh both ChatGPT and Cline handoff prompts.
+6. Submit a documentation PR and verify manifest validation on its exact head.
+7. After merge, record exact main/merge SHA and successful validation run.
+
+The latest merged main and memory/current-state.md are authoritative.
