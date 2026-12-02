@@ -4,7 +4,11 @@
   "displayName": "Owner Gemini Intelligence",
   "projectRoot": "projects/owner-intelligence",
   "sourceRepositories": [
-    {"fullName": "ashini-x/parmar-ai", "role": "application-source", "description": "Owner Intelligence implementation repository; source code is not copied into this hub."}
+    {
+      "fullName": "ashini-x/parmar-ai",
+      "role": "application-source",
+      "description": "Owner Intelligence implementation repository; source code is not copied into this hub."
+    }
   ],
   "memory": {
     "activeFiles": [
@@ -13,5 +17,12 @@
       "projects/owner-intelligence/memory/decisions.md"
     ]
   },
-  "workstreams": []
+  "workstreams": [
+    {
+      "workstreamId": "f2b1e0c7-8a34-4db9-9b7c-2e4a6d813f20",
+      "slug": "cline-engineering-efficiency",
+      "displayName": "Cline Engineering Efficiency",
+      "manifestPath": "projects/owner-intelligence/workstreams/cline-engineering-efficiency/manifest.json"
+    }
+  ]
 }
