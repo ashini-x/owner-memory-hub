@@ -1,128 +1,129 @@
-# Current State — Cline Engineering Efficiency
+# Current State — Cline Engineering Efficiency and AI Founder Council
 
 Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Overall status
 
-**Workstream opened and documented. Implementation has not yet started.**
+**Founder Council vision and documentation are being added. Runtime implementation is not yet complete.**
 
-The objective and target operating model are established. Phase 0 discovery and the first real-world benchmark are complete. The next implementation action is Phase 1: remove the automatic engineering discovery prompt from cproj while preserving all existing launcher safety behavior.
+Phase 0 baseline/discovery and Benchmark 1 are complete. The Owner reports that the Phase 1 cproj correction prompt has already been submitted to Cline and Cline is currently running it. No final report or acceptance evidence has been reviewed yet. Do not interrupt, replace or duplicate that live task.
+
+The Owner has now approved the direction to document and build a two-model AI Founder Council: ChatGPT as Product and Systems Strategist; Cline/GPT-6.2 Astra as Technical Co-Founder/CTO; GitHub as the initial shared discussion room; Owner as final decision-maker. Detailed vision, skill review, templates and Cline handoff documents have been created on branch docs/founder-council-vision-20261202. The documentation PR has not yet been opened or merged as of this snapshot.
 
 ## Phase status
 
 | Phase | Description | Status |
 |---|---|---|
 | 0 | Baseline and environment investigation | Complete |
-| 1 | Make cproj open Cline idle; remove automatic startup task | Pending — next |
-| 2 | Task-aware context loading and evidence-based delegation policy | Pending |
-| 3 | Cline PR handoff contract | Pending |
-| 4 | ChatGPT independent PR review | Pending |
-| 5 | ChatGPT merge and release coordination | Pending |
-| 6 | Main-session and aggregate usage observability | Pending |
-| 7 | Medium and large real-world benchmarks | Pending |
+| 1 | Make cproj open Cline idle; remove automatic startup task | In progress — Owner reports prompt submitted and Cline running; verification pending |
+| 2 | Task-aware context loading and evidence-based delegation | Pending — do not start before Phase 1 acceptance |
+| 3 | Dual-model Founder Council: independent planning, challenges, GitHub discussion and Owner approval | Vision documented on current docs branch; operational implementation pending |
+| 4 | Review compatibility and selectively adopt native/external skills | Research register documented; nothing installed; implementation pending |
+| 5 | Cline implementation-to-PR handoff contract | Pending |
+| 6 | ChatGPT independent PR review | Pending |
+| 7 | ChatGPT merge/release coordination | Pending |
+| 8 | Main-session and aggregate usage observability | Pending |
+| 9 | Medium and large real-world benchmarks | Pending |
+
+## Current documentation change
+
+- Repository: ashini-x/owner-memory-hub.
+- Verified main before this documentation branch: b52fdcece73e567c6aff7a51461881c5e5921668.
+- Working branch: docs/founder-council-vision-20261202.
+- New documents created on the branch:
+  - docs/founder-council-vision.md
+  - docs/skill-adoption-register.md
+  - docs/council-artifact-templates.md
+  - docs/cline-founder-council-handoff.md
+- Existing workstream documents being updated:
+  - memory/overview.md
+  - memory/current-state.md
+  - memory/decisions.md
+  - docs/roadmap.md
+  - docs/operating-model.md
+  - docs/chatgpt-continuation-prompt.md
+- All changes are documentation-only. No application source, Cline runtime config, global rules, provider/key, launcher, Cloudflare, production binding or secrets have been changed by this documentation task.
+- Do not claim the docs are on main until the PR is reviewed, checks pass and the merge is verified.
 
 ## Verified environment baseline
 
-- Cloud Shell host previously reported: `cs-696963151611-default`.
-- User home: `/home/thenewtongs`.
-- Node.js: `v22.23.5`.
-- npm: `10.9.9`.
-- Cline: `3.0.76`.
-- Cline model: `gpt-6.2-astra`.
+- Cloud Shell host previously reported: cs-696963151611-default.
+- User home: /home/thenewtongs.
+- Node.js: v22.23.5.
+- npm: 10.9.9.
+- Cline: 3.0.76.
+- Cline model: gpt-6.2-astra.
 - Reasoning: Medium.
 - Compaction: agentic.
 - Provider: existing OpenAI-compatible FreeModel configuration.
-- Launcher: `$HOME/bin/cproj`.
-- Registry: `$HOME/.config/cproj/registry.tsv`.
-- Relevant local checkout: `$HOME/workspace/parmar-ai`.
-- Existing global rules: `00-cloud-engineering.md`, `10-git-hygiene.md`, `20-autonomous-engineering-workflow.md`, `40-context-efficient-file-reading.md`.
-- Existing specialist references: `10-engineering-reporting.md`, `20-backblaze-engineering-backup.md`, `30-github-investigation.md`.
-- Keep the existing FreeModel key/provider/endpoint, NVM/Node setup, cproj safeguards, storage guard and npm cache configuration unchanged.
+- Launcher: $HOME/bin/cproj.
+- Registry: $HOME/.config/cproj/registry.tsv.
+- Relevant local checkout: $HOME/workspace/parmar-ai.
+- Existing global rules: 00-cloud-engineering.md, 10-git-hygiene.md, 20-autonomous-engineering-workflow.md, 40-context-efficient-file-reading.md.
+- Existing specialist references: 10-engineering-reporting.md, 20-backblaze-engineering-backup.md, 30-github-investigation.md.
+- Preserve the existing FreeModel key/provider/endpoint, NVM/Node setup, cproj safeguards, storage guard and npm cache configuration.
 
-These are the values captured in the December 2, 2026 diagnostics/handoff. Reconfirm live values before future changes; do not assume they remain current.
+These are values from December 2 diagnostics/handoffs. Reconfirm live values before any change.
 
 ## Phase 0 findings
 
-The current cproj launcher performs safety checks and synchronization, changes to the selected repository, and then launches Cline with an initial prompt. That prompt says the project selection authorizes engineering and instructs Cline to read repository instructions and mandatory documents and discover architecture, tests, workflows and deployment conditions before implementation.
+The cproj launcher performs valuable safety checks and synchronization, changes to the selected repository, then launches Cline with an initial discovery prompt. That prompt tells Cline project selection authorizes engineering and to discover architecture/tests/workflows/deployment conditions before the Owner supplies a task.
 
-This means **project selection itself starts an autonomous discovery task**. It is the direct, verified reason Cline begins working before the Owner supplies a feature request.
+This means project selection itself starts an autonomous discovery task. The diagnostic did not prove that every tracked source file was read. For parmar-ai it recorded 311 tracked files, 4 untracked files and one root AGENTS.md among the enumerated instruction paths.
 
-The diagnostic did not prove that Cline reads every file in the repository. For parmar-ai it recorded 311 tracked files, 4 untracked files, one root AGENTS.md and no other matching project-local instruction files among the enumerated paths. Actual source-file read counts for the startup behavior have not yet been measured.
-
-The global instruction inventory was four rules plus three specialist references. Do not delete or broadly shrink these without evidence.
-
-The launcher also contains valuable protections: registry/identity checks, exact origin and fetch configuration validation, dirty-work detection, safe fetch/fast-forward behavior, storage checks, Node/NVM activation and an external npm cache. Those must remain.
+The launcher has protections that must remain: registry and identity checks, exact origin/fetch configuration validation, dirty-work preservation, divergence handling, safe fetch/fast-forward, storage checks, Node/NVM activation, PATH and external npm cache.
 
 ## Benchmark 1 — Personalized Revision Quiz
 
-**Status: implemented, merged, deployed and manually accepted by the Owner.**
+Status: implemented, merged, deployed and manually accepted.
 
-Source repository: `ashini-x/parmar-ai`.
-
-- Starting main SHA: `7cda86a0a8c7202f3e178d421df02e3aeb859f1b`.
-- PR: #439 — https://github.com/ashini-x/parmar-ai/pull/439
-- Reviewed PR head: `3a2dda51ce3630cbb6cf44eacc39808b3e993744`.
-- Required checks: four passed. Cloudflare build passed.
-- Merged/deployed revision: `d69fab1028eb41519193d208824e7ce295fe46da`.
-- Production deployment run: https://github.com/ashini-x/parmar-ai/actions/runs/46802445157
-- Deployment job: https://github.com/ashini-x/parmar-ai/actions/runs/46802445157/job/143192498257
-- Acceptance artifact: https://github.com/ashini-x/parmar-ai/actions/runs/46802445157/artifacts/15567147776
-- Production version: `5aceb7d1-d416-4007-ba72-73b4f375ad44`, confirmed at 100% traffic.
-- Validation: 605/605 Worker tests, 71/71 Node tests, 21/21 release-scope tests; TypeScript, four Worker bundle dry-runs and student integration validation passed.
-- Independent review caught and fixed a retry topic-loss issue, Fatman mode forcing text instead of a poll, and addressed commands reaching the wrong registered bot.
-- Repository-wide formatting remained red on the same 265 tracked paths as clean main; the change added no path to that list.
+Source repository: ashini-x/parmar-ai.
+- PR #439: https://github.com/ashini-x/parmar-ai/pull/439
+- Starting main SHA: 7cda86a0a8c7202f3e178d421df02e3aeb859f1b.
+- Reviewed PR head: 3a2dda51ce3630cbb6cf44eacc39808b3e993744.
+- Required checks: four passed; Cloudflare build passed.
+- Merged/deployed SHA: d69fab1028eb41519193d208824e7ce295fe46da.
+- Deployment run: https://github.com/ashini-x/parmar-ai/actions/runs/46802445157
+- Production version: 5aceb7d1-d416-4007-ba72-73b4f375ad44, confirmed at 100% traffic.
+- Tests: 605/605 Worker, 71/71 Node and 21/21 release-scope passed; TypeScript and four Worker bundle dry-runs passed.
+- Independent review caught and fixed retry topic loss, Fatman poll/text mismatch and addressed-command routing.
+- Owner confirmed live Telegram acceptance.
 - No provider configuration, quota policy, production binding or database schema changed.
-- The Owner confirmed live Telegram acceptance, including the Help → Revision information path, the empty-revision-history response without a poll/quota charge, and the populated revision-history path producing a native quiz. Manual test evidence is Owner-confirmed, not an automated Telegram-client artifact.
+- Formatting remained red on the same 265 tracked paths as clean main; the feature added no path to that list.
 
-### Cline telemetry for the likely implementation session
+Telemetry is documented in docs/benchmark-01-personalized-revision.md. The candidate session attribution is probable, not fully proven. That source document is authoritative for the recorded session ID and counters. Main and aggregate usage must stay separate; no savings claim was established.
 
-Candidate session: `1796180390834_i2nrc`.
+## Founder Council vision
 
-- Started: 2026-12-02T02:59:50.836Z.
-- Ended: 2026-12-02T03:33:20.381Z.
-- Duration: approximately 33 minutes 29 seconds.
-- 66 metric-bearing messages.
-- Status: VERIFIED by the existing reporter (session summary and message-level sums agree).
-- Main-session input: 6,634,821.
-- Main-session cache-read: 6,146,485.
-- Main-session output: 18,623.
-- Reasoning: unavailable/unknown.
-- Native session history additionally showed aggregate input 10,030,867, aggregate cache-read 8,916,354 and aggregate output 39,172.
-- Team/spawn capabilities were enabled and the engineering report mentioned three teammate runs. The aggregate field's detailed composition was not independently decomposed.
-- The session timestamp and repository/task context make this a strong candidate for the feature work, but the Cline final report did not record the session ID. Treat attribution as probable, not fully proven.
-- The usage reporter's `session` and `compare` commands were also run with the literal placeholder `SESSION_ID` once and returned no rows; the correct ID was subsequently queried successfully.
-- A pre-task usage snapshot was captured at 2026-12-02T02:07:09Z. No reliable before/after token-savings comparison was established.
-- These are Cline-native counters, not verified FreeModel billed-token totals. Do not claim measured savings.
+The Owner wants a two-model organisation:
+- ChatGPT (Go app/web Think, not Codex): Product and Systems Strategist, product brief author, independent challenger, actual PR reviewer, release coordinator and memory maintainer using only available connected actions.
+- Cline + GPT-6.2 Astra (FreeModel, Medium, agentic compaction): Technical Co-Founder/CTO, local codebase investigator, technical planner, implementation and validation engineer.
+- Owner: CEO/Product Owner, final authority for material architecture and release.
+- GitHub/Owner Memory Hub: versioned artefacts to bridge the separate environments.
+- Project source repos/GitHub Actions/Cloudflare: canonical code, CI and production pipeline.
 
-## Next action — Phase 1
+The vision deliberately distinguishes desired future workflow from current reality. The initial exchange is semi-manual: exact GitHub artefacts and explicit prompts. No direct automatic agent-to-agent messaging or shared tool context is claimed.
 
-Use Cline GPT-6.2 Astra with Medium reasoning to make a minimal change to `$HOME/bin/cproj`:
+For small tasks, use a lightweight plan. For Medium tasks, Astra independently investigates/plans and ChatGPT challenges it. For Major architecture/security/data/provider changes, both produce independent first proposals from the same repository baseline before seeing each other's architecture, then cross-review and resolve disagreements with evidence. Owner approval is required before implementing material architecture changes.
 
-- Preserve the entire safety/sync/environment path.
-- Remove only the automatically generated engineering discovery prompt from the final Cline invocation.
-- The expected invocation becomes: `exec cline -i --auto-approve true --thinking medium --compaction agentic`.
-- Create and verify a timestamped backup before modification.
-- Verify the diff, shell syntax, executable permissions and exact resulting command.
-- Do not modify global rules, source repositories, GitHub protections, Cloudflare, provider/model settings, credentials or usage tooling in Phase 1.
+## Skill adoption status
 
-### Phase 1 acceptance
+Reviewed candidates documented in docs/skill-adoption-register.md:
+- Ponytail: principles and Cline adapter candidate; inspect exact adapter and avoid unreviewed full rule bundle.
+- Superpowers: adapt selected brainstorming/planning/TDD/debugging/verification methods; current upstream harness list does not list Cline, so do not assume plug-and-play support.
+- Founder Skill: selected venture/business lenses only; Claude-oriented and consumer simulations are not real customer evidence.
+- Cline review-team: optional specialist subagents for major/high-risk changes only.
+- Cline native Agent Skills: verify actual Cline 3.0.76 CLI support before use.
 
-1. Run `cproj parmar-ai`.
-2. cproj completes its existing repository safety checks and synchronization.
-3. Cline opens in interactive mode with the same model/thinking/compaction configuration.
-4. Cline waits for the Owner's actual instruction and does not autonomously start source discovery.
-5. A small explicit task can then be provided to confirm normal task execution still works.
-6. The backup and rollback command are recorded.
+No external skill has been installed or approved by this workstream. No global Cline rule/configuration changes have been made for skill adoption.
 
-Do not begin Phase 2 until Phase 1 is verified.
+## Immediate next action
 
-## Current checkpoint
+1. Let the already-running Phase 1 Cline task finish.
+2. Obtain its complete report; verify backup path/hash, exact launcher diff, bash syntax, executable mode, preserved cproj safeguards and exact invocation.
+3. Confirm that cproj opens Cline idle and that Cline waits for an explicit task.
+4. Record evidence and update Phase 1 status through a reviewed PR.
+5. Only after Phase 1 acceptance, begin Phase 2 task-aware context/delegation policy.
+6. Then operationalise Phase 3 Founder Council using the vision and templates. Verify skill support/adoption in Phase 4 only after the current task is safely closed.
 
-- Workstream documentation PR #3: https://github.com/ashini-x/owner-memory-hub/pull/3
-- PR #3 merged successfully on 2026-12-02.
-- Reviewed PR head: `aeb792d574c9cb9b9c9d6033863141241d2fba32`.
-- Merge commit and verified owner-memory-hub main SHA: `b4dbfe526ecc89338a00e1930f8f933c8b1368c4`.
-- Manifest validation passed on the PR head and again on the post-merge main commit. Main check run: https://github.com/ashini-x/owner-memory-hub/actions/runs/46816553937
-- The workstream is now present in the repository's project manifest and its own explicit workstream manifest.
-- Current phase: Phase 0 complete; Phase 1 is next. No implementation changes have begun.
-- Next operator action: open a new ChatGPT conversation using `docs/chatgpt-continuation-prompt.md` if needed, then prepare and execute Phase 1 only.
+Do not ask the Owner to resubmit the running prompt. Do not modify the active Cline session. The workstream must not start multiple Cline tasks that compete for the same environment.
