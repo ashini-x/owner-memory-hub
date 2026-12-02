@@ -96,7 +96,7 @@ Never:
 
 ### 5. Current Cline Phase 1 task — do not interrupt
 
-The Owner said on 2026-12-02 that the Phase 1 prompt to remove cproj's automatic discovery prompt had been submitted and Cline was running it. This is Owner-reported in-progress status; no final report had yet been reviewed when this handoff was prepared.
+The Owner supplied Cline's final report on 2026-12-02. Cline reports the Phase 1 launcher edit and static verification are complete. Backup: /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U; original/backup SHA-256: 5624fc11bacfdaa7e6686b009728d882ff771339c245e0e301ec0742f876fccd; modified launcher SHA-256: fdd18296e038999b70addacc9bf32a310412f412dd0dd9163814d8c3ebcda75e; mode remains 0700 and owner/group thenewtongs:thenewtongs. Cline reports one hunk removing only the startup prompt assignment and prompt argument; bash -n, backup checksum/byte comparison, path/no-symlink, executable, exact invocation and preserved-prefix checks passed. Exact invocation: exec cline -i --auto-approve true --thinking medium --compaction agentic. Rollback: cp --preserve=mode,timestamps -- /home/thenewtongs/cproj-backup-20261202T054244Z-ujZO7U /home/thenewtongs/bin/cproj. These are Cline-reported checks, not independently rerun by ChatGPT. Cline did not run cproj parmar-ai, so end-to-end idle-start acceptance remains pending.
 
 Phase 1 scope:
 - Edit only $HOME/bin/cproj.
@@ -107,7 +107,7 @@ Phase 1 scope:
 - Create timestamped backup outside active instruction folders, record/verify SHA-256, inspect full diff, run bash -n, verify mode and rollback.
 - Do not change global rules, provider/model/key, usage reporter, application source or production.
 
-Do not ask the Owner to resubmit the prompt or restart Cline. Ask for the current Cline final report after it finishes. If it is still running, do not interrupt it.
+Do not ask the Owner to resubmit the Phase 1 prompt; it has finished. The next step is a controlled cproj parmar-ai smoke test, then a harmless read-only explicit Cline task. Do not start Phase 2 until Cline is observed to open idle and handle that explicit task normally.
 
 Phase 1 acceptance:
 1. cproj safety/sync behavior remains.
@@ -131,7 +131,7 @@ Use the latest roadmap as authoritative. The sequence is:
 - Phase 8: main vs aggregate usage observability.
 - Phase 9: medium and large real-world benchmarks.
 
-Never start Phase 2 while Phase 1 is unaccepted. Do not install skills while Phase 1 is running. Do not combine phases into one Cline task.
+Never start Phase 2 while Phase 1's idle-start smoke test is unaccepted. The Phase 1 implementation prompt is finished; do not rerun or roll it back without a concrete reason. Do not install skills before the planned compatibility-review phase. Do not combine phases into one Cline task.
 
 ### 7. Founder Council artefact rules
 
