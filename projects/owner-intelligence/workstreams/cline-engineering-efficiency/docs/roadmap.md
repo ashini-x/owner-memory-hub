@@ -44,10 +44,15 @@ Rollback information is retained in memory/current-state.md. Preserve the cproj 
 
 ## Phase 2 — Task-aware context and evidence-based delegation
 
-**Status: Next; unblocked; not started.**
+**Status: In progress. Phase 2B response-export utility: 29 synthetic tests reported passing and first multi-section live Markdown download received by Owner. Phase 2A policy rule: implementation and controlled acceptance still require read-only verification.**
 
-Inspect existing global rules and observed Cline behavior. Make the smallest edits to existing instructions; do not create a second always-on framework.
+Phase 2 has two separate work packages.
 
+**Phase 2A — task-aware policy:** the Owner approved three changes to `~/.cline/rules/20-autonomous-engineering-workflow.md`: scope/mode-limited lifecycle; provisional task tiers with explicit risk-based escalation; and delegation with inherited authority and main-agent accountability. The live implementation, current hash, backup and unchanged policy control hashes are not yet independently verified from the supplied latest report. A read-only audit and controlled behavior fixtures remain required.
+
+**Phase 2B — response export:** `$HOME/bin/save-cline-response` is reported installed at mode `0700`, new SHA-256 `99fa36620f08660016bc1e4e15a655e0a9d15bb40eebfb3b6d43cc45e24e73b4`. Cline reports 29 synthetic tests passed. The no-argument selector uses the uniquely latest timezone-aware session-record `updated_at`; tied or invalid activity fails closed. A running session is refused. Detached idle sessions require the Owner to confirm the visible answer by typing `EXPORT`. The Owner has received `latest_response_20261202_160303_IST.md`, a UTF-8 Markdown file of 6,279 bytes and 68 lines containing multiple sections, tables and a fenced code block. This confirms one real multi-section browser download. ChatGPT did not independently compare the file byte-for-byte against the original Cline message artifact.
+
+Keep Phase 2 open until Phase 2A's exact live rule, backup and control hashes are audited and the policy behavior is demonstrated by controlled Small/Medium/Major and delegation fixtures. Preserve the working exporter; no reimplementation is needed absent a concrete regression. Do not move to Phase 3 prematurely.
 Desired behavior:
 - Read applicable mandatory instructions.
 - Identify the requested outcome, affected components, interfaces and dependency edges.
