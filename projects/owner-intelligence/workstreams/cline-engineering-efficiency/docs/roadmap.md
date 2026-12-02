@@ -40,7 +40,7 @@ exec cline -i --auto-approve true --thinking medium --compaction agentic
 
 Rollback information is retained in memory/current-state.md. Preserve the cproj backup; do not change the launcher again absent a concrete regression.
 
-**Phase 1 acceptance: PASS. Phase 2 is unblocked but has not started.**
+**Phase 1 acceptance: PASS. Phase 2 has since started and remains in progress; see the Phase 2 work-package status below.**
 
 ## Phase 2 — Task-aware context and evidence-based delegation
 
