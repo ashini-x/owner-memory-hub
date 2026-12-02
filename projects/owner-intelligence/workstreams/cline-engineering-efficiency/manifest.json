@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "projectId": "6d0bf6d4-59a2-4df2-9389-6d04100d8d84",
+  "workstreamId": "f2b1e0c7-8a34-4db9-9b7c-2e4a6d813f20",
+  "slug": "cline-engineering-efficiency",
+  "displayName": "Cline Engineering Efficiency",
+  "memory": {
+    "activeFiles": [
+      "projects/owner-intelligence/workstreams/cline-engineering-efficiency/memory/overview.md",
+      "projects/owner-intelligence/workstreams/cline-engineering-efficiency/memory/current-state.md",
+      "projects/owner-intelligence/workstreams/cline-engineering-efficiency/memory/decisions.md"
+    ]
+  },
+  "features": []
+}
