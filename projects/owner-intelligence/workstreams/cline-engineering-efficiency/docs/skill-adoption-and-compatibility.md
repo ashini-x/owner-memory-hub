@@ -30,10 +30,10 @@ Purpose: pragmatic senior-engineer approach—inspect existing code/platform fea
 Compatibility note: current upstream describes Cline as an instruction-only adapter. It loads an always-on ruleset but does not provide the richer skill commands supported in some other hosts. Its benchmark numbers are the author's own results, not a guaranteed outcome in this environment.
 
 Recommendation:
-- Study §skills/ponytail/SKILL.md§ and the Cline adapter.
+- Study `skills/ponytail/SKILL.md` and the Cline adapter.
 - Consider adopting only non-conflicting principles into the existing context-efficient rule after Phase 1 and a full diff review.
-- Do not blindly copy a large always-on §AGENTS.md§/ruleset; measure startup/context overhead and check for duplication.
-- Do not assume §/ponytail-review§, §/ponytail-audit§ or other host-specific commands work in Cline 3.0.76.
+- Do not blindly copy a large always-on `AGENTS.md`/ruleset; measure startup/context overhead and check for duplication.
+- Do not assume `/ponytail-review`, `/ponytail-audit` or other host-specific commands work in Cline 3.0.76.
 
 ### B. Superpowers — selected software-development practices
 
@@ -70,7 +70,7 @@ Recommendation:
 ### D. Cline Skills — optional specialised review
 
 Upstream: https://github.com/cline/skills
-Candidate: §review-team§.
+Candidate: `review-team`.
 Purpose: separate perspectives such as correctness, security, architecture, simplicity, UX, reliability, telemetry, testing and compatibility.
 
 Recommendation:
