@@ -28,7 +28,7 @@ Use the connected GitHub integration to fetch the current versions from the repo
 6. `projects/owner-intelligence/workstreams/cline-engineering-efficiency/docs/benchmark-01-personalized-revision.md`
 7. This continuation prompt.
 
-Read the whole relevant contents. The repository's current-state.md, roadmap and latest merged commit supersede any older conversational summary. If any path is missing or the workstream documentation PR is not yet merged, inspect the open PR/branch and report the actual state without assuming it merged.
+Read the whole relevant contents. The repository's current-state.md, roadmap and latest merged commit supersede any older conversational summary. The initial documentation PR #3 is merged; its reviewed head was `aeb792d574c9cb9b9c9d6033863141241d2fba32` and the merge/main SHA is `b4dbfe526ecc89338a00e1930f8f933c8b1368c4`. Verify the current main branch and later commits before continuing. If the main branch no longer contains the workstream files, inspect the latest PR/branch and report the actual state; never assume an unmerged change is present.
 
 ### 2. Overall goal
 
@@ -115,7 +115,7 @@ Likely Cline session: `1796180390834_i2nrc`, attribution probable but not fully 
 
 ### 6. Roadmap and exact next step
 
-Follow the current repository roadmap. At the checkpoint when this prompt was first created:
+Follow the current repository roadmap. Current documented phase snapshot (2026-12-02, after documentation PR #3 was merged at `b4dbfe526ecc89338a00e1930f8f933c8b1368c4`):
 
 - Phase 0 — baseline and discovery: COMPLETE.
 - Phase 1 — idle project launch: NEXT.
