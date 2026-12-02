@@ -1,10 +1,14 @@
 # Cline Founder Council Handoff — GPT-6.2 Astra
 
-Phase 1 is complete. Phase 2 is in progress with two separately tracked packages. Phase 2A's task-aware policy was approved for three edits to `~/.cline/rules/20-autonomous-engineering-workflow.md`, but its current live hash, exact diff, backup and unchanged policy-control hashes still require read-only independent verification and controlled behavior tests. Do not repeat implementation without first auditing the live state.
+Phase 1 is complete. Phase 2 remains in progress with two separately tracked packages.
 
-Phase 2B's `~/bin/save-cline-response` selector repair is reported installed at mode `0700`, with 29 synthetic tests passing. The no-argument selector uses unique latest session-record `updated_at`, refuses a running or failed latest session, and requires explicit `EXPORT` confirmation for a detached idle session. The Owner received `latest_response_20261202_160303_IST.md`, a 6,279-byte, 68-line UTF-8 Markdown response with tables and a fenced code block. Preserve the utility and its backup; do not reimplement absent a concrete regression.
+**Phase 2A implementation audit: PASS.** The supplied audit reports that the live rule at `~/.cline/rules/20-autonomous-engineering-workflow.md` exactly matches the approved three changes and retained diff. Live SHA-256: `1142eafcbb9982023d5a53044ff5d09b51ac0638ebffe6d85af7566177142635`; pre-edit original SHA-256: `4971eade7e85508afb3b08f79e55ffa15d1ef8aa7c731db13092d0bcb6e60951`. The retained backup/restore rehearsal and six untouched controls were reported verified. Only lifecycle step 3 was rewritten; all 19 steps and mandatory safeguards remain. Do not edit or reinstall this rule.
 
-Next: read-only audit Phase 2A, then run its controlled Small/Medium/Major and delegation fixtures. Keep Phase 2 open until A passes. Preserve the five untracked Parmar reports and the Cline Hub daemon. Do not start Phase 3 or install skills yet.
+**Phase 2A runtime acceptance: BLOCKED / NOT VERIFIED.** The current Cloud Shell/Cline launch is not isolated. Preflight found real home/workspace and credential/settings visibility, general command access, GitHub/Cloudflare connectors, and accessible Docker socket. The existing `cproj` launcher does not enter a sandbox. Network-egress enforcement and provider brokering remain unverified. Do not run any acceptance cases in this environment, including Small. No fixture/session/container/mount was created and no test ran.
+
+**Phase 2B:** `~/bin/save-cline-response` is reported installed at mode `0700`, with 29 synthetic tests passing. The no-argument selector uses unique latest session-record `updated_at`, refuses a running or failed latest session, and requires exact `EXPORT` confirmation for a detached idle session. The Owner received `latest_response_20261202_160303_IST.md`, a 6,279-byte, 68-line UTF-8 Markdown response with tables and a fenced code block. Preserve the utility and its backup; do not reimplement absent a concrete regression.
+
+Next: first identify and review an already-approved isolated runner specification. Verify filesystem allowlisting and read-only inputs, host socket/connector exclusions, egress policy, provider credential boundary, exact global-policy loading and complete child/tool telemetry. If none exists, stop for a separate Owner authorization decision before provisioning. Preserve the five untracked Parmar reports and Cline Hub daemon. Do not start Phase 3 or install skills yet.
 
 ## Role
 
