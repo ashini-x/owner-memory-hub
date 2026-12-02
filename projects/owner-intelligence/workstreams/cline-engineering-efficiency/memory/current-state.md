@@ -118,7 +118,11 @@ Do not begin Phase 2 until Phase 1 is verified.
 
 ## Current checkpoint
 
-- Workstream documentation branch is being created through a PR in owner-memory-hub.
-- The workstream is named Cline Engineering Efficiency.
-- Once the documentation PR is merged, record its merge SHA and update this checkpoint.
-- Next operator action after documentation is merged: use the continuation prompt in `docs/chatgpt-continuation-prompt.md`; then proceed with Phase 1 only.
+- Workstream documentation PR #3: https://github.com/ashini-x/owner-memory-hub/pull/3
+- PR #3 merged successfully on 2026-12-02.
+- Reviewed PR head: `aeb792d574c9cb9b9c9d6033863141241d2fba32`.
+- Merge commit and verified owner-memory-hub main SHA: `b4dbfe526ecc89338a00e1930f8f933c8b1368c4`.
+- Manifest validation passed on the PR head and again on the post-merge main commit. Main check run: https://github.com/ashini-x/owner-memory-hub/actions/runs/46816553937
+- The workstream is now present in the repository's project manifest and its own explicit workstream manifest.
+- Current phase: Phase 0 complete; Phase 1 is next. No implementation changes have begun.
+- Next operator action: open a new ChatGPT conversation using `docs/chatgpt-continuation-prompt.md` if needed, then prepare and execute Phase 1 only.
