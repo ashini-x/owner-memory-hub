@@ -1,6 +1,6 @@
 # Roadmap — Cline Engineering Efficiency and AI Founder Council
 
-Last updated: 2026-12-02 (Asia/Kolkata)
+Last updated: 2026-12-02 (Asia/Kolkata) — live PR #13/PR #14 checkpoint refreshed
 
 ## Outcome
 
@@ -72,7 +72,7 @@ Acceptance: policy diffs do not weaken safeguards; a controlled task demonstrate
 
 ## Phase 3 — Dual-model Founder Council
 
-**Status: Vision and artefact templates merged to main in PR #5 (merge SHA `b972811ce823c67222201b06e49c961ae392377b`); operational implementation pending.**
+**Status: First manual Medium Council round in progress.** The Council vision/templates remain merged from PR #5. The first actual Medium round is underway in PR #14; it is a manual GitHub-mediated pilot, not proof of automated agent messaging or mature end-to-end operational maturity.
 
 Read docs/founder-council-vision.md, docs/council-artifact-templates.md and docs/cline-founder-council-handoff.md.
 
@@ -95,6 +95,17 @@ Acceptance:
 4. Material disagreements have evidence-based responses or remain visibly unresolved.
 5. Owner approval gates major architecture decisions.
 6. A real Medium task completes a Council planning round without implementation beginning before approval.
+
+### First Medium Council round — Benchmark 2 (in progress)
+
+- Owner Memory Hub PR #14: [council: add Parmar AI photo-doubt product brief](https://github.com/ashini-x/owner-memory-hub/pull/14).
+- Branch: `council/parmar-photo-caption-optional-20261202`; base `main` at `7e2031a6759a43f227cffa27cbe70c8785d64ef9`. Verify the live PR head before continuing.
+- Task: optional captions for the ordinary SSC Photo Doubt flow in `ashini-x/parmar-ai`. Product brief baseline: `d69fab1028eb41519193d208824e7ce295fe46da`, still latest Parmar AI main in the December 2 commit search.
+- Council artefacts: `00-product-brief.md`, `03-chatgpt-cross-review.md`, and `04-owner-scope-decision.md` under `council/parmar-ai/photo-captionless-flow-20261202/`.
+- The Owner's decision in `04-owner-scope-decision.md` is binding and supersedes conflicting earlier artefact wording. CR-01 is superseded; do not reopen it.
+- Next Astra gate: Plan Mode only; respond to CR-02, CR-03 and CR-04 within the ordinary SSC task, confirm the work can be isolated, update Astra's own response artefact without overwriting the ChatGPT review, then stop for ChatGPT review and Owner approval.
+- No application-source Act Mode, feature branch, implementation tests, commit, push, merge, preview deployment or production deployment is authorized yet. If the ordinary SSC change cannot avoid changes to the excluded area, stop and report the exact shared-code blocker.
+- `docs/benchmark-02-photo-caption-optional.md` records the task, scope, telemetry limitations and closure evidence. Initial Plan Mode session ID/counters/duration were unavailable; no token savings are claimed.
 
 ## Phase 4 — Skill compatibility review and selective adoption
 
@@ -184,11 +195,11 @@ Do not claim provider-billed usage or token savings without matching provider ev
 
 ## Phase 9 — Real-world benchmarks
 
-**Status: Pending.**
+**Status: In progress — Benchmark 2 task selected and Council planning underway; implementation and results pending.***
 
 Benchmark 1, Personalized Revision Quiz, PR #439, is complete in docs/benchmark-01-personalized-revision.md.
 
-**Next practical priority — Benchmark 2:** The Owner selects a genuine Medium engineering task from an actual product backlog for the first operational Medium Founder Council round (Phase 3). It must be worth delivering without the benchmark; do not invent a feature to collect data.
+**Benchmark 2:** The Owner-selected task is ordinary SSC Photo Doubt optional-caption support in `ashini-x/parmar-ai`, documented in PR #14 and `docs/benchmark-02-photo-caption-optional.md`. It is a genuine backlog task selected for delivery independently of benchmarking. Do not ask the Owner to select another task or invent a replacement.
 
 Benchmark 3: genuine Major/large engineering task using independent proposals and cross-review.
 
@@ -200,6 +211,8 @@ Record the following evidence for Benchmark 2; mark unavailable fields as unknow
 - **Quality and delivery:** mandatory tests and exact results; independent review findings and corrections; PR, CI, merge and applicable deployment evidence; Owner acceptance. Record pending outcomes as pending.
 
 Use the same evidence categories for the later large benchmark. Do not claim token savings from unmatched comparisons.
+
+For the initial Plan Mode session, the Cline report did not expose session ID, main or aggregate input/cache-read/output counters, reasoning or reliable duration. It reported zero teammates. Some repeated/path-correction reads were noted, but their token impact is unknown. Capture subsequent sessions using existing Cline reporting/export tools only. Do not add monitors/hooks or claim savings from missing or unmatched data.
 
 Compare the Council against a simpler workflow where practical. Do not invent token thresholds or claim superiority from one task. Quality-adjusted delivery is the metric.
 
