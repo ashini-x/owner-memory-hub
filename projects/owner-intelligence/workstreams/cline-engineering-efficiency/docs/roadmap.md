@@ -1,6 +1,6 @@
 # Roadmap — Cline Engineering Efficiency and AI Founder Council
 
-Last updated: 2026-12-02 (Asia/Kolkata) — live PR #13/PR #14 checkpoint refreshed
+Last updated: 2026-12-03 (Asia/Kolkata) — PR #14 documentation and continuation checkpoint verified
 
 ## Outcome
 
@@ -195,7 +195,7 @@ Do not claim provider-billed usage or token savings without matching provider ev
 
 ## Phase 9 — Real-world benchmarks
 
-**Status: In progress — Benchmark 2 task selected and Council planning underway; implementation and results pending.***
+**Status: In progress — Benchmark 2 task selected and Council planning underway; implementation and results pending.**
 
 Benchmark 1, Personalized Revision Quiz, PR #439, is complete in docs/benchmark-01-personalized-revision.md.
 
