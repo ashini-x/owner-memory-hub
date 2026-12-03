@@ -1,5 +1,7 @@
 # Benchmark 2 — Optional Captions for Ordinary SSC Photo Doubt Support
 
+Last updated: 2026-12-03 (Asia/Kolkata)
+
 ## Status
 
 **In progress — first manual Medium Founder Council round.** The product brief, Astra's Plan Mode proposal and ChatGPT cross-review exist. The Owner's binding scope decision is recorded in PR #14. Astra's response to the remaining Plan Mode findings and Owner approval are pending. No application implementation, test result, delivery result or token-savings result exists.
