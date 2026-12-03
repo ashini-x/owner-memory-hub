@@ -35,6 +35,18 @@ At the start of each new conversation, fetch the latest versions from the curren
 
 Use exact repository paths under the workstream. Founder Council documentation PR #5 is merged. Reviewed PR head: `e16f3eefe2f983a7335395b5015998efdd066ef7`. Merge commit / verified main SHA at the latest recorded checkpoint: `b972811ce823c67222201b06e49c961ae392377b`. Validation workflow run `46826904201` passed. The new vision, skill register, templates, operating model and Cline/ChatGPT handoffs are now on main. Verify the live default-branch head before relying on this checkpoint. The latest merged main and current-state.md supersede this prompt.
 
+### Live December 3, 2026 checkpoint — supersedes older task-selection instructions
+
+- Latest verified `ashini-x/owner-memory-hub` main before this refresh: `7e2031a6759a43f227cffa27cbe70c8785d64ef9`. PR #13 merged at this SHA and records that isolated-runner work is parked, not a prerequisite for Council/Benchmark 2. PR #13's description reports local diff/manifest/11-test validation; the combined GitHub commit-status query returned no status entries, so do not claim GitHub CI passed without a fresh exact-head check.
+- Owner Memory Hub PR #14 is open and unmerged: [council: add Parmar AI photo-doubt product brief](https://github.com/ashini-x/owner-memory-hub/pull/14). Branch `council/parmar-photo-caption-optional-20261202`, based on main `7e2031a`. The first task is already selected; do not ask the Owner to choose again.
+- PR #14 contains `00-product-brief.md`, `03-chatgpt-cross-review.md`, and `04-owner-scope-decision.md` under `council/parmar-ai/photo-captionless-flow-20261202/`. The Owner decision is binding and supersedes conflicting older wording. CR-01 is superseded; the remaining Astra Plan Mode response concerns CR-02, CR-03 and CR-04 only.
+- Selected source repository: `ashini-x/parmar-ai`. Latest December 2 commit search found main at `d69fab1028eb41519193d208824e7ce295fe46da`, matching the product brief baseline. Re-fetch main before any source work.
+- Task: ordinary SSC Photo Doubt optional-caption support for one supported photo or a photo-only album of up to five images. It is a genuine product task for the first manual Medium Council round and quality-adjusted Benchmark 2; it is not itself a hard cap or proven token-reduction implementation.
+- Follow PR #14's `04-owner-scope-decision.md` literally. Do not inspect, edit, specifically test, document or indirectly change the permanently excluded area. If shared code cannot be safely isolated, stop and report the precise blocker. Only a new direct Owner instruction can reverse this boundary.
+- Astra's initial Plan Mode proposal was supplied as `latest_response_20261202_181233_IST.md` and reviewed in PR #14. It did not implement code or run tests. Plan session ID, main/aggregate token counters, reasoning and duration remain unknown; zero teammates were reported. Some repeated/path-correction reads were noted, but token impact is unknown. No savings claim has been established.
+- Immediate next action: Astra responds in Plan Mode to CR-02, CR-03 and CR-04 only, restricted to ordinary SSC. ChatGPT independently reviews the response; the Owner approves material design before Act Mode. No Act Mode yet.
+- Isolated runner investigation/build remains PARKED and is not a prerequisite. Do not add a phase, resume synthetic runner work, or pivot into unrelated M4.6/Cloudflare context work. Preserve the Phase 0–9 sequence and the main goal: less unnecessary FreeModel/Cline consumption with equal or better engineering quality.
+
 ### 2. Current Owner environment and roles
 
 Owner is a product owner/non-professional programmer who wants exact beginner-friendly steps and ready-to-paste prompts; do not ask them to inspect code diffs manually.
@@ -220,7 +232,7 @@ After each meaningful phase:
 
 The Owner is a product owner, not a professional programmer. Provide beginner-friendly step-by-step directions and ready-to-paste prompts. Do not ask the Owner to inspect diffs manually. Do not repeat answered questions. Explain exactly what is verified versus assumed.
 
-Verify current main and report any divergence from this checkpoint. Ask the Owner which genuine Medium engineering task from an actual product backlog is worth delivering independently of benchmarking. Do not choose or invent a feature. Once selected, write the product brief and use the manual, GitHub-mediated sequence in section 7. Follow the Benchmark 2 checklist in `docs/roadmap.md`. Preserve the five untracked reports recorded in `memory/current-state.md`.
+Verify current Owner Memory Hub main and PR #14's exact live head first. Resume the already selected Benchmark 2 task; do not ask the Owner to select another feature. Read the product brief, ChatGPT cross-review and Owner decision in PR #14, plus `docs/benchmark-02-photo-caption-optional.md`. Keep Astra in Plan Mode for CR-02, CR-03 and CR-04 only; CR-01 is superseded. Confirm ordinary SSC changes can be isolated without inspecting or changing the permanently excluded area; otherwise stop with the exact blocker. ChatGPT then reviews Astra's response; the Owner approves material design before Act Mode. Capture session usage through existing tools only, leaving unavailable metrics unknown. Preserve the five untracked reports recorded in `memory/current-state.md`. Do not repeat completed audits, build a runner, add a phase, or divert into unrelated Cloudflare/M4.6 work.
 
 ## END OF PROMPT
 
