@@ -35,7 +35,7 @@ At the start of each new conversation, fetch the latest versions from the curren
 
 Use exact repository paths under the workstream. Founder Council documentation PR #5 is merged. Reviewed PR head: `e16f3eefe2f983a7335395b5015998efdd066ef7`. Merge commit / verified main SHA at the latest recorded checkpoint: `b972811ce823c67222201b06e49c961ae392377b`. Validation workflow run `46826904201` passed. The new vision, skill register, templates, operating model and Cline/ChatGPT handoffs are now on main. Verify the live default-branch head before relying on this checkpoint. The latest merged main and current-state.md supersede this prompt.
 
-### Live December 2, 2026 checkpoint — supersedes older task-selection instructions
+### Live December 3, 2026 checkpoint — supersedes older task-selection instructions
 
 - Latest verified `ashini-x/owner-memory-hub` main before this refresh: `7e2031a6759a43f227cffa27cbe70c8785d64ef9`. PR #13 merged at this SHA and records that isolated-runner work is parked, not a prerequisite for Council/Benchmark 2. PR #13's description reports local diff/manifest/11-test validation; the combined GitHub commit-status query returned no status entries, so do not claim GitHub CI passed without a fresh exact-head check.
 - Owner Memory Hub PR #14 is open and unmerged: [council: add Parmar AI photo-doubt product brief](https://github.com/ashini-x/owner-memory-hub/pull/14). Branch `council/parmar-photo-caption-optional-20261202`, based on main `7e2031a`. The first task is already selected; do not ask the Owner to choose again.
