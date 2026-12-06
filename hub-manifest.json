@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "hubId": "owner-memory-hub",
   "projects": [
-    {"projectId": "6d0bf6d4-59a2-4df2-9389-6d04100d8d84", "catalogPath": "catalog/projects/6d0bf6d4-59a2-4df2-9389-6d04100d8d84.json"}
+    {"projectId": "6d0bf6d4-59a2-4df2-9389-6d04100d8d84", "catalogPath": "catalog/projects/6d0bf6d4-59a2-4df2-9389-6d04100d8d84.json"},
+    {"projectId": "a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21", "catalogPath": "catalog/projects/a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21.json"}
   ]
 }
