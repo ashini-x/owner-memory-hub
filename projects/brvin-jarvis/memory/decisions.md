@@ -1,0 +1,39 @@
+# B.R.V.I.N. JARVIS — Accepted Owner Decisions
+
+Last updated: 2026-12-06 (Asia/Kolkata)
+
+This file records explicit Owner decisions. Recommendations and unverified technical assumptions belong in roadmap/design documents, not here.
+
+## Product and identity
+
+1. B.R.V.I.N. is the Owner's JARVIS-inspired persistent executive AI operator, not merely a chatbot and not the student-facing Parmar SSC tutor.
+2. B.R.V.I.N. is one unified intelligence with three integrated competencies: Principal DevOps Engineer, Senior AI Scientist and Executive Systems Architect. These are not three independently speaking personas.
+3. The Owner should provide objectives and outcomes. B.R.V.I.N. should independently plan, direct tools/Codex, execute within its authority, monitor, recover, verify and report. The Owner must not be the routine command runner or approval operator.
+
+## Three-tier model preferences
+
+4. **Tier 1 primary:** `gpt-6-luna`; use the documented secondary candidate order only when exact catalogue availability and all eligibility conditions are met.
+5. **Tier 2 primary:** `gpt-6.2-astra`; use the documented secondary candidate order only when exact catalogue availability and all eligibility conditions are met.
+6. **Tier 3 primary:** `gpt-6-luna`; only when the exact catalogue entry confirms `vision` and all other eligibility checks pass.
+7. Do not treat `gpt-6.2-astra` and `gpt-6-astra` as interchangeable. Do not silently substitute any model ID.
+8. The model router must use all three tiers. GPT-6.2 Astra is not the universal model for every interaction.
+
+## Engineering execution and autonomy
+
+9. Use Codex CLI on the existing VM as the current engineering execution tool and build B.R.V.I.N. as the durable executive orchestrator that manages Codex programmatically.
+10. Run long-lived engineering execution inside tmux during the bootstrap stage so SSH disconnection does not terminate the interactive engineering session.
+11. Target unattended full-access engineering within the Owner-authorized VM/task scope, with no routine approval prompts or repeated Owner confirmation for ordinary commands, code edits, tests and authorized VM operations.
+12. Replace the human approval loop with deterministic scope, audit, backup, recovery and emergency-stop controls. The absence of approval prompts must not mean silent credential disclosure, accidental data destruction, uncontrolled external spending or unbounded production changes.
+13. Do not claim unattended autonomy, full-access mode or Codex self-management is complete until the exact CLI flags/configuration, app-server environment, tmux lifecycle and acceptance tests are verified on the VM.
+
+## Infrastructure and cost
+
+14. Preserve the existing VM, Cloudflare FreeModel proxy, stored credentials, project data, SQLite state and backups unless a documented task requires changing them.
+15. Strict target: no additional paid infrastructure or new VM. Re-evaluate resource costs before adding services/dependencies.
+16. The Linux username is exactly `thenewtongs`; home path is `/home/thenewtongs`. Never spell it differently.
+
+## Documentation governance
+
+17. `owner-memory-hub` is the curated documentation/memory source of truth; application source code remains in its own source repository.
+18. Update the roadmap, progress/current-state record and ChatGPT handoff whenever a phase/milestone is completed, a material decision is made, a failure/rollback occurs or the active context changes.
+19. Completion claims require verifiable evidence. Proposed, implemented, tested, merged, deployed and Owner-accepted are separate statuses.
