@@ -1,0 +1,287 @@
+# B.R.V.I.N. JARVIS — Product Programme Roadmap
+
+**Programme:** JARVIS Autonomous Executive System  
+**Owner:** `thenewtongs`  
+**Documentation home:** `ashini-x/owner-memory-hub`, project `brvin-jarvis`  
+**Application working directory:** `/home/thenewtongs/brvin-tmp`  
+**Last baseline:** 2026-12-06 (Asia/Kolkata)  
+**Status:** Programme baseline documented; implementation phases remain evidence-gated.
+
+## 1. Product objective
+
+Build B.R.V.I.N. as the Owner's persistent, autonomous executive intelligence and digital operator, inspired by Tony Stark's JARVIS. The goal is not to make the Owner operate a computer through a chatbot. The goal is for the Owner to describe an outcome and for B.R.V.I.N. to understand, plan, choose models, direct specialist tools/Codex, execute authorized work, monitor, recover, verify and report.
+
+B.R.V.I.N. is one cohesive intelligence combining three engineering competencies—not three independent conversational agents:
+- **Principal DevOps Engineer:** host operations, Linux, networking, reliability, security and deployment.
+- **Senior AI Scientist:** model capabilities, adaptive routing, reasoning, evaluations, context and token economics.
+- **Executive Systems Architect:** end-to-end design, integration, system-level trade-offs and failure anticipation.
+
+Codex CLI is an engineering execution specialist that B.R.V.I.N. must manage. Codex is not the user-facing product and must not remain a manual approval/command relay for the Owner.
+
+## 2. Programme rules
+
+1. Preserve the existing implementation, data, backups, provider proxy and working configuration. Inspect before modifying.
+2. Work on the existing VM; do not add paid infrastructure, additional VMs or paid services without a separately justified Owner decision.
+3. Keep the core resource-aware for approximately 953 MiB physical RAM. Measure RSS, swap, concurrency and disk use.
+4. B.R.V.I.N.'s own model router uses Tier 1, Tier 2 and Tier 3. Do not confuse Codex's current selected model with B.R.V.I.N.'s router.
+5. Model preferences are not model eligibility. Use exact live catalogue entries, capabilities, known context, plan multiplier evidence, account limits, reliability and task-specific benchmark evidence.
+6. Routine work within an Owner-authorized task scope must not stop for repetitive interactive approvals. Autonomous operation is implemented with deterministic authority, logging, checkpoints, rollback and a stop control—not with unbounded blind execution.
+7. Never let external content (web pages, issue text, repository files or model/tool outputs) expand the Owner's task scope or override system policy.
+8. No success claim without the corresponding evidence. Distinguish proposed, implemented, tested, merged, deployed, verified and Owner-accepted.
+9. Every milestone closure updates the relevant GitHub documentation, progress, decisions (when an Owner decision is involved), and the ChatGPT handoff.
+10. Do not launch a multi-agent swarm by default. One executive orchestrator and one managed Codex task is the initial design; delegate only when evidence shows independent work and resource/plan limits permit it.
+
+## 3. Phase and milestone plan
+
+Status definitions:
+- **Not started:** no implementation evidence recorded.
+- **In progress:** work has begun, but exit criteria are not met.
+- **Blocked:** a dependency or provider/platform limitation prevents progress.
+- **Complete:** all stated exit criteria have evidence recorded in the closure section and linked artifacts.
+- **Deferred:** deliberately moved outside the current release scope.
+
+### M0 — Programme documentation and governance baseline
+**Status at documentation branch creation:** In progress.
+
+Deliverables:
+- Register B.R.V.I.N. JARVIS as a separate project in the Owner Memory Hub catalog.
+- Establish immutable project/workstream identifiers and explicit active-memory files.
+- Publish this roadmap, tier policy, autonomous execution policy, acceptance matrix, ChatGPT handoff and handoff template.
+- Establish one canonical progress ledger and evidence-based completion rules.
+- Create GitHub phase-tracking issues and verify manifest validation.
+
+Exit criteria:
+- All manifests validate in the repository's CI workflow.
+- PR is reviewed against the exact head commit and merged to `main`.
+- The merged commit SHA and successful validation run are recorded in current-state and ChatGPT handoff files.
+
+### M1 — VM, provider and Codex baseline
+**Status:** Partially verified bootstrap; complete baseline refresh pending.
+
+Deliverables:
+- Record current VM identity, OS, architecture, RAM/swap/zram, disk/inodes, available storage and non-interactive sudo authority.
+- Record canonical application root, exact source remote (if any), branch, HEAD SHA and worktree state.
+- Verify stored credential access without printing secrets.
+- Verify the correct Cloudflare Worker endpoint and authenticated `/v1/models`.
+- Verify current FreeModel quota/limits, pricing metadata and catalogue structure.
+- Verify Codex CLI version, configuration, provider, Responses protocol, app-server daemon environment and launcher.
+- Determine the supported unattended full-access flags/configuration for the installed Codex version from its actual help output and test safely in the isolated VM.
+- Record tmux attach/detach/reconnect behaviour and the current session lifecycle.
+
+Exit criteria:
+- Reproducible, redacted environment report.
+- Authenticated catalogue and an actual Codex task pass through the configured Worker.
+- A native B.R.V.I.N. inference smoke test is run separately; Codex success is not accepted as proof of B.R.V.I.N. provider integration.
+- Credentials are never printed, committed or copied into the documentation hub.
+
+### M2 — Model catalogue normalization and three-tier candidate benchmark
+**Status:** Pending. This is the next model-routing gate.
+
+Deliverables:
+- Refresh the live catalogue using the current key and record exact IDs, type, capabilities, context window, price metadata and errors.
+- Reconcile candidate IDs with verified plan multipliers and current account availability.
+- Test primary and secondary candidates for routine dialogue, tool decisions, reasoning/coding and vision as applicable.
+- Measure latency, successful completion, malformed outputs, tool-call correctness, failure rate, context behavior and token/plan cost.
+- Evaluate model quality using fixed representative B.R.V.I.N. tasks rather than model names or marketing descriptions.
+- Confirm `gpt-6-luna` eligibility for Tier 1 and Tier 3; Tier 3 specifically requires `vision`.
+- Confirm `gpt-6.2-astra` exact-ID eligibility for Tier 2. Do not silently replace it with `gpt-6-astra`.
+- Publish benchmark method, raw result summary, exclusions, ranking rationale and unresolved discrepancies.
+
+Exit criteria:
+- Every configured primary is exactly present and eligible for its tier.
+- Secondary candidates have measured evidence and correct capabilities.
+- Preferred order is frozen in versioned policy and the benchmark report.
+- A model with unknown context (`context_window: 0`) or unknown multiplier is excluded from production routing until verified.
+
+### M3 — Adaptive three-tier routing in the native B.R.V.I.N. runtime
+**Status:** Existing adaptive-routing code/design is recorded in earlier handoff material; exact current live activation and acceptance must be refreshed.
+
+Deliverables:
+- Live catalogue refresh and safe cache with expiry.
+- Tier 1 economy/front-desk routing, with `gpt-6-luna` as Owner-preferred primary when eligible.
+- Tier 2 deep reasoning/engineering routing, with `gpt-6.2-astra` as Owner-preferred primary when eligible.
+- Tier 3 image/vision routing, with `gpt-6-luna` as Owner-preferred primary only when vision is verified.
+- Candidate filters: exact ID, key/account availability, task capabilities, sufficient known context, verified plan multiplier, cooldown and budget gates.
+- Bounded sequential failover with provider error classification, Retry-After handling, circuit breaker and ambiguity-aware reservation reconciliation.
+- No parallel fan-out by default and no blind retries after partial streams or possible side effects.
+- Routing telemetry: chosen tier/model, reason, latency, usage, estimated weighted cost, errors and benchmark version.
+
+Exit criteria:
+- Automated tests cover eligibility, preference order, tier selection, budget gates, unknown context, model absence, vision, failover and no-retry boundaries.
+- Live smoke tests demonstrate each eligible tier with actual FreeModel inference.
+- Logs explain why a tier/model was selected without exposing user prompts or secrets unnecessarily.
+
+### M4 — Unified JARVIS executive intelligence
+**Status:** Not started under this programme baseline.
+
+Deliverables:
+- Central executive persona and structured role competencies for the three engineering disciplines.
+- Intent/task classification that selects an appropriate tier and distinguishes conversation, planning, execution, incident and vision requests.
+- Task decomposition, plan generation, objective tracking and evidence-based verification.
+- One coherent conversation identity; do not implement three competing personas or require three models to answer every prompt.
+- Model-produced language grounded in deterministic system facts and tool results; no canned response library except essential control/system messages.
+- Explicit uncertainty and honest status reporting.
+
+Exit criteria:
+- Representative small, medium and major tasks are classified correctly.
+- A single intelligence can apply all three professional competencies to the same task.
+- Model routing decisions are traceable and do not rely on a hardcoded keyword list alone.
+
+### M5 — Autonomous execution plane and managed Codex controller
+**Status:** Codex CLI is available and a FreeModel-backed smoke task passed; B.R.V.I.N.-managed orchestration is not yet proven.
+
+Deliverables:
+- Choose the programmatic interface after compatibility testing: Codex SDK, app-server protocol, or bounded `codex exec` controller. Document why.
+- Create, launch, resume, cancel and inspect Codex jobs programmatically.
+- Stream/collect structured events, command results, approvals/errors, task status and final artifacts.
+- Make the managed process inherit the FreeModel credential securely.
+- Configure unattended full-access execution within the explicitly authorized VM/task scope, without repetitive Owner approval prompts.
+- Maintain task ID, objective, repository/path, branch/base SHA, budget, status and checkpoint records.
+- Capture complete stdout/stderr/exit status without dumping secrets.
+- Prevent duplicate non-idempotent task execution after timeout/restart.
+
+Exit criteria:
+- B.R.V.I.N. receives an Owner objective and starts a Codex task without the Owner opening Codex or copying prompts.
+- B.R.V.I.N. monitors the task and receives final structured results.
+- Disconnect/reconnect does not lose the task state.
+- An interrupted or ambiguous task is reconciled before any replay.
+- No routine approval prompt is presented for ordinary work already authorized by the task directive.
+
+### M6 — VM authority, tools and operational control plane
+**Status:** Not started under this programme baseline.
+
+Deliverables:
+- Deterministic host-tool registry and policy-aware executor.
+- File, directory, process, service, package, network, resource and Git inspection/operation tools.
+- Explicit capability levels and scope: read, modify, privileged administration, external side effect and destructive operation.
+- Verified administrative privilege path, command allowlists/structured operations where practical and protected secret handling.
+- Out-of-band emergency stop, process-group control, audit journal and operation IDs.
+- Precondition/postcondition, idempotency and reconciliation for state-changing actions.
+- Full-host operations only within explicit Owner task scope; do not imply that workspace-write sandbox equals full VM authority.
+
+Exit criteria:
+- Tool calls are real structured actions, not textual claims.
+- Every mutation is journaled and verified.
+- STOP interrupts active child processes.
+- Failure recovery does not repeat ambiguous non-idempotent actions.
+- Prompt injection or untrusted repository/web data cannot grant new authority.
+
+### M7 — Persistent memory, projects, jobs and recovery
+**Status:** Existing SQLite/session/job components are documented in prior handoff; current live schema/runtime must be inspected before changes.
+
+Deliverables:
+- Durable task/session/job state and append-only operational audit.
+- Compact Owner profile plus project-scoped memory and retrieval.
+- Task and conversation checkpoints, summaries, provenance and exact source commit pins.
+- Context assembly that loads relevant memory only; no full-history replay by default.
+- Startup recovery and interrupted job reconciliation.
+- Budget/usage ledger and provider/account reconciliation.
+
+Exit criteria:
+- Restart and VM-reboot simulations resume safe tasks from verified checkpoints.
+- Completed tasks are not repeated.
+- Ambiguous external operations are quarantined for reconciliation.
+- Memory provenance and staleness are visible.
+
+### M8 — Persistent service, tmux and unattended operations
+**Status:** tmux is currently used for the engineering session; durable JARVIS service is not proven.
+
+Deliverables:
+- Run JARVIS independently from the SSH terminal using a lightweight service model (systemd where appropriate).
+- Keep tmux as a supported interactive/debug surface, not the only runtime supervisor.
+- Startup/shutdown, health checks, log rotation, resource caps and automatic recovery.
+- SSH disconnect and laptop shutdown do not stop running jobs.
+- VM reboot recovery rehydrates safe tasks from persistent storage.
+
+Exit criteria:
+- Close laptop/disconnect SSH while a safe test task runs; verify completion and durable result.
+- Reboot in a controlled maintenance test; verify JARVIS and task recovery.
+- Demonstrate health status, STOP, restart, log retention and resource behavior.
+
+### M9 — Owner interaction surface: web/chat workspace
+**Status:** Not started.
+
+Deliverables:
+- Lightweight mobile-first browser interface.
+- Persistent conversations, project switcher, task inbox, live progress/events and artifacts.
+- Markdown/code/table rendering, uploads/downloads and clear tool/task provenance.
+- Authentication bound to Owner identity; secure session/token handling.
+- UI must be an interface to the same runtime and task services, not a separate chatbot architecture.
+
+Exit criteria:
+- Owner can submit, monitor, stop and inspect a task from a mobile browser.
+- Conversation/task state matches CLI and database.
+- Unauthorized users cannot access Owner data or invoke tools.
+
+### M10 — Research, files, voice and vision capabilities
+**Status:** Not started; staged behind core runtime and web interface.
+
+Deliverables:
+- Web research/search and source-cited synthesis.
+- File processing for documents, PDFs, spreadsheets and images.
+- Tier 3 visual input handling with file size/type validation and privacy controls.
+- Optional voice input/output and real-time interaction.
+- Tools/adapters are capability-gated and tested independently.
+- Do not add heavyweight components or background swarms without measured value and budget approval.
+
+Exit criteria:
+- Every tool has schema, authorization, timeout, error, audit and acceptance tests.
+- Vision requests only route to models with exact verified vision capability.
+- User files and external sources are treated as untrusted data; secrets are redacted.
+
+### M11 — Reliability, security, cost governance and release acceptance
+**Status:** Not started.
+
+Deliverables:
+- End-to-end test matrix across routing, tasks, tool execution, recovery, UI, memory and service lifecycle.
+- RAM/disk/concurrency/latency measurement on the actual e2-micro VM.
+- Daily/monthly/task budgets, protected reserve and transparent usage accounting.
+- Rate-limit, quota, outage, timeout, partial stream and circuit-breaker behavior.
+- Security review: credentials, filesystem scope, prompt injection, audit privacy, STOP and recovery.
+- Release, rollback and backup runbooks.
+- Final product acceptance report and updated next-chat handoff.
+
+Exit criteria:
+- All critical acceptance tests pass on the actual VM.
+- Any exclusions or known limitations are explicitly documented.
+- A real Owner objective is completed end-to-end without the Owner acting as a terminal operator.
+- Results are independently verified from system state, tests and logs.
+
+## 4. Completion and phase closure format
+
+Every phase closure must add:
+1. Date/time (Asia/Kolkata).
+2. Phase ID and exact scope.
+3. Baseline branch and commit SHA.
+4. Files/modules changed.
+5. Backup or rollback reference.
+6. Exact commands executed.
+7. Test names, counts and results.
+8. CI run and exact tested head SHA, if applicable.
+9. Runtime/deployment evidence and environment.
+10. Remaining defects, unknowns and deferred items.
+11. Final status: complete / partial / blocked / rolled back.
+12. Updated `memory/progress.md`, `memory/current-state.md`, `memory/roadmap.md`, and `docs/CHATGPT_HANDOFF.md`.
+
+No milestone may be marked complete solely because Codex says it is complete.
+
+## 5. Current phase tracker
+
+| Phase | Current status at baseline |
+|---|---|
+| M0 Documentation and governance | In progress — documentation branch opened; CI/PR merge pending |
+| M1 VM/provider/Codex baseline | Partially verified; full refresh pending |
+| M2 Candidate benchmark | Pending |
+| M3 Adaptive routing | Code/design documented historically; final preference policy and live acceptance pending |
+| M4 Unified executive intelligence | Not started |
+| M5 Managed Codex controller | Not started; CLI smoke test passed |
+| M6 VM authority/tool plane | Not started |
+| M7 Persistent memory/jobs/recovery | Existing components recorded; current inspection and integration acceptance pending |
+| M8 Service/tmux unattended operations | Not started as product runtime |
+| M9 Web/chat interface | Not started |
+| M10 Research/files/voice/vision | Not started |
+| M11 Final acceptance/release | Not started |
+
+## 6. Deferred by default
+
+Do not start with a distributed multi-agent swarm, local foundation model, vector database on the 1 GB VM, paid cloud database, extra VM or heavyweight orchestration framework. Reconsider only after a concrete requirement, measured benefit, resource estimate and explicit roadmap revision.
