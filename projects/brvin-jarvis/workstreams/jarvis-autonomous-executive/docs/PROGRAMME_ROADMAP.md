@@ -285,3 +285,24 @@ No milestone may be marked complete solely because Codex says it is complete.
 ## 6. Deferred by default
 
 Do not start with a distributed multi-agent swarm, local foundation model, vector database on the 1 GB VM, paid cloud database, extra VM or heavyweight orchestration framework. Reconsider only after a concrete requirement, measured benefit, resource estimate and explicit roadmap revision.
+
+## 7. GitHub phase tracker
+
+Each phase has a dedicated GitHub issue for execution status, evidence and closure:
+
+| Phase | Tracking issue |
+|---|---|
+| M0 | [#15 — Programme documentation and governance baseline](https://github.com/ashini-x/owner-memory-hub/issues/15) |
+| M1 | [#16 — VM, provider and Codex baseline](https://github.com/ashini-x/owner-memory-hub/issues/16) |
+| M2 | [#17 — Live model catalogue and three-tier candidate benchmark](https://github.com/ashini-x/owner-memory-hub/issues/17) |
+| M3 | [#18 — Adaptive three-tier routing](https://github.com/ashini-x/owner-memory-hub/issues/18) |
+| M4 | [#19 — Unified JARVIS executive intelligence](https://github.com/ashini-x/owner-memory-hub/issues/19) |
+| M5 | [#20 — Autonomous execution plane and managed Codex controller](https://github.com/ashini-x/owner-memory-hub/issues/20) |
+| M6 | [#21 — VM authority, tools and operational control plane](https://github.com/ashini-x/owner-memory-hub/issues/21) |
+| M7 | [#22 — Persistent memory, projects, jobs and recovery](https://github.com/ashini-x/owner-memory-hub/issues/22) |
+| M8 | [#23 — Persistent service, tmux and unattended operations](https://github.com/ashini-x/owner-memory-hub/issues/23) |
+| M9 | [#24 — Owner web/chat workspace](https://github.com/ashini-x/owner-memory-hub/issues/24) |
+| M10 | [#25 — Research, files, voice and vision](https://github.com/ashini-x/owner-memory-hub/issues/25) |
+| M11 | [#26 — Reliability, security, budgets and release acceptance](https://github.com/ashini-x/owner-memory-hub/issues/26) |
+
+The repository connector does not expose a native GitHub milestone-creation action, so these phase issues are the live GitHub tracking mechanism. The roadmap remains the canonical dependency/exit-criteria document.
