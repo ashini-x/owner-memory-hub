@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "projectId": "a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21",
+  "displayName": "B.R.V.I.N. JARVIS",
+  "projectRoot": "projects/brvin-jarvis",
+  "sourceRepositories": [
+    {
+      "fullName": "ashini-x/parmar-ai",
+      "role": "related-platform-integration",
+      "description": "Related BR\u0245IN Core platform repository; do not assume it contains the VM-hosted JARVIS runtime."
+    },
+    {
+      "fullName": "ashini-x/brvin-teachers",
+      "role": "related-consumer-application",
+      "description": "Teacher-facing consumer application; distinct from the Owner's JARVIS runtime."
+    }
+  ],
+  "memory": {
+    "activeFiles": [
+      "projects/brvin-jarvis/memory/project-memory.md",
+      "projects/brvin-jarvis/memory/progress.md",
+      "projects/brvin-jarvis/memory/decisions.md"
+    ]
+  },
+  "workstreams": [
+    {
+      "workstreamId": "b7e3c2d1-4a95-4c23-8f6b-2d7a91f0c345",
+      "slug": "jarvis-autonomous-executive",
+      "displayName": "JARVIS Autonomous Executive System",
+      "manifestPath": "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+# B.R.V.I.N. JARVIS — Acceptance Test Matrix
+
+Status: test requirements only. A row is not passed until an execution result and evidence link are recorded.
+
+## M0 — Documentation and governance
+- AT-M0-01: hub/project/workstream manifests validate on the documentation PR head.
+- AT-M0-02: active memory paths exist, are Markdown and remain inside the registered project/workstream.
+- AT-M0-03: all primary and secondary model IDs and tier meanings match the accepted Owner decisions.
+- AT-M0-04: current-state, roadmap, decisions, handoff and handoff template are linked from active manifests.
+- AT-M0-05: phase tracker issues and documentation links resolve.
+
+## M1 — VM/provider/Codex baseline
+- AT-M1-01: identity, hostname, OS, RAM/swap/zram, disk and filesystem are recorded from live VM output.
+- AT-M1-02: application source remote, branch, HEAD and worktree state are verified; no repository identity is assumed.
+- AT-M1-03: existing FreeModel key is detected/used without revealing its value.
+- AT-M1-04: authenticated live catalogue succeeds via the exact Cloudflare Worker hostname.
+- AT-M1-05: Codex version/provider/configuration and daemon credential inheritance are verified.
+- AT-M1-06: supported unattended mode is verified from installed CLI help and a bounded safe test.
+- AT-M1-07: Codex task pass and native B.R.V.I.N. inference pass are recorded separately.
+
+## M2 — Candidate benchmark
+- AT-M2-01: live catalogue parser rejects duplicate, malformed and unavailable IDs.
+- AT-M2-02: exact primary IDs are present and task-capable or reported ineligible.
+- AT-M2-03: Tier 1 representative routine-task benchmark is recorded for each tested candidate.
+- AT-M2-04: Tier 2 coding/reasoning benchmark is recorded for each tested candidate.
+- AT-M2-05: Tier 3 visual benchmark is run only for models with confirmed vision capability.
+- AT-M2-06: context=0/missing and unverified multiplier candidates fail closed.
+- AT-M2-07: latency, success, correctness, tool-call accuracy, usage and cost are compared consistently.
+
+## M3 — Adaptive model routing
+- AT-M3-01: routine turn selects Tier 1 and prefers gpt-6-luna when eligible.
+- AT-M3-02: complex reasoning task selects Tier 2 and prefers exact gpt-6.2-astra when eligible.
+- AT-M3-03: exact gpt-6.2-astra and gpt-6-astra are never conflated.
+- AT-M3-04: image request selects Tier 3 and requires vision capability.
+- AT-M3-05: ineligible primary routes to next eligible candidate and records why.
+- AT-M3-06: account/key quota or auth failures stop rather than cycling model IDs.
+- AT-M3-07: ambiguous timeouts/partial streams are reconciled, not blindly replayed.
+
+## M4 — Executive intelligence
+- AT-M4-01: one integrated executive identity applies all three engineering competencies.
+- AT-M4-02: representative small/medium/major tasks are classified appropriately.
+- AT-M4-03: model route and task plan are traceable with explicit uncertainty.
+- AT-M4-04: final responses are grounded in structured system/tool evidence.
+
+## M5 — Managed Codex controller
+- AT-M5-01: B.R.V.I.N. creates a Codex task without Owner opening the Codex TUI.
+- AT-M5-02: managed Codex process inherits FreeModel credentials without secret logging.
+- AT-M5-03: create/launch/monitor/stream/resume/cancel/finalize lifecycle is verified.
+- AT-M5-04: routine authorized commands do not wait for Owner approvals.
+- AT-M5-05: process-group cancellation and task checkpointing work.
+- AT-M5-06: task completion and output are independently verified by B.R.V.I.N.
+
+## M6 — VM authority and tools
+- AT-M6-01: tool schemas enforce declared capability and target scope.
+- AT-M6-02: each state-changing operation records precondition, postcondition, exit code and rollback.
+- AT-M6-03: full VM access mode is verified rather than inferred from config.
+- AT-M6-04: untrusted external content cannot grant authority or request secrets.
+- AT-M6-05: invalid paths, symlinks and path traversal are rejected.
+- AT-M6-06: command exit code and postcondition determine success.
+- AT-M6-07: secret-bearing arguments and outputs are redacted.
+
+## M7 — Memory/jobs/recovery
+- AT-M7-01: task checkpoint survives process restart.
+- AT-M7-02: working context is compact and relevant.
+- AT-M7-03: project memory is retrieved with provenance.
+- AT-M7-04: completed work is not repeated after resume.
+- AT-M7-05: ambiguous external side effect enters reconciliation state.
+- AT-M7-06: database integrity and foreign keys pass recovery checks.
+
+## M8 — Service/tmux continuity
+- AT-M8-01: task continues through SSH disconnect and laptop shutdown.
+- AT-M8-02: tmux can attach/detach without killing managed work.
+- AT-M8-03: JARVIS service starts on VM reboot.
+- AT-M8-04: safe task resumes after reboot.
+- AT-M8-05: log rotation and resource limits work.
+- AT-M8-06: STOP works from an independent recovery shell.
+
+## M9 — Web/chat UI
+- AT-M9-01: authenticated Owner can create a conversation and project task.
+- AT-M9-02: live progress and task events are visible.
+- AT-M9-03: Owner can stop a running task.
+- AT-M9-04: artifacts are downloadable with correct access controls.
+- AT-M9-05: UI and CLI reflect the same persisted job state.
+- AT-M9-06: expired/unauthorized sessions cannot access data or tools.
+
+## M10 — Research/files/voice/vision
+- AT-M10-01: research result includes source URLs and provenance.
+- AT-M10-02: untrusted web content cannot alter task/system policy.
+- AT-M10-03: supported PDFs/documents/spreadsheets are processed safely.
+- AT-M10-04: oversized/invalid image inputs are rejected.
+- AT-M10-05: Tier 3 visual request uses an exact vision-capable model.
+- AT-M10-06: optional voice I/O remains bound to the same Owner session.
+
+## M11 — End-to-end and release
+- AT-M11-01: real Owner objective starts and completes through B.R.V.I.N. without Owner terminal operation.
+- AT-M11-02: tests, logs and resulting system state independently prove outcome.
+- AT-M11-03: resource use stays within the measured VM safety envelope.
+- AT-M11-04: token/provider accounting reconciles to an available source.
+- AT-M11-05: rollback is exercised in a controlled release test.
+- AT-M11-06: final product report and current ChatGPT handoff are updated.
+
+## Test result recording
+
+Every executed test record must include test ID, date/time (Asia/Kolkata), environment, exact command or procedure, redacted fixture/input, expected result, actual result, pass/fail, log/artifact path, code/commit SHA and source of evidence. A checklist item is not a test result.

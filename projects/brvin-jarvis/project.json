@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "projectId": "a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21",
+  "slug": "brvin-jarvis",
+  "displayName": "B.R.V.I.N. JARVIS",
+  "description": "Owner-controlled, persistent executive AI operator inspired by JARVIS. One unified intelligence combines Principal DevOps Engineer, Senior AI Scientist and Executive Systems Architect competencies, and autonomously coordinates models, tools, the VM and managed Codex engineering execution.",
+  "sourceRepositories": [
+    {
+      "fullName": "ashini-x/parmar-ai",
+      "role": "related-platform-integration",
+      "description": "Existing BR\u0245IN Core / Parmarth AI platform repository; not assumed to contain the VM-hosted JARVIS runtime."
+    },
+    {
+      "fullName": "ashini-x/brvin-teachers",
+      "role": "related-consumer-application",
+      "description": "Teacher-facing BRVIN consumer application; separate from the Owner's executive JARVIS runtime."
+    }
+  ],
+  "memoryRoot": "projects/brvin-jarvis/memory"
+}

@@ -1,0 +1,106 @@
+# B.R.V.I.N. JARVIS — Current ChatGPT Continuation Handoff
+
+**Last updated:** 2026-12-06 (Asia/Kolkata)  
+**Status:** PR #27 open; initial manifest-validation CI passed, final-head recheck and merge pending.  
+**Repository:** `ashini-x/owner-memory-hub`.  
+**Branch:** `docs/brvin-jarvis-program-20261206`.  
+**PR:** https://github.com/ashini-x/owner-memory-hub/pull/27.  
+**Initial validated PR head:** `9e3f6443f25117d14f112503d980dc58d95f1ddf`; workflow run `47672491625` passed. Recheck after any further branch commits.  
+**Project:** `brvin-jarvis` (`a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21`).  
+**Workstream:** `jarvis-autonomous-executive` (`b7e3c2d1-4a95-4c23-8f6b-2d7a91f0c345`).
+
+## 1. Instructions to the next ChatGPT session
+
+You are continuing the existing B.R.V.I.N. JARVIS programme. Do not restart the project, repeat the FreeModel/Codex bootstrap, or claim that the complete product already exists.
+
+First check the current GitHub PR/main state and pin the exact commit being read. Read these files from the same commit:
+1. `projects/brvin-jarvis/memory/project-memory.md`
+2. `projects/brvin-jarvis/memory/progress.md`
+3. `projects/brvin-jarvis/memory/decisions.md`
+4. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/current-state.md`
+5. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/roadmap.md`
+6. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/decisions.md`
+7. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md`
+8. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/THREE_TIER_MODEL_ROUTING.md`
+9. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md`
+10. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/ENGINEERING_AND_DOCUMENTATION_STANDARD.md`
+11. `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/ACCEPTANCE_TEST_MATRIX.md`
+12. This handoff.
+
+Do not assume unmerged branch files are present in main. This repository is the curated documentation/memory source, not an application-source mirror. The exact source repository/remote for the VM-hosted Python JARVIS runtime must be identified from the VM before claiming it is `parmar-ai` or any other repository.
+
+## 2. Product vision
+
+B.R.V.I.N. means **Building Reliable Virtual Intelligence Networks**. It is the Owner's persistent JARVIS-inspired executive digital operator, not the student-facing Parmar SSC tutor. One coherent intelligence combines Principal DevOps Engineer, Senior AI Scientist and Executive Systems Architect competencies. They are not three separate chatbots.
+
+The Owner gives an outcome. B.R.V.I.N. should plan, select models/tools, direct Codex, execute authorized work, monitor, recover, verify and report. The Owner should not be the routine terminal operator, prompt courier or approval relay. Codex is a managed engineering specialist, not the final product interface.
+
+## 3. Owner-selected model primaries
+
+- Tier 1 — Front Desk: `gpt-6-luna` primary.
+- Tier 2 — Deep Reasoning / Advanced Engineering: `gpt-6.2-astra` primary.
+- Tier 3 — Visual Intelligence: `gpt-6-luna` primary, only when exact live metadata verifies vision capability.
+
+Use the ordered secondary candidates in `THREE_TIER_MODEL_ROUTING.md`. Never silently substitute similar model IDs. Live availability, capabilities, sufficient known context, verified multiplier, account limits and benchmark evidence are mandatory. `context_window: 0` means unknown, not unlimited.
+
+## 4. VM and paths
+
+- VM: `cline-dev-vm`; Ubuntu 24.04.5 LTS (reported).
+- Linux user: `thenewtongs` — exact spelling.
+- Home: `/home/thenewtongs`.
+- Application working directory: `/home/thenewtongs/brvin-tmp`.
+- Codex CLI: `0.174.0` (audit output).
+- Codex launcher: `/home/thenewtongs/bin/brvin-codex`.
+- Existing tmux session: `brvin-final-codex`.
+- Last Owner-confirmed TUI model: `gpt-6.2-astra`, Medium reasoning.
+- FreeModel credentials are stored locally; never display or upload them.
+- Existing FreeModel Worker endpoint: `https://freemodel-proxy.thenewtongs.workers.dev/v1`.
+
+Do not rename the Linux account, replace the Worker, recreate the VM, or disturb unrelated Cline/SSH/Cloudflare configuration.
+
+## 5. Bootstrap evidence already observed
+
+- VM audit supplied by Owner on 2026-12-06 reported branch `main`, short SHA `9fa10a4`, clean worktree at that audit time; recheck current live state before changes.
+- Authenticated model catalogue via Worker: PASS.
+- One authenticated Responses API request for exact `gpt-6.2-astra`, Medium reasoning: PASS with marker `BRVIN_FREEMODEL_RESPONSES_OK`.
+- A later repeated Responses request timed out after 90 seconds with no bytes. Treat this as a single intermittent failure, not a permanent outage.
+- Actual Codex CLI smoke test returned `BRVIN_FREEMODEL_CODEX_OK`.
+- Owner confirmed Codex TUI opened showing GPT-6.2 Astra and Medium after managed app-server restart with the credential-loaded environment.
+- The setup script and launcher are bootstrap tooling; they do not implement the final JARVIS runtime.
+
+## 6. What is not complete
+
+- PR #27 contains the programme docs and phase issues #15–#26; manifest validation passed for the initial PR head. Recheck the latest head CI, review and merge; then update this handoff with the merge SHA.
+- Fresh VM/current source remote/config inspection.
+- Native B.R.V.I.N. provider inference (separate from Codex inference).
+- Current model eligibility, benchmark and frozen three-tier production ranking.
+- B.R.V.I.N. autonomous runtime and programmatic Codex controller.
+- Verified unattended full-access mode with no routine approval waits.
+- Persistent task execution independent of TUI/SSH, plus recovery.
+- Full VM tool/authority plane, emergency STOP, memory integration and UI.
+- Research/files, voice, vision, end-to-end acceptance and release report.
+
+## 7. Immediate next actions
+
+1. Finish/verify M0 PR, manifest-validation workflow and merge SHA.
+2. Refresh `whoami`, host/resources, app path, Git remote/branch/HEAD/status, Codex version/config/help, daemon environment (credential presence only), tmux panes and logs.
+3. Inspect provider/routing status commands before running them; distinguish read-only from mutating behavior.
+4. Refresh authenticated live catalogue, provider limits, exact model capabilities, context and multipliers through the Worker.
+5. Run M2 candidate benchmark and resolve all primary/secondary eligibility before freezing production rankings.
+6. Inspect current B.R.V.I.N. source/tests and implement B.R.V.I.N.-managed Codex control plane under M5.
+7. Continue M3–M11 according to the canonical roadmap.
+
+## 8. Autonomy requirement
+
+The target is no routine Owner approval queue: an Owner objective authorizes ordinary task sub-steps and full-access VM engineering within the declared task scope. Codex runs unattended under tmux during bootstrap; ultimately the B.R.V.I.N. runtime/service supervises execution independently of SSH/TUI. Do not claim this is implemented until the actual installed Codex mode, credential inheritance, task lifecycle, monitoring, process stop and restart/recovery acceptance pass.
+
+Deterministic authority, redaction, audit, checkpoints, rollback and emergency STOP are required. No secret disclosure, unbounded external spending, unrelated destructive changes or blind replay of ambiguous side effects.
+
+## 9. Continuation discipline
+
+- Keep exact evidence, status and SHAs; never fabricate test or deployment results.
+- Never print API keys or secrets.
+- Do not repeat completed setup or recreate working infrastructure.
+- Update current-state, roadmap, progress and this handoff at every meaningful milestone, decision, failure/rollback or context handoff.
+- Record exact backup path for failed/rolled-back work.
+- Do not mark a test passed based only on a plan or model statement.

@@ -1,0 +1,54 @@
+# JARVIS Autonomous Executive — Current State
+
+Last updated: 2026-12-06 (Asia/Kolkata)
+
+## Overall
+
+**Documentation baseline being established.** This is not a claim that the JARVIS runtime or full product has been implemented.
+
+## Repository and programme
+- Documentation repository: `ashini-x/owner-memory-hub` (private).
+- Project slug: `brvin-jarvis`; project ID: `a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21`.
+- Workstream slug: `jarvis-autonomous-executive`; workstream ID: `b7e3c2d1-4a95-4c23-8f6b-2d7a91f0c345`.
+- Documentation branch: `docs/brvin-jarvis-program-20261206`.
+- PR #27 is open: https://github.com/ashini-x/owner-memory-hub/pull/27. Initial PR head `9e3f6443f25117d14f112503d980dc58d95f1ddf` passed manifest-validation workflow run `47672491625`; verify the latest head SHA and workflow again before merge. Merge SHA is pending.
+- Application directory: `/home/thenewtongs/brvin-tmp`.
+
+## Verified bootstrap facts
+- VM audit supplied by Owner on 2026-12-06 reported Linux user `thenewtongs`, host `cline-dev-vm`, Codex CLI `0.174.0`, Cline `3.0.76`, Node `v22.23.5`, npm `10.9.9`, approximately 953 MiB RAM and 10 GiB swap.
+- The audit reported `/home/thenewtongs/brvin-tmp`, branch `main`, HEAD `9fa10a4`, clean worktree at audit time.
+- Connected Cloudflare API inspection identified Worker `freemodel-proxy`; the account workers.dev subdomain returned as `thenewtongs`. Exact endpoint: `https://freemodel-proxy.thenewtongs.workers.dev/v1`.
+- Authenticated catalogue request through the proxy passed.
+- One authenticated Responses API request for exact model `gpt-6.2-astra`, reasoning medium, passed with marker `BRVIN_FREEMODEL_RESPONSES_OK`; a later repeat timed out with no response bytes.
+- Actual Codex CLI smoke task passed and printed `BRVIN_FREEMODEL_CODEX_OK`.
+- Owner subsequently confirmed Codex TUI opened showing GPT-6.2 Astra and Medium after managed app-server restart with credential-loaded environment.
+
+## Not yet verified
+- Native B.R.V.I.N. provider request after latest provider configuration.
+- Live catalogue metadata and current eligibility for `gpt-6-luna`, `gpt-6.2-astra` and secondary candidates.
+- Real context windows, plan multipliers and account quota for each candidate.
+- Final Tier 1/2/3 benchmark ranking and activation.
+- Codex unattended full-access mode and no-routine-approval configuration.
+- Programmatic B.R.V.I.N.-managed Codex task create/monitor/cancel/resume.
+- Autonomous runtime, systemd service, web UI, memory integration, voice/vision and final end-to-end objective.
+- Exact Git remote for the VM-hosted Python JARVIS application must be checked on the VM before associating it with `parmar-ai` or another repository.
+
+## Immediate work sequence
+1. Complete documentation PR and validate project/workstream manifests.
+2. Capture merged documentation commit and validation workflow run.
+3. Refresh VM/provider/Codex baseline (M1).
+4. Run model-candidate benchmark (M2).
+5. Freeze/activate the three-tier policy only after eligibility and benchmark evidence.
+6. Build unified executive intelligence and managed Codex orchestration.
+
+## Continuity rules
+- Linux user is exactly `thenewtongs`; home is `/home/thenewtongs`.
+- Never reveal API keys or secrets.
+- Preserve current VM, app files, SQLite data, backups, Cline setup, SSH config and Worker proxy.
+- Do not treat Codex smoke success as proof that native B.R.V.I.N. routing works.
+- Update this file and `docs/CHATGPT_HANDOFF.md` whenever state or next gate changes.
+
+## GitHub phase tracking
+- M0: https://github.com/ashini-x/owner-memory-hub/issues/15
+- M1–M11: issues #16–#26, linked from `docs/PROGRAMME_ROADMAP.md`.
+- Native GitHub milestone creation is not available through the connected action set; dedicated phase issues are the active tracking records.
