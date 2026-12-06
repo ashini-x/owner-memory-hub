@@ -36,3 +36,16 @@ Project ID: 6d0bf6d4-59a2-4df2-9389-6d04100d8d84
 - Active memory: projects/owner-intelligence/memory/project-memory.md, progress.md and decisions.md
 - Historical session notes and archives are not loaded by default.
 - M4.3 Save/Conflict acceptance is closed. M4.4 adds validated manifest loading and pinned snapshots.
+
+## B.R.V.I.N. JARVIS
+
+Project ID: a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21
+
+- Project: projects/brvin-jarvis
+- Active workstream: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive
+- Canonical programme roadmap: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md
+- Three-tier model routing: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/THREE_TIER_MODEL_ROUTING.md
+- Current ChatGPT handoff: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md
+- Phase tracker: GitHub issues #15–#26 (M0–M11)
+
+This project records the Owner's JARVIS-inspired executive intelligence programme. It is a curated memory, roadmap and evidence hub; application source remains in its verified source repository. B.R.V.I.N. is separate from the student-facing Parmar SSC tutor.
