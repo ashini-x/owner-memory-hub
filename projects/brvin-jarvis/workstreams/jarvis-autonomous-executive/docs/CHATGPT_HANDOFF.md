@@ -1,9 +1,11 @@
 # B.R.V.I.N. JARVIS — Current ChatGPT Continuation Handoff
 
 **Last updated:** 2026-12-06 (Asia/Kolkata)  
-**Status:** Initial programme documentation branch; PR and manifest CI pending.  
+**Status:** PR #27 open; initial manifest-validation CI passed, final-head recheck and merge pending.  
 **Repository:** `ashini-x/owner-memory-hub`.  
 **Branch:** `docs/brvin-jarvis-program-20261206`.  
+**PR:** https://github.com/ashini-x/owner-memory-hub/pull/27.  
+**Initial validated PR head:** `9e3f6443f25117d14f112503d980dc58d95f1ddf`; workflow run `47672491625` passed. Recheck after any further branch commits.  
 **Project:** `brvin-jarvis` (`a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21`).  
 **Workstream:** `jarvis-autonomous-executive` (`b7e3c2d1-4a95-4c23-8f6b-2d7a91f0c345`).
 
@@ -68,7 +70,7 @@ Do not rename the Linux account, replace the Worker, recreate the VM, or disturb
 
 ## 6. What is not complete
 
-- Documentation PR, manifest validation, review and merge (update after completion).
+- PR #27 contains the programme docs and phase issues #15–#26; manifest validation passed for the initial PR head. Recheck the latest head CI, review and merge; then update this handoff with the merge SHA.
 - Fresh VM/current source remote/config inspection.
 - Native B.R.V.I.N. provider inference (separate from Codex inference).
 - Current model eligibility, benchmark and frozen three-tier production ranking.
