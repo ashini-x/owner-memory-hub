@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (Asia/Kolkata)
 
 ## Current overall status
 
-**Programme documented in a GitHub documentation branch; implementation programme not yet started from this roadmap.** This file must be updated only from evidence in the VM, Codex logs, test results, GitHub and/or deployment systems.
+**Programme documentation PR #27 is open; the manifest-validation workflow passed for the initial PR head. Product implementation remains evidence-gated and has not started from this roadmap.** This file must be updated only from evidence in the VM, Codex logs, test results, GitHub and/or deployment systems.
 
 ### Verified setup achievements from the current ChatGPT/Owner session
 
@@ -36,3 +36,9 @@ Last updated: 2026-12-06 (Asia/Kolkata)
 **M0 — Documentation baseline and programme governance.** The current documentation branch registers the project, the single executive workstream, three-tier policy, phased roadmap, authority model, acceptance standards and live ChatGPT handoff. It is not complete until the manifest validation workflow and PR review/merge are verified.
 
 After M0, proceed to M1 catalogue/provider baseline and M2 candidate benchmarks before freezing tier lists or activating routing policy.
+
+
+### M0 tracking
+- GitHub PR: https://github.com/ashini-x/owner-memory-hub/pull/27 (open at current checkpoint).
+- Phase issues: #15–#26 track M0–M11.
+- Manifest validation workflow run 47672491625 passed for PR head `9e3f6443f25117d14f112503d980dc58d95f1ddf`; the PR head may change as documentation is refreshed, so verify the final head run before merge.
