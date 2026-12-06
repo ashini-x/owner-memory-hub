@@ -4,14 +4,16 @@ Last updated: 2026-12-06 (Asia/Kolkata)
 
 ## Overall
 
-**Documentation baseline being established.** This is not a claim that the JARVIS runtime or full product has been implemented.
+**M0 documentation baseline complete.** PR #27 is merged into `main` and both exact-head PR validation and post-merge `main` validation passed. This is not a claim that the JARVIS runtime or full product has been implemented.
 
 ## Repository and programme
 - Documentation repository: `ashini-x/owner-memory-hub` (private).
 - Project slug: `brvin-jarvis`; project ID: `a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21`.
 - Workstream slug: `jarvis-autonomous-executive`; workstream ID: `b7e3c2d1-4a95-4c23-8f6b-2d7a91f0c345`.
-- Documentation branch: `docs/brvin-jarvis-program-20261206`.
-- PR #27 is open: https://github.com/ashini-x/owner-memory-hub/pull/27. Initial PR head `9e3f6443f25117d14f112503d980dc58d95f1ddf` passed manifest-validation workflow run `47672491625`; verify the latest head SHA and workflow again before merge. Merge SHA is pending.
+- Documentation branch `docs/brvin-jarvis-program-20261206` was squash-merged through PR #27: https://github.com/ashini-x/owner-memory-hub/pull/27.
+- Final PR head `0f52e037dce920637f8641282e2c43d236979547` passed exact-head validation run `47672684142`.
+- Merge commit: `48012b41b03a59db6af161d0afba5d0e18e837e2`.
+- Post-merge `main` validation run `47675315565` passed.
 - Application directory: `/home/thenewtongs/brvin-tmp`.
 
 ## Verified bootstrap facts
@@ -34,12 +36,11 @@ Last updated: 2026-12-06 (Asia/Kolkata)
 - Exact Git remote for the VM-hosted Python JARVIS application must be checked on the VM before associating it with `parmar-ai` or another repository.
 
 ## Immediate work sequence
-1. Complete documentation PR and validate project/workstream manifests.
-2. Capture merged documentation commit and validation workflow run.
-3. Refresh VM/provider/Codex baseline (M1).
-4. Run model-candidate benchmark (M2).
-5. Freeze/activate the three-tier policy only after eligibility and benchmark evidence.
-6. Build unified executive intelligence and managed Codex orchestration.
+1. M0 is complete; no further documentation-merge work is pending.
+2. Refresh VM/provider/Codex baseline (M1), capturing fresh host, repository, Codex, daemon and credential-presence evidence.
+3. Run model-candidate benchmark (M2).
+4. Freeze/activate the three-tier policy only after eligibility and benchmark evidence.
+5. Build unified executive intelligence and managed Codex orchestration.
 
 ## Continuity rules
 - Linux user is exactly `thenewtongs`; home is `/home/thenewtongs`.

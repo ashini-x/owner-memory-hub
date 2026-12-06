@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (Asia/Kolkata)
 
 ## Current overall status
 
-**Programme documentation PR #27 is open; the manifest-validation workflow passed for the initial PR head. Product implementation remains evidence-gated and has not started from this roadmap.** This file must be updated only from evidence in the VM, Codex logs, test results, GitHub and/or deployment systems.
+**M0 documentation and governance is complete. PR #27 was squash-merged into `main`; exact-head PR validation and post-merge `main` validation both passed. Product implementation remains evidence-gated and has not started from this roadmap.** This file must be updated only from evidence in the VM, Codex logs, test results, GitHub and/or deployment systems.
 
 ### Verified setup achievements from the current ChatGPT/Owner session
 
@@ -33,12 +33,15 @@ Last updated: 2026-12-06 (Asia/Kolkata)
 
 ## Current next milestone
 
-**M0 — Documentation baseline and programme governance.** The current documentation branch registers the project, the single executive workstream, three-tier policy, phased roadmap, authority model, acceptance standards and live ChatGPT handoff. It is not complete until the manifest validation workflow and PR review/merge are verified.
+**M1 — VM, provider and Codex baseline.** M0 is complete: the project/workstream manifests, programme roadmap, three-tier policy, authority model, engineering standard, acceptance matrix and handoff are merged in `main`, and both required validation runs passed.
 
-After M0, proceed to M1 catalogue/provider baseline and M2 candidate benchmarks before freezing tier lists or activating routing policy.
+Next, refresh the live VM/provider/Codex state. Proceed to M2 candidate benchmarks before freezing tier lists or activating routing policy.
 
 
-### M0 tracking
-- GitHub PR: https://github.com/ashini-x/owner-memory-hub/pull/27 (open at current checkpoint).
-- Phase issues: #15–#26 track M0–M11.
-- Manifest validation workflow run 47672491625 passed for PR head `9e3f6443f25117d14f112503d980dc58d95f1ddf`; the PR head may change as documentation is refreshed, so verify the final head run before merge.
+### M0 completion evidence
+- PR #27: https://github.com/ashini-x/owner-memory-hub/pull/27 — squash-merged on 2026-12-06.
+- PR head validated: `0f52e037dce920637f8641282e2c43d236979547`.
+- Exact-head pull-request validation: workflow run `47672684142` — passed (`Validate owner-memory manifests`).
+- Merge commit: `48012b41b03a59db6af161d0afba5d0e18e837e2`.
+- Post-merge `main` validation: push workflow run `47675315565` — passed (`Validate owner-memory manifests`).
+- Phase issues: #15–#26 track M0–M11; M0 issue #15 is closed with the above evidence.

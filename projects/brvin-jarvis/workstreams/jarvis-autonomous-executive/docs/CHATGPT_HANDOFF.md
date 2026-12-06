@@ -1,11 +1,13 @@
 # B.R.V.I.N. JARVIS — Current ChatGPT Continuation Handoff
 
 **Last updated:** 2026-12-06 (Asia/Kolkata)  
-**Status:** PR #27 open; initial manifest-validation CI passed, final-head recheck and merge pending.  
+**Status:** M0 complete — PR #27 squash-merged; exact-head PR validation and post-merge `main` validation both passed.  
 **Repository:** `ashini-x/owner-memory-hub`.  
-**Branch:** `docs/brvin-jarvis-program-20261206`.  
+**Merged documentation branch:** `docs/brvin-jarvis-program-20261206`.  
 **PR:** https://github.com/ashini-x/owner-memory-hub/pull/27.  
-**Initial validated PR head:** `9e3f6443f25117d14f112503d980dc58d95f1ddf`; workflow run `47672491625` passed. Recheck after any further branch commits.  
+**Validated PR head:** `0f52e037dce920637f8641282e2c43d236979547`; workflow run `47672684142` passed.  
+**Merge commit:** `48012b41b03a59db6af161d0afba5d0e18e837e2`.  
+**Post-merge `main` validation:** workflow run `47675315565` passed.  
 **Project:** `brvin-jarvis` (`a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21`).  
 **Workstream:** `jarvis-autonomous-executive` (`b7e3c2d1-4a95-4c23-8f6b-2d7a91f0c345`).
 
@@ -13,7 +15,7 @@
 
 You are continuing the existing B.R.V.I.N. JARVIS programme. Do not restart the project, repeat the FreeModel/Codex bootstrap, or claim that the complete product already exists.
 
-First check the current GitHub PR/main state and pin the exact commit being read. Read these files from the same commit:
+First check the current `main` head and pin the exact commit being read. PR #27 is already merged; verify that merge and its CI evidence rather than attempting to merge it again. Read these files from the same commit:
 1. `projects/brvin-jarvis/memory/project-memory.md`
 2. `projects/brvin-jarvis/memory/progress.md`
 3. `projects/brvin-jarvis/memory/decisions.md`
@@ -70,7 +72,7 @@ Do not rename the Linux account, replace the Worker, recreate the VM, or disturb
 
 ## 6. What is not complete
 
-- PR #27 contains the programme docs and phase issues #15–#26; manifest validation passed for the initial PR head. Recheck the latest head CI, review and merge; then update this handoff with the merge SHA.
+- M0 programme docs and phase issues #15–#26 are merged through PR #27. Final PR-head validation run `47672684142` and post-merge `main` validation run `47675315565` both passed. Merge SHA: `48012b41b03a59db6af161d0afba5d0e18e837e2`.
 - Fresh VM/current source remote/config inspection.
 - Native B.R.V.I.N. provider inference (separate from Codex inference).
 - Current model eligibility, benchmark and frozen three-tier production ranking.
@@ -82,7 +84,7 @@ Do not rename the Linux account, replace the Worker, recreate the VM, or disturb
 
 ## 7. Immediate next actions
 
-1. Finish/verify M0 PR, manifest-validation workflow and merge SHA.
+1. M0 is complete; no further PR merge action is pending.
 2. Refresh `whoami`, host/resources, app path, Git remote/branch/HEAD/status, Codex version/config/help, daemon environment (credential presence only), tmux panes and logs.
 3. Inspect provider/routing status commands before running them; distinguish read-only from mutating behavior.
 4. Refresh authenticated live catalogue, provider limits, exact model capabilities, context and multipliers through the Worker.

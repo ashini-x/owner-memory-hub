@@ -6,7 +6,7 @@ The canonical detailed plan is `docs/PROGRAMME_ROADMAP.md`. This active-memory f
 
 | Milestone | Name | Status at baseline |
 |---|---|---|
-| M0 | Documentation and governance baseline | In progress — branch/PR and CI pending |
+| M0 | Documentation and governance baseline | **Complete** — PR #27 merged; exact-head PR and post-merge `main` validation passed |
 | M1 | VM, provider and Codex baseline | Partially verified; full refresh pending |
 | M2 | Live model candidate benchmark | Pending |
 | M3 | Adaptive three-tier routing | Earlier implementation/design recorded; final policy and live acceptance pending |
@@ -27,4 +27,4 @@ The canonical detailed plan is `docs/PROGRAMME_ROADMAP.md`. This active-memory f
 
 ## Current next gate
 
-Complete M0 documentation PR. Then refresh exact VM/provider/Codex state for M1 and run M2 benchmarks before freezing candidate lists or activating routing.
+M0 is complete. Refresh exact VM/provider/Codex state for M1 and run M2 benchmarks before freezing candidate lists or activating routing.
