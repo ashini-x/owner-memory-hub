@@ -1,0 +1,62 @@
+# B.R.V.I.N. JARVIS — Project Memory
+
+Last reviewed: 2026-12-06 (Asia/Kolkata)
+
+## Product identity
+
+B.R.V.I.N. means **Building Reliable Virtual Intelligence Networks**. The product is the Owner's persistent executive AI operator, inspired by Tony Stark's JARVIS. It is not the student-facing Parmar SSC tutor and is not merely a chatbot or a terminal wrapper.
+
+B.R.V.I.N. is one coherent intelligence with three integrated engineering competencies:
+1. **Principal DevOps Engineer** — Linux, Ubuntu, networking, infrastructure, security, reliability, deployment and constrained-VM operations.
+2. **Senior AI Scientist** — LLMs, reasoning, model capabilities, adaptive routing, evaluation, context and token economics.
+3. **Executive Systems Architect** — end-to-end architecture, systems integration, strategic trade-offs, failure analysis and technical direction.
+
+These are competencies of one executive intelligence, not three independent chatbots or agents that compete to speak. Codex is a managed engineering specialist that B.R.V.I.N. directs; Codex is not the JARVIS product itself.
+
+## Owner and operating relationship
+
+- Human Owner / administrator: `thenewtongs`.
+- Linux home: `/home/thenewtongs`.
+- VM: `cline-dev-vm`, Ubuntu 24.04.5 LTS, e2-micro class with approximately 953 MiB physical RAM, configured swap and zram.
+- Current application working directory: `/home/thenewtongs/brvin-tmp`.
+- Current Codex launcher: `/home/thenewtongs/bin/brvin-codex`.
+- Current long-lived engineering tmux session: `brvin-final-codex`.
+- The Owner gives outcomes and priorities; B.R.V.I.N. must reason, plan, execute authorized work, monitor, recover, verify and report. The Owner should not be required to relay prompts, run routine commands, watch terminal output or approve every ordinary sub-step.
+
+## Model policy
+
+B.R.V.I.N. must use its three-tier adaptive model router rather than using GPT-6.2 Astra for every interaction.
+
+- Tier 1 — Front Desk: preferred primary `gpt-6-luna`, followed by the approved candidate order in `docs/THREE_TIER_MODEL_ROUTING.md`.
+- Tier 2 — Deep Reasoning / Advanced Engineering: preferred primary `gpt-6.2-astra`, followed by the approved candidate order in `docs/THREE_TIER_MODEL_ROUTING.md`.
+- Tier 3 — Visual Intelligence: preferred primary `gpt-6-luna`, followed by vision-capable alternatives in `docs/THREE_TIER_MODEL_ROUTING.md`.
+
+Every preference is conditional on exact live catalogue ID, account/key availability, required capability, sufficient known context, verified multiplier/plan eligibility, circuit-breaker state and quality evidence. Do not silently substitute a similarly named model. `context_window: 0` means unknown/unusable for conservative eligibility; it does not mean unlimited context.
+
+## Current architecture intent
+
+- One executive orchestrator owns task lifecycle, decisions and reporting.
+- Tier 1 handles routine conversations and initial task classification.
+- Tier 2 is invoked for complex reasoning, coding, architecture and difficult diagnosis.
+- Tier 3 is selected when image/screenshot input requires verified vision capability; it is a capability path, not simply a more expensive linear escalation tier.
+- B.R.V.I.N. calls Codex programmatically through a managed SDK/app-server/CLI control plane, with the exact mechanism selected after a measured compatibility test.
+- The runtime, persistent task journal and memory must be independent of an interactive SSH/TUI session.
+- tmux is the current continuity mechanism for unattended engineering sessions; systemd-managed service supervision is a later product milestone.
+- Runtime and memory should remain lightweight for the existing 1 GB VM. No new paid infrastructure or additional VM is assumed.
+
+## Source-code and documentation separation
+
+This private `owner-memory-hub` repository stores curated project memory, roadmap, decisions, handoffs and evidence summaries. It must not become a copy of application source trees.
+
+Related GitHub repositories:
+- `ashini-x/parmar-ai` — related BRɅIN Core / platform integration surface.
+- `ashini-x/brvin-teachers` — teacher-facing consumer application.
+- The exact Git remote/source repository for the VM-hosted Python JARVIS runtime must be re-verified from the VM before claiming that either repository contains it.
+
+## Durable working rules
+
+- Preserve the existing application, database, project files, backups, Cline configuration and Cloudflare FreeModel proxy unless a task specifically requires a verified change.
+- Use backups, staged changes and rollback plans for infrastructure/runtime modifications.
+- Record exact paths, branch, commit SHA, test command, test counts, CI run and deployment evidence for completion claims.
+- Distinguish implemented, tested, merged, deployed and accepted; these are different states.
+- Keep a current ChatGPT handoff in the workstream docs and refresh it at every meaningful milestone, phase completion, failure/rollback, architecture decision or context handoff.
