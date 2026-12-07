@@ -143,3 +143,15 @@ Cloudflare references: https://developers.cloudflare.com/workers/platform/pricin
 Owner reports that the GitHub PAT was entered through the hidden-input prompt and the installer printed **GitHub credential installed securely**. Then `codex mcp add github --url https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all --bearer-token-env-var GITHUB_PAT_TOKEN` ran as `brvin` and Codex printed **Added global MCP server 'github'**.
 
 This confirms the credential installation command and global MCP registration completed; it does not yet prove final file permissions, env injection into a running Codex process, gateway health/authentication, MCP initialize/tool listing or GitHub repository access. `bearer_token_env_var` reads the variable from Codex's process environment. Launch a separate fresh `brvin` verification process with that variable read from the protected credential file; do not restart or kill existing Owner/B.R.V.I.N. sessions. Proceed with unauthenticated endpoint rejection, authenticated GitHub `ashini-x` identity validation, MCP initialize/tool discovery and one bounded read-only repository call.
+
+
+## VM preflight result — GitHub MCP Gateway (Owner output, 2026-12-07)
+
+The Owner ran the first tests from cline-dev-vm:
+- IPv6 health GET to the new Worker returned HTTP 200 and expected service metadata.
+- Unauthenticated MCP request returned HTTP 401.
+- PAT file is /etc/brvin/credentials/github/GITHUB_PAT_TOKEN, root:brvin, mode 0440, 94 bytes; brvin can read it. The PAT value was not printed.
+- Codex mcp list under the brvin Codex home shows cloudflare enabled with OAuth and github enabled with Bearer Token Env Var GITHUB_PAT_TOKEN at the gateway URL.
+- tmux ls reported no sessions; existing codex app-server daemons PID 128713 and 128793 remain with PPID 1. Do not terminate them or assume they inherited the new PAT.
+
+This proves gateway reachability, unauthenticated rejection, file read access and Codex server registration. It does not yet prove authenticated GitHub MCP initialization, token identity, tool discovery or repository access. Next use a new isolated tmux/Codex process with the PAT read from the protected file and injected into its environment, then perform identity and read-only repository checks. Do not perform GitHub writes at this stage.
