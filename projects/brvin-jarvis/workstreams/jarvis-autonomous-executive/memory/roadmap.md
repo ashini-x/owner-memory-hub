@@ -136,3 +136,14 @@ Do not create, delete or repoint DNS records as a guess. If tests show that one 
 2. Deliver the complete documentation bundle locally from `owner-memory-hub` (and verify its commit SHA).
 3. Execute M1 through M5 as the previously approved single autonomous Codex campaign.
 4. Only after the M0–M5 closure report, enter M6–M11.
+
+
+## Account authority verification — 2026-12-07
+
+A further read-only audit of the connected app identities confirmed:
+
+- GitHub App installation for `ashini-x` has `repository_selection: all`; the five repositories currently listed to this connected session (`parmar-ai`, `askmoina-voice`, `brvin-teachers`, `owner-memory-hub`, `testv1`) each report `admin=true`, `push=true`, `pull=true` and `maintain=true`.
+- Cloudflare account membership for the Owner's user reports **Super Administrator - All Privileges**, including edit permissions for Workers, DNS records, zones, account members and billing.
+- The Cloudflare membership role is not the same as a Codex MCP OAuth grant. Codex must complete its own authentication and the actual scope must be verified there.
+- Full Cloudflare account authority includes billing and purchasing operations. B.R.V.I.N. remains bound by the Owner's strict ₹0/month directive: do not buy, subscribe, enable paid products, allocate billable resources or create paid infrastructure.
+- These checks did not modify GitHub, Cloudflare DNS, Workers, deployments, billing or VM processes.
