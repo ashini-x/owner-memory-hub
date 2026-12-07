@@ -40,7 +40,7 @@ Do not rename, delete, repurpose or replace `thenewtongs`. Do not recreate the V
 
 Current bootstrap paths remain facts about the existing installation until a controlled migration is completed:
 
-- Existing application workspace: `/home/thennewtongs/brvin-tmp` is **not** a valid path; the verified path is `/home/thenewtongs/brvin-tmp` only if the live audit confirms it. Canonical recorded path: `/home/thennewtongs/brvin-tmp` must not be used. **The exact Owner home spelling is `/home/thenewtongs`; the recorded application path is `/home/thenewtongs/brvin-tmp` only where that literal is independently rechecked.**
+- Existing application workspace: `/home/thenewtongs/brvin-tmp`.
 - Existing Codex launcher: `/home/thenewtongs/bin/brvin-codex`.
 - Existing bootstrap tmux session: `brvin-final-codex`.
 
