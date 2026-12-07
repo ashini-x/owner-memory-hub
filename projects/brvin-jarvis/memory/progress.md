@@ -208,3 +208,12 @@ Verified output:
 **Programme adjustment:** a persistent authenticated Owner-to-B.R.V.I.N. request/response channel is now a mandatory critical-path deliverable under M6/M8. It must eliminate routine terminal-output relay while remaining separate from the FreeModel inference proxy. One initial bootstrap/authorization action may be necessary; ongoing use must not depend on the Owner manually operating the VM.
 
 **Current status:** M0 complete. M1 in progress. M2–M11 remain open according to their individual acceptance criteria; no later milestone should be marked complete merely because native inference now works.
+
+
+## Approved two-tranche execution decision — 2026-12-07
+
+Owner-selected sequence: first complete the M0–M5 tranche with one Codex CLI engineering campaign running as `brvin` inside tmux, using the existing FreeModel proxy. M0 is already complete; the campaign must finish M1, M2, M3, M4 and M5 in order, continuing independent work when an external criterion is blocked. GitHub/Cloudflare VM-side MCP/API installations, the Integration Manager and the persistent Owner remote-control channel are deferred to M6. M6–M11 begin only after the M0–M5 closure report is reviewed.
+
+M1/M6 acceptance boundary is clarified: M1 inventories GitHub/Cloudflare/Cline/MCP material and establishes the FreeModel/Codex baseline; it does not require live GitHub/Cloudflare MCP/API onboarding or an automatic API/MCP registry watcher. Those are tested in M6 (AT-M6-08 through AT-M6-16).
+
+Codex must use the installed 0.174.0 version's verified full-access/no-approval option after inspecting exact local help, run as `brvin`, avoid disturbing Owner processes, persist checkpoints, operate sequentially on the 1-GB VM, and never expose secrets. Genuine external credentials/OAuth/permissions/quota/model eligibility cannot be fabricated. Prepare local evidence and documentation updates during Tranche A; synchronize via GitHub once the VM-side GitHub integration is established in M6.
