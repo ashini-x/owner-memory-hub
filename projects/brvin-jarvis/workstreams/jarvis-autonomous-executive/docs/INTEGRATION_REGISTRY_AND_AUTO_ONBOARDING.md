@@ -173,12 +173,12 @@ The audit established the following without exposing secret values:
 | Codex configuration | `/home/thenewtongs/.codex/config.toml`, 494 bytes, mode `0600`, Owner-owned | Not imported |
 | Cline provider configuration | `/home/thenewtongs/.cline/data/settings/providers.json`, 295 bytes | Not imported |
 | Cline extra CA bundle | `/home/thenewtongs/.cline/cli-node-extra-ca-certs.pem`, 502,293 bytes, mode `0600` | Trust bundle to assess/copy if required |
-| FreeModel key in running environment | `FREEMODEL_API_KEY` name appeared in environments of Codex PIDs 98957 and 99039; not in PID 92083 | Source location not yet traced |
-| Owner shell profile | No `FREEMODEL_API_KEY` variable name found in the inspected `.bashrc`, `.profile` or `/etc/environment` | Continue source tracing |
+| FreeModel key in running environment | `FREEMODEL_API_KEY` appeared in Codex PIDs 98957 and 99039; not in PID 92083 | Durable source candidate found at `/home/thenewtongs/.config/brvin/freemodel.env`; it is a 70-byte Owner-owned file, mode `0600`, with the key assignment on line 1. Equality with live process values and import into the canonical store still need verification |
+| Owner shell profile | No `FREEMODEL_API_KEY` variable name found in the inspected `.bashrc`, `.profile` or `/etc/environment` | Key is not sourced from those inspected files; investigate the application/launcher bootstrap that reads `freemodel.env` |
 | Direct access from `brvin` | Not directly readable for Owner `.codex`, `.cline`, `.ssh` and application workspace paths | Expected permissions; use privileged import |
 | Current tools | Codex and Wrangler paths found; `gh` and `cloudflared` were not found on the inspected PATH; `gcloud` and SSH were present | Verify actual auth sources/configs |
 
-Do not assume `auth.json` is a simple API key; inspect its JSON structure with all values redacted and use Codex's supported authentication/configuration mechanism. Do not assume the process environment is the durable source of the FreeModel key. Trace the parent process, tmux/shell environment and launcher/bootstrap scripts to find its source without printing the value.
+Do not assume `auth.json` is a simple API key; inspect its JSON structure with all values redacted and use Codex's supported authentication/configuration mechanism. The Owner-provided source-file check found `/home/thenewtongs/.config/brvin/freemodel.env` with the assignment present, while direct read by `brvin` is denied by the current Owner-only permissions. The tmux session and global tmux environments both report the key as absent. Process ancestry showed PID 99039 under a shell in the tmux server tree, while PID 98957 had PPID 1 in a user systemd session. Before import, compare the file value with live process values entirely in memory and print only MATCH/NO-MATCH. Preserve the original file.
 
 The previous inventory searched selected credential filenames and directories; it did not prove that every MCP configuration file or every credential source on the VM had been found. Continue a filename-only scan of relevant application, Cline, Codex and service configuration roots.
 
@@ -246,8 +246,8 @@ The integration registry is not complete until the following tests pass on the a
 - `brvin` passwordless unrestricted sudo: installed and verified; `sudo -n id -u` returned `0`.
 - `thenewtongs` Owner account and passwordless sudo: preserved and verified.
 - Integration registry directories/schema/manager: not yet created.
-- Existing credential source tracing/import: pending.
+- FreeModel durable source candidate identified at `/home/thenewtongs/.config/brvin/freemodel.env` (70 bytes, owner-only mode 0600, assignment on line 1); live process-value match and canonical import pending.
 - Automatic API/MCP discovery, registration and hot reload: not implemented.
 - B.R.V.I.N. runtime and managed Codex migration: pending.
 
-**Next engineering action:** trace the source of `FREEMODEL_API_KEY` for the existing Codex processes, inspect Codex/Cline JSON/TOML structures with values redacted, enumerate all MCP config filenames, and identify current integration consumers. Then design and create the canonical registry, import the existing provider/auth sources, and verify authentication as `brvin` before migrating the runtime.
+**Next engineering action:** compare the `FREEMODEL_API_KEY` value in the durable source candidate with the active Codex process environment in memory without displaying it; if matched, import it into `/etc/brvin/credentials/freemodel/FREEMODEL_API_KEY` with root ownership, `brvin`-group read-only access and the original file preserved. Then inspect Codex/Cline JSON/TOML structures with values redacted, enumerate all MCP config filenames, and verify an authenticated request under `brvin`.
