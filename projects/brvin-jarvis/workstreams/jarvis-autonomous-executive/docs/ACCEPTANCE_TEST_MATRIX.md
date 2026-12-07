@@ -123,6 +123,8 @@ Every executed test record must include test ID, date/time (Asia/Kolkata), envir
 - AT-AB-04: the VM-local `github-relay-auth` consumer, relay URL, DNS hostname and protocol are identified without exposing secrets; any required relay correction is tested and reversible.
 - AT-AB-05: Codex web search is tested independently from shell networking; live browsing works through the selected provider/runtime or a documented supported fallback is configured.
 - AT-AB-06: canonical project documentation is present locally under a verified path with repository identity, source commit and file checksums recorded.
+- AT-AB-07: current tmux/process state is inventoried and no live Owner or B.R.V.I.N. process is interrupted.
+- AT-AB-08: existing Git relay's configured hostname is resolved and a read-only private Git fetch passes without exposing the relay key.
 
 
 ## Cloudflare account separation clarification — Owner correction, 2026-12-07
@@ -146,3 +148,18 @@ Distinguish two auth planes:
 2. VM-side Codex Cloudflare MCP OAuth: separately required for Codex on the VM; it is not automatically shared with ChatGPT.
 
 Do not ask the Owner to paste `RELAY_KEY`, API tokens, OAuth tokens or any secret. Keep the strict ₹0/month directive.
+
+## VM network and tmux evidence — Owner-provided, 2026-12-07
+
+- tmux session `thenewtongs:brvin-final-codex`: detached, preserved, pane contains a live process.
+- tmux session `brvin:brvin-m0-m5`: detached, preserved, pane contains a live process.
+- No sessions existed for the other checked accounts. No inactive/dead-pane sessions were found to close.
+- Active process inventory for `brvin`: tmux server PID 128669, Codex PID 128670, child Codex processes PIDs 128713 and 128793. Preserve them; do not start a duplicate Tranche A Codex process or kill/restart either session.
+
+**Owner's network probe results:**
+- Forced IPv4 requests to `github.com`, `api.github.com`, `api.githubcopilot.com` and `mcp.cloudflare.com` all timed out connecting to TCP/443.
+- Forced IPv6 lookups for GitHub hosts `github.com`, `api.github.com`, `api.githubcopilot.com` failed with curl error 6 (could not resolve host).
+- Forced IPv6 request to `mcp.cloudflare.com` reached Cloudflare over IPv6 and received HTTP 401, confirming DNS/TLS/network reachability to that MCP endpoint; authentication is not yet established.
+- These results show IPv4 connection failures in this probe and a GitHub IPv6 DNS-resolution failure. They do **not** establish that every destination is IPv6-only/unreachable or that the VM is globally IPv6-only.
+
+**Operational decision:** continue with the existing B.R.V.I.N. tmux session; preserve both sessions. Configure and OAuth-authorize Cloudflare MCP under `/home/brvin/.codex` (the Cloudflare endpoint is reachable over IPv6). Diagnose and use the existing separate-account `github-git-relay` for Git clone/fetch and canonical documentation retrieval; do not disclose its secret or modify its source/DNS. The relay is a read-only Git Smart HTTP proxy and cannot by itself provide GitHub REST API, OAuth or GitHub MCP operations. Test the exact relay hostname and existing configuration before deciding whether an additional API/MCP bridge is needed.
