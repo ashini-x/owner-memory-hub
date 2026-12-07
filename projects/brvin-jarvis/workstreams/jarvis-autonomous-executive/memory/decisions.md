@@ -31,3 +31,13 @@ This is a workstream-level index. The canonical Owner decision ledger is `projec
 - Run the persistent runtime and managed Codex controller as `brvin`; migrate files and credentials only through verified, recoverable steps.
 - No routine Owner approvals. Audit, redaction, checkpoints, rollback and emergency STOP are internal system controls, not approval gates.
 - Implementation and verification are pending; the decision is documented in `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`.
+
+
+## Automatic API/MCP integration registry — 2026-12-07
+
+- One canonical VM-level integration registry is the source of truth for current and future MCP/API integrations and credentials.
+- Initial import covers existing Owner-home Codex/Cline auth/provider/MCP configuration, current FreeModel credential source, and other VM-resident service credentials.
+- Future manifests in `/etc/brvin/integrations.d/` plus secret files in `/etc/brvin/credentials/<integration-id>/` are automatically discovered and onboarded without routine Owner approval.
+- Changes and credential rotation automatically refresh only the affected connector; removals revoke the connector and unregister its tools.
+- Secret values never enter prompts, logs, chat or GitHub. API keys require connector metadata; arbitrary unlabeled token files cannot be safely guessed.
+- Implementation pending. Canonical specification: `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
