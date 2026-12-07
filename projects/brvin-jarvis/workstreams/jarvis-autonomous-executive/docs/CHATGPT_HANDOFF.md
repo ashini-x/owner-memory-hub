@@ -127,3 +127,21 @@ Next implementation sequence: (1) audit users, sudoers, SSH, paths, Codex, servi
 - Post-merge workflow lookup returned no workflow runs and the combined commit-status lookup returned no checks. Therefore no CI pass is claimed for PR #28.
 
 The decision is documented and merged; the `brvin` Linux account, sudoers rule, credential access and runtime migration are still pending actual VM implementation and acceptance.
+
+
+## VM administrator identity baseline audit — Owner-provided, 2026-12-07
+
+Read-only audit from `cline-dev-vm`:
+
+- Current login: `thenewtongs`, UID/GID 1003; supplementary groups include `sudo` and `users`.
+- `thenewtongs` has working non-interactive sudo. `sudo -n -l` reports both the normal sudo-group grant and `(ALL : ALL) NOPASSWD: ALL`.
+- Existing sudoers drop-in: `/etc/sudoers.d/90-thenewtongs-brvin`, containing `thenewtongs ALL=(ALL:ALL) NOPASSWD: ALL`. Preserve this for Owner recovery/maintenance.
+- `brvin` account does not exist; `/home/brvin` does not exist.
+- Existing project directory: `/home/thenewtongs/brvin-tmp`; existing launcher: `/home/thenewtongs/bin/brvin-codex`.
+- Codex CLI: `0.174.0`; executable: `/home/thenewtongs/.local/bin/codex`.
+- Existing tmux session `brvin-final-codex` is attached. The audit observed multiple Codex-related processes. Do not stop or disrupt them as part of account creation.
+- No matching B.R.V.I.N./Codex/Cline systemd service was listed in the audit.
+- Resources at audit time: 953 MiB RAM total, approximately 576 MiB available, 10 GiB swap with 114 MiB used; root disk 29 GiB total, 15 GiB used, 14 GiB free.
+- The audit's mandate-file `NOT_FOUND` result is inconclusive because the displayed command contained a hidden formatting character in the filename. The earlier file search had found `/home/thenewtongs/BRVIN_JARVIS_FINAL_MASTER_MANDATE.md`; recheck using the exact literal path before relying on the file.
+
+**Next action:** create the dedicated `brvin` account and its separately validated unrestricted passwordless sudoers rule. Do not migrate application data, provider credentials or the live Codex session yet.
