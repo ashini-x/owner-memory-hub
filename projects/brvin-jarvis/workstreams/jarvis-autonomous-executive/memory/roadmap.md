@@ -7,12 +7,12 @@ The canonical detailed plan is `docs/PROGRAMME_ROADMAP.md`. This active-memory f
 | Milestone | Name | Status at baseline |
 |---|---|---|
 | M0 | Documentation and governance baseline | **Complete** — PR #27 merged; exact-head PR and post-merge `main` validation passed |
-| M1 | VM, provider and Codex baseline | Owner and brvin sudo identities verified; credential source tracing/import and registry baseline pending |
+| M1 | VM, provider and Codex baseline | **In progress** — brvin identity, sudo, protected FreeModel credential and native inference verified; Codex/MCP migration, registry acceptance and VM-side GitHub/Cloudflare integrations remain |
 | M2 | Live model candidate benchmark | Pending |
 | M3 | Adaptive three-tier routing | Earlier implementation/design recorded; final policy and live acceptance pending |
 | M4 | Unified JARVIS executive intelligence | Not started |
 | M5 | Autonomous managed Codex controller | CLI smoke passed; B.R.V.I.N.-managed control not started |
-| M6 | VM authority/tools/execution plane | brvin sudo verified; full tool plane and automatic API/MCP Integration Manager pending |
+| M6 | VM authority/tools/execution plane | **Partial baseline** — sudo and credential directory exist; host tool plane, automatic API/MCP Integration Manager and secure remote request channel pending |
 | M7 | Persistent memory, tasks and recovery | Existing modules reported; integration acceptance pending |
 | M8 | Persistent service, tmux and unattended operations | tmux bootstrap exists; JARVIS service not proven |
 | M9 | Browser/mobile chat workspace | Not started |
@@ -64,3 +64,23 @@ Verified output:
 **Connector boundary:** GitHub (authenticated login `ashini-x`) and Cloudflare are available as ChatGPT-side connected apps in this session. Those connections do not automatically install credentials, CLIs, MCP servers, or permissions on `cline-dev-vm`. VM-side GitHub and Cloudflare integration remains to be inventoried and implemented separately.
 
 **Next M1 gate:** perform a read-only, value-redacted inventory of Owner and `brvin` Codex/Cline/provider/MCP configuration, executable availability, credential/config filenames and service units. Preserve the live Owner Codex processes and all existing source files. Then design and test the VM-side GitHub/Cloudflare integration path and registry manifests before enabling services or migrating ownership.
+
+
+## Current status refresh — 2026-12-07
+
+| Milestone | Updated status |
+|---|---|
+| M0 | **Complete** — documentation/governance baseline merged and validated |
+| M1 | **In progress** — brvin identity, sudo, protected FreeModel credential and native inference verified; Codex/MCP migration, integration registry manifest/test, GitHub/Cloudflare VM auth and remote control path remain |
+| M2 | Pending — fixed-task candidate benchmark and eligibility evidence |
+| M3 | Pending acceptance — verify existing routing code, complete policy gates and live tier tests |
+| M4 | Not started — unified executive planner/persona and objective lifecycle |
+| M5 | In progress only at bootstrap level — Codex CLI smoke exists; managed create/monitor/cancel/resume controller absent |
+| M6 | Partial baseline — sudo authority and credential directory exist; host tool plane, Integration Manager and remote request channel absent |
+| M7 | Existing components reported in prior handoff; live schema/recovery acceptance pending |
+| M8 | No persistent JARVIS service verified; current Owner Codex processes remain interactive/bootstrap tooling |
+| M9 | Not started |
+| M10 | Not started |
+| M11 | Not started |
+
+**Immediate critical path:** finish the M1 configuration/auth inventory; design and implement a secure persistent remote Owner-to-B.R.V.I.N. request/response channel on existing/free infrastructure; then build M5/M6 so B.R.V.I.N. can manage Codex, VM tools and GitHub/Cloudflare integrations without routine manual terminal relay.
