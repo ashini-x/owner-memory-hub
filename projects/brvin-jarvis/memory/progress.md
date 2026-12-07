@@ -86,3 +86,18 @@ Read-only audit from `cline-dev-vm`:
 - The audit's mandate-file `NOT_FOUND` result is inconclusive because the displayed command contained a hidden formatting character in the filename. The earlier file search had found `/home/thenewtongs/BRVIN_JARVIS_FINAL_MASTER_MANDATE.md`; recheck using the exact literal path before relying on the file.
 
 **Next action:** create the dedicated `brvin` account and its separately validated unrestricted passwordless sudoers rule. Do not migrate application data, provider credentials or the live Codex session yet.
+
+
+## B.R.V.I.N. Linux administrator account creation — Owner-provided verification, 2026-12-07
+
+**Step 2: complete on the VM.** The Owner supplied the complete command output confirming:
+
+- Created Linux user/group `brvin`, UID/GID `1004`, supplementary group `users`, home `/home/brvin`, shell `/bin/bash`.
+- Installed `/etc/sudoers.d/90-brvin-admin` with `brvin ALL=(ALL:ALL) NOPASSWD: ALL`.
+- `visudo -cf` parsed the temporary rule successfully and `visudo -c` parsed the complete sudoers configuration, including the existing Owner rule.
+- As `brvin`, `sudo -n id -u` returned `0`; unrestricted passwordless privilege escalation is verified.
+- The existing `thennewtongs` account's `sudo -n id -u` also returned `0`; Owner recovery/admin access remains intact.
+- The existing `/etc/sudoers.d/90-thennewtongs-brvin` rule was preserved.
+- The existing Codex processes, tmux session, application workspace and credentials were not migrated or modified by this step.
+
+**Current boundary:** The separate account and sudoers authority are implemented and verified. Credential inventory/access, runtime ownership migration, B.R.V.I.N.-managed Codex operation and persistent service are still pending. Do not claim those later stages are complete.
