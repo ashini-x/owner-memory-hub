@@ -158,3 +158,23 @@ The deployed `parmar-ai` Worker bundle does contain the application's BRVIN prov
 Do not alter the zone's DNS records or Workers based on the relay assumption. First inspect the local file structure with values redacted, identify the consuming process and configured URL, and test exact VM connectivity per address family. GitHub's own Meta API documentation warns that although it publishes IPv4 and IPv6 ranges, not all GitHub features support IPv6.
 
 Source inspected: `ashini-x/parmar-ai/src/brvin/connect-wizard.ts` (default branch), and the current deployed `parmar-ai` Worker bundle.
+
+## Corrected GitHub relay account topology — Owner clarification, 2026-12-07
+
+The earlier Cloudflare audit covered only the Cloudflare account currently exposed to ChatGPT's connected Cloudflare app. The Owner has clarified that the existing Git relay is deployed in a **separate Cloudflare account named `VM Infrastructure`**, under the same email identity. That account is not currently visible to the connected Cloudflare app in this ChatGPT session. Therefore the earlier observation of no GitHub relay Worker/hostname applies only to the inspected primary account and must not be interpreted as absence of the second account's relay.
+
+The separate account contains the Worker `github-git-relay`. The Owner supplied its deployed Worker source for review. Its stated design:
+- fixed GitHub upstream origin (verify the actual deployed JavaScript string; the pasted rich-text representation displayed the origin as a Markdown link);
+- repository owner allowlist restricted to `ashini-x`;
+- repository path constrained to `/{owner}/{repository}.git/...`;
+- private `RELAY_KEY` checked against the incoming `x-relay-key` header using constant-time comparison;
+- relay key deliberately removed before forwarding;
+- allows Smart HTTP discovery only for `service=git-upload-pack`, POST `/git-upload-pack`, plus HEAD/object GETs;
+- rejects other methods/paths and blocks upstream redirects;
+- therefore this is a private **read-only Git clone/fetch relay**, not a Git push relay, GitHub REST API proxy, GitHub OAuth endpoint, or GitHub MCP server.
+
+**Decision:** preserve and continue using this existing relay for Git clone/fetch through its configured hostname and key. Do not modify its code, DNS, secret or route during bootstrap unless a specific connectivity test proves correction is required. Do not request or copy the relay key into ChatGPT or model prompts.
+
+**MCP remains separate:** register the official local GitHub MCP Server under the `brvin` Codex home and use its built-in OAuth device-code flow for GitHub API/repository operations. Register Cloudflare API MCP at `https://mcp.cloudflare.com/mcp` and authorize the Cloudflare identity; then enumerate accessible account IDs and explicitly select/verify the `VM Infrastructure` account before managing resources. The same email address does not prove both Cloudflare accounts are exposed to every connected app.
+
+**Network requirement:** test DNS, IPv4 and IPv6 separately. Preserve the relay if direct GitHub connectivity fails. The relay is a working workaround for Git transport, not a generic solution for GitHub API or MCP traffic.
