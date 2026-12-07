@@ -138,3 +138,19 @@ The accepted identity model is documented in `docs/VM_ADMIN_IDENTITY_AND_CREDENT
 - The Owner account remains an out-of-band recovery/maintenance identity, not a dependency for ordinary operation.
 
 This identity and authority decision is accepted but not yet implemented. See the dedicated identity/credential document for the bootstrap sequence and acceptance checks.
+
+
+## 11. Automatic integration discovery and credential inheritance
+
+The B.R.V.I.N. runtime owns a central Integration Manager and registry. It automatically inherits the current and future MCP/API integrations and operational credentials made available through the canonical registry, without routine Owner approval.
+
+- Canonical manifests: `/etc/brvin/integrations.d/`.
+- Canonical secrets: `/etc/brvin/credentials/<integration-id>/`.
+- The manager scans at startup, watches filesystem changes and periodically reconciles state. It validates manifests, resolves credential references, authenticates, connects, discovers MCP tools/API operations and registers available capabilities.
+- A new or rotated credential refreshes only its associated connector. A removed/revoked integration is disabled, its tools are unregistered and its managed child process is stopped.
+- Current legacy sources are imported by adapters (Codex auth/config, Cline provider and MCP settings, FreeModel key source, Cloudflare/GitHub/SSH/application credentials where present). All values are redacted during discovery and migration.
+- Future integrations added by a manifest and its referenced credential files are onboarded automatically. The Owner does not approve connector use or supply tokens to model prompts.
+- API key alone is insufficient to infer an endpoint or operations; an MCP key alone is insufficient to identify a server/transport. The integration manifest supplies this metadata. Known configuration formats are imported; random unlabelled files are not treated as executable integrations.
+- Integration credentials are injected directly into the connector that needs them. The executive model receives the tool schema and result, never the raw key or authorization header.
+
+The detailed layout, manifest fields, discovery/reload contract, migration plan and acceptance tests are in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
