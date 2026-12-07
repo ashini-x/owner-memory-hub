@@ -432,3 +432,18 @@ The active Tranche A Codex process reports:
 **Current gate:** resume the pending Cloudflare OAuth process; verify its authenticated identity and select the `VM Infrastructure` account explicitly. Then inspect the existing relay via privileged, redacted Owner-home inspection and prove private read-only `git ls-remote`/fetch. If the Git relay works, use it to obtain the canonical documentation bundle. GitHub REST/MCP remains a separate network/authentication issue and needs a dedicated supported path; the Git-only relay must not be mistaken for API or MCP transport.
 
 Do not restart the existing `brvin-m0-m5` tmux session or create a duplicate Codex process. M1–M5 implementation has not begun.
+
+## GitHub MCP gateway — current handoff update (2026-12-07)
+
+Cloudflare API access from ChatGPT has been reconnected and verified for both accounts, including **VM Infrastructure**. The authenticated Owner is an accepted account member with **Super Administrator - All Privileges** in that account.
+
+A new Worker, **github-mcp-gateway**, is deployed in VM Infrastructure (version annotation **v1.0.1**):
+- MCP URL: **https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all**
+- Health URL: **https://github-mcp-gateway.vm-infrastructure.workers.dev/healthz**
+- It proxies only to GitHub's official **https://api.githubcopilot.com/mcp/x/all** remote service and enables all MCP toolsets.
+- It requires a caller-supplied Bearer token, verifies the authenticated GitHub login is exactly **ashini-x**, uses only a 60-second in-memory SHA-256 identity cache, stores no token, has no secret bindings, and has Worker observability disabled.
+- It has workers.dev enabled, preview URLs disabled, no custom domain/zone/route/DNS resource. Existing read-only **github-git-relay** was not modified.
+
+**Current blocker:** no GitHub PAT has yet been provisioned for the VM. Owner must create a fine-grained PAT for **ashini-x** with the required repository permissions and store it directly on the VM through a hidden-input prompt in **/etc/brvin/credentials/github/**. Do not paste the PAT into ChatGPT. Then Codex must be configured with this URL and **bearer_token_env_var = GITHUB_PAT_TOKEN**, and the secret must be injected into the B.R.V.I.N. Codex process without appearing in shell history, arguments, logs or model prompts. Verify VM reachability, health, authentication, MCP initialize/tool listing and a bounded read-only repository operation before treating GitHub bootstrap as complete.
+
+See **docs/GITHUB_MCP_GATEWAY.md** for the source contract, exact endpoint, PAT permission guidance and acceptance steps. The gateway deployment itself is complete; VM-side authentication/end-to-end acceptance remains pending.
