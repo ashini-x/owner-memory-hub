@@ -458,3 +458,14 @@ The deployed source was fetched back from Cloudflare after upload and checked: i
 **Billing gate:** the Cloudflare connector's OAuth grant lacks `Billing Read` despite the Owner's account-level Super Administrator membership. Billing profile, subscriptions and Workers usage API calls return HTTP 403 for missing OAuth scope. The new Worker reports `usage_model: standard`; the old `github-git-relay` also reported `standard` before this deployment. Cloudflare's current published pricing says Workers Paid starts at $5/month and gives the Standard usage model to Workers Paid accounts; Workers Free includes 100,000 requests/day. The account's actual plan therefore remains unknown, and strict ₹0 status cannot be certified. No subscription/purchase write or plan upgrade was invoked. Before routine gateway use, inspect the account plan directly or reconnect the Cloudflare connector with `Billing Read`; do not upgrade.
 
 **Next Owner-controlled credential step:** create a fine-grained PAT for resource owner `ashini-x`, limited to all intended repositories, with the necessary repository permissions. Enter it only at a hidden-input prompt on the VM; never paste it into ChatGPT. Store root:brvin mode 0440 at `/etc/brvin/credentials/github/GITHUB_PAT_TOKEN`, then use a root-owned wrapper to inject `GITHUB_PAT_TOKEN` into Codex's environment and add the Codex MCP URL `https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all` using `bearer_token_env_var`. Preserve existing Owner and B.R.V.I.N. sessions until the specific active bootstrap session is safely identified. Detailed implementation and token configuration are in `docs/GITHUB_MCP_GATEWAY.md`.
+
+
+## GitHub PAT stored and MCP server registered — Owner report, 2026-12-07
+
+The Owner reports:
+- Hidden-input PAT storage command completed and printed **GitHub credential installed securely**.
+- The `brvin` Codex CLI accepted the global MCP registration command and printed **Added global MCP server 'github'**.
+- Registered URL: `https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all`.
+- Registered bearer-token environment variable: `GITHUB_PAT_TOKEN`.
+
+This is configuration/storage evidence only. `codex mcp add` does not inject the PAT into an already-running process. Pending: verify credential owner/mode/readability without printing it; test workers.dev health and unauthenticated rejection from the VM; launch a fresh isolated `brvin` Codex process with the token loaded from `/etc/brvin/credentials/github/GITHUB_PAT_TOKEN`; verify GitHub login `ashini-x`, MCP initialization/tool list and a bounded read-only repository operation. Preserve existing sessions.
