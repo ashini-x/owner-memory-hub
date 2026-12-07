@@ -253,3 +253,21 @@ The integration registry is not complete until the following tests pass on the a
 - B.R.V.I.N. runtime and managed Codex migration: pending.
 
 **Next engineering action:** run a bounded authenticated FreeModel `GET /v1/models` request as `brvin` using the canonical credential file. Then finish the redacted Codex/Cline/MCP inventory and configuration migration, and implement the manifest/schema/manager and automatic onboarding. Do not remove the Owner source, interrupt the existing Codex processes, or migrate the live runtime until backup-backed acceptance succeeds.
+
+
+## 11. GitHub remote MCP gateway — deployed, VM authentication pending
+
+A dedicated Cloudflare Worker has been deployed in the Owner-verified **VM Infrastructure** account to front GitHub's official hosted remote MCP server and avoid requiring direct VM egress to GitHub.
+
+**Worker:** github-mcp-gateway (version annotation v1.0.1).  
+**URL:** https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all  
+**Health:** https://github-mcp-gateway.vm-infrastructure.workers.dev/healthz  
+**Upstream:** https://api.githubcopilot.com/mcp/x/all (all toolsets).
+
+The Worker accepts only the exact MCP path and Streamable HTTP methods GET/POST/DELETE, requires a caller-supplied Bearer token, verifies the token's GitHub login through api.github.com/user and allows only ashini-x. It forwards to the fixed upstream, blocks redirects, disables caching and observability, and stores no PAT or other secret. Identity verification is cached for no more than 60 seconds using a SHA-256 fingerprint in volatile isolate memory. No secrets, custom domains, zone routes or DNS records were added.
+
+The PAT is deliberately not stored in Cloudflare. The Owner must create a fine-grained PAT scoped to the intended ashini-x repositories/permissions, import it to protected VM storage under /etc/brvin/credentials/github/ using hidden input, and expose it to Codex only as GITHUB_PAT_TOKEN through the credential delivery mechanism. Codex configuration uses bearer_token_env_var = GITHUB_PAT_TOKEN and the gateway URL. No token may be pasted into ChatGPT, committed, hardcoded in TOML or emitted in shell history/logs.
+
+**Acceptance still pending:** VM DNS/TLS/health probe, missing-token rejection, valid token identity check, MCP initialize and tool-list discovery, bounded read-only repository call, and later a deliberately selected test write. Cloudflare API confirms the upload and workers.dev enablement; no VM-side request has yet tested the endpoint. The existing github-git-relay remains read-only and unchanged.
+
+Full implementation record: docs/GITHUB_MCP_GATEWAY.md.
