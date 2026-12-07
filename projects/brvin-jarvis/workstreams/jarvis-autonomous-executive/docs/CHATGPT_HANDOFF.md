@@ -116,3 +116,14 @@ Read `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md` as the canonical speci
 The Owner wants two distinct Linux identities: human `thenewtongs` remains unchanged; B.R.V.I.N. gets its own `brvin` service/admin account. The service identity receives unrestricted passwordless sudo and standing VM-wide authority. B.R.V.I.N. must be able to access/use/manage all operational API keys and service credentials resident on the VM, including current provider/FreeModel, Cloudflare, GitHub/SSH and application credentials where present. Credentials must be delivered securely and never printed or included in prompts/logs/GitHub.
 
 Next implementation sequence: (1) audit users, sudoers, SSH, paths, Codex, service state and credential locations without revealing values; (2) create `brvin` and verify `sudo -n id -u` returns `0`; (3) migrate operational credential access securely; (4) move/run B.R.V.I.N. and managed Codex under `brvin` only after backup-backed validation. Keep the current `/home/thenewtongs/brvin-tmp` and existing launcher until migration has passed acceptance. Do not report this decision as implemented yet.
+
+
+## Dedicated administrator identity documentation merge — 2026-12-07
+
+- PR #28: https://github.com/ashini-x/owner-memory-hub/pull/28
+- PR head: `7b72be478ed0a9f283c21e310519a07fb540cb09`
+- Squash merge commit: `029cdc6453c29c6df97f01a548a547b6f0cd057d`
+- The merged identity specification and related updates are present on `main`.
+- Post-merge workflow lookup returned no workflow runs and the combined commit-status lookup returned no checks. Therefore no CI pass is claimed for PR #28.
+
+The decision is documented and merged; the `brvin` Linux account, sudoers rule, credential access and runtime migration are still pending actual VM implementation and acceptance.
