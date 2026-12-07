@@ -9,7 +9,7 @@ Last updated: 2026-12-07 (Asia/Kolkata)
 ## New accepted Owner decision — dedicated VM administrator identity (2026-12-07)
 
 The Owner has accepted a separate B.R.V.I.N. Linux identity:
-- Human Owner remains `thenewtongs` with home `/home/thennewtongs`; existing account and working environment must remain intact.
+- Human Owner remains `thenewtongs` with home `/home/thenewtongs`; existing account and working environment must remain intact.
 - B.R.V.I.N. service/admin account is `brvin` with target home `/home/brvin`.
 - `brvin` must receive unrestricted passwordless sudo (`NOPASSWD: ALL`), giving standing VM-wide super-administrator capability without a second UID-0/root account.
 - B.R.V.I.N. must be able to access and use all VM-resident operational API keys/service credentials needed for its responsibilities. Credential values must never be printed, logged or committed; deliver them through protected service credential storage.
