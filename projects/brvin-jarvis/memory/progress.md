@@ -191,3 +191,20 @@ Verified output:
 **Connector boundary:** GitHub (authenticated login `ashini-x`) and Cloudflare are available as ChatGPT-side connected apps in this session. Those connections do not automatically install credentials, CLIs, MCP servers, or permissions on `cline-dev-vm`. VM-side GitHub and Cloudflare integration remains to be inventoried and implemented separately.
 
 **Next M1 gate:** perform a read-only, value-redacted inventory of Owner and `brvin` Codex/Cline/provider/MCP configuration, executable availability, credential/config filenames and service units. Preserve the live Owner Codex processes and all existing source files. Then design and test the VM-side GitHub/Cloudflare integration path and registry manifests before enabling services or migrating ownership.
+
+
+## Latest Owner-provided verification — 2026-12-07: native inference and integration audit
+
+- The dedicated brvin identity successfully read the protected FreeModel credential.
+- As brvin, authenticated GET /v1/models returned HTTP 200 with 23 model entries.
+- As brvin, authenticated POST /v1/responses with gpt-6.2-astra, medium reasoning, returned HTTP 200 and the expected BRVIN_NATIVE_INFERENCE_OK marker.
+- Owner Codex configuration selects gpt-6.2-astra through the FreeModel proxy; B.R.V.I.N. does not yet have its own Codex config.
+- Owner Cline provider configuration remains on the Cline Free provider; no B.R.V.I.N. Cline home exists.
+- Cached Cloudflare MCP metadata and GitHub plugin installation markers are present, but authenticated VM-side GitHub/Cloudflare operation is not yet proven.
+- /home/thenewtongs/.config/git/github-relay-auth exists; its consumer is unknown. Wrangler exists in the Owner's Node installation; GitHub CLI and cloudflared were not found on the inspected PATH.
+- /etc/brvin/integrations.d/ is empty; no persistent B.R.V.I.N./Codex service is installed.
+- Owner's /home/thenewtongs/.config/brvin/provider.json currently names gpt-6-astra, while Codex config and the successful inference use gpt-6.2-astra. This must be reconciled before router activation.
+
+**Programme adjustment:** a persistent authenticated Owner-to-B.R.V.I.N. request/response channel is now a mandatory critical-path deliverable under M6/M8. It must eliminate routine terminal-output relay while remaining separate from the FreeModel inference proxy. One initial bootstrap/authorization action may be necessary; ongoing use must not depend on the Owner manually operating the VM.
+
+**Current status:** M0 complete. M1 in progress. M2–M11 remain open according to their individual acceptance criteria; no later milestone should be marked complete merely because native inference now works.
