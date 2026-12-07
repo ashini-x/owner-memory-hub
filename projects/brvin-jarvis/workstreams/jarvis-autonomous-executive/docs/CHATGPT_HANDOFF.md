@@ -294,3 +294,46 @@ M1/M6 acceptance boundary is clarified: M1 inventories GitHub/Cloudflare/Cline/M
 Codex must use the installed 0.174.0 version's verified full-access/no-approval option after inspecting exact local help, run as `brvin`, avoid disturbing Owner processes, persist checkpoints, operate sequentially on the 1-GB VM, and never expose secrets. Genuine external credentials/OAuth/permissions/quota/model eligibility cannot be fabricated. Prepare local evidence and documentation updates during Tranche A; synchronize via GitHub once the VM-side GitHub integration is established in M6.
 
 **Immediate next operation:** bootstrap one Codex CLI session under `brvin` in tmux with the current FreeModel credential and run the Tranche A master mandate. Do not ask the Owner to run repeated diagnostic commands. Inspect the actual app and documents first; do not assume Git origin. GitHub/Cloudflare VM-side connector installation is explicitly deferred until M6.
+
+
+## Owner-directed access bootstrap update — 2026-12-07
+
+The Owner has changed the earlier sequencing decision: **establish VM-side GitHub and Cloudflare MCP access, with the broadest required account/repository read-write permissions, before beginning the M1–M5 autonomous campaign.** This is a prerequisite/bootstrap task, not the M6 Integration Manager milestone. M6 still owns automatic manifest-based onboarding, credential lifecycle/reconciliation, the complete host-tool plane and the persistent Owner request/response channel.
+
+### Required bootstrap
+
+- Configure the official GitHub MCP endpoint/client under the dedicated `brvin` Codex home, using a supported OAuth or token flow that can provide the Owner's intended full repository administration capabilities.
+- Configure Cloudflare's official remote API MCP endpoint `https://mcp.cloudflare.com/mcp` under the same `brvin` Codex home and complete OAuth authorization for the intended Cloudflare account and required account/zone/Workers/DNS permissions.
+- Keep credentials under protected `/etc/brvin/credentials/<integration-id>/` or Codex's private OAuth credential store. Never commit, display or put secrets in prompts/logs.
+- Enable Codex live web search where the configured FreeModel provider/runtime supports it; test this independently from direct shell internet connectivity. The command-line network and hosted web-search tool are separate capabilities.
+- Verify actual network family support from the VM for each destination. Do not assume the VM is IPv6-only or dual-stack without `ip -4/-6 route`, DNS and `curl -4/-6` evidence. Do not assume all GitHub endpoints support IPv6 merely because GitHub's Meta API publishes IPv6 ranges.
+- Inspect the existing `/home/thennewtongs/.config/git/github-relay-auth` file without showing its value; identify its consumer, relay base URL, DNS name and actual purpose before altering it.
+
+### Cloudflare account audit performed from the connected ChatGPT Cloudflare integration
+
+- One account and one active zone were visible: `brvin.in`.
+- DNS records contained the direct `vm.brvin.in` AAAA record and existing mail/web records, but no hostname identifiable as a GitHub relay.
+- Worker routes for `brvin.in` were empty.
+- The only Worker custom domain returned was `brvin.in` attached to `brvin-web`.
+- The Worker script inventory contained no script named `github-relay` or `github-proxy`.
+- No DNS, Worker, route, secret or production resource was changed during this audit.
+- This proves only what is present in the currently connected Cloudflare account/zone. It does not identify the VM-local relay configuration or prove the historic mechanism was never present elsewhere.
+
+### Permission boundary and evidence
+
+The connected ChatGPT GitHub integration currently reports admin/push/pull/maintain permissions for the five visible repositories: `parmar-ai`, `askmoina-voice`, `brvin-teachers`, `owner-memory-hub` and `testv1`. Those permissions are not inherited by the VM or Codex.
+
+The connected Cloudflare integration identifies the Owner's Cloudflare user and can read account, zone, DNS and Worker inventories. Cloudflare's documented OAuth baseline is `user:read` and `account:read`; `whoami` does not expose effective permissions. Therefore do not claim full Cloudflare write access until the separate Codex OAuth authorization and required scope grants have been completed.
+
+### IPv6 and GitHub relay decision
+
+GitHub's current REST Meta documentation states that its metadata includes both IPv4 and IPv6 addresses but explicitly warns that not all GitHub features support IPv6. The VM must test the exact hosts/protocols it uses (GitHub MCP, API, git HTTPS, OAuth/device flow, raw/release downloads) before any relay change.
+
+Do not create, delete or repoint DNS records as a guess. If tests show that one or more required GitHub endpoints are inaccessible over the VM's available address family, inspect and validate the existing relay design first. Only then implement the smallest authenticated Cloudflare Worker/custom-domain bridge required for those endpoints, with allowlisted upstream hosts, strict method/path handling, no generic open proxy, no token logging, and rollback. A Cloudflare DNS record alone is not an application-layer GitHub proxy.
+
+### Tranche order after this update
+
+1. Complete this one-time GitHub/Cloudflare/web-search/network access bootstrap under `brvin`.
+2. Deliver the complete documentation bundle locally from `owner-memory-hub` (and verify its commit SHA).
+3. Execute M1 through M5 as the previously approved single autonomous Codex campaign.
+4. Only after the M0–M5 closure report, enter M6–M11.
