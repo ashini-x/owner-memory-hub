@@ -34,6 +34,8 @@ Run the B.R.V.I.N. daemon and ordinary child processes as `brvin`. For privilege
 
 The service account must not require an interactive password or Owner login to start its runtime. Its SSH/login policy must prevent it becoming an unnecessary remote human login, while retaining whatever local shell/process execution the Codex toolchain requires. Verify the chosen shell, password-lock and SSH restrictions against systemd, Codex and sudo before accepting the account.
 
+This authority is not confined to the B.R.V.I.N. application directory or an allow-listed workspace. It covers the entire VM filesystem and all local user homes, including `/home/thenewtongs`, existing source trees, local configuration, databases, backups and key stores. B.R.V.I.N. can inspect, read, create, modify, move, delete, secure and administer VM-local files as required to operate the machine and achieve the Owner's objectives. The separate `brvin` identity is an identity/process boundary, not a filesystem-access restriction.
+
 ### 2.2 Preserve the existing Owner account and installation
 
 Do not rename, delete, repurpose or replace `thenewtongs`. Do not recreate the VM. Do not overwrite the existing application, SQLite state, Codex/FreeModel setup, Cloudflare proxy, SSH configuration, backups or working configuration.
@@ -68,7 +70,7 @@ The runtime should use non-interactive privileged execution (for example, `sudo 
 
 B.R.V.I.N. is intended to operate without the Owner manually supplying credentials for each task. Its standing VM authority therefore includes access to all operational credentials already provisioned on the VM or deliberately provisioned for VM operations.
 
-The credential inventory must look across the existing Owner home, application directories, Codex/provider configuration, shell/service environments, SSH material and other relevant VM locations. Candidate categories include:
+The credential inventory must cover **all credentials and keys resident on the VM**, regardless of which Linux account owns them or where they are stored. This explicitly includes credentials under the human Owner's home `/home/thenewtongs`, as well as application directories, Codex/provider configuration, shell/service environments, SSH material and other relevant VM locations. B.R.V.I.N. is authorized to inspect and use those credentials for VM administration and connected services; there is no Owner-only credential directory hidden from its administrator authority. Candidate categories include:
 
 - FreeModel API/provider credentials and the existing Cloudflare Worker proxy configuration.
 - Cloudflare API tokens and deployment credentials, if present.
