@@ -137,7 +137,7 @@ The accepted identity model is documented in `docs/VM_ADMIN_IDENTITY_AND_CREDENT
 - The existing application path, Owner-home data, SQLite state, backups and Codex bootstrap configuration remain in place until a backup-backed migration to `/home/brvin` has been verified.
 - The Owner account remains an out-of-band recovery/maintenance identity, not a dependency for ordinary operation.
 
-This identity and authority decision is accepted but not yet implemented. See the dedicated identity/credential document for the bootstrap sequence and acceptance checks.
+The `brvin` identity and unrestricted passwordless sudo are implemented and Owner-verified (UID/GID 1004; `/etc/sudoers.d/90-brvin-admin`; `sudo -n id -u` returned `0`). Credential registry/import, runtime migration and managed Codex execution remain pending. See the dedicated identity/credential document and integration registry specification for the remaining acceptance checks.
 
 
 ## 11. Automatic integration discovery and credential inheritance
