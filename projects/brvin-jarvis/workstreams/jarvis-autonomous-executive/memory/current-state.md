@@ -201,3 +201,23 @@ Verified output:
 **Connector boundary:** GitHub (authenticated login `ashini-x`) and Cloudflare are available as ChatGPT-side connected apps in this session. Those connections do not automatically install credentials, CLIs, MCP servers, or permissions on `cline-dev-vm`. VM-side GitHub and Cloudflare integration remains to be inventoried and implemented separately.
 
 **Next M1 gate:** perform a read-only, value-redacted inventory of Owner and `brvin` Codex/Cline/provider/MCP configuration, executable availability, credential/config filenames and service units. Preserve the live Owner Codex processes and all existing source files. Then design and test the VM-side GitHub/Cloudflare integration path and registry manifests before enabling services or migrating ownership.
+
+
+## Latest VM integration audit and native inference verification — Owner-provided, 2026-12-07
+
+**Verified under brvin:** the protected FreeModel credential is readable; authenticated GET /v1/models returned HTTP 200 with 23 models; authenticated Responses API inference using gpt-6.2-astra and medium reasoning returned HTTP 200 and BRVIN_NATIVE_INFERENCE_OK.
+
+**Latest read-only configuration inventory:**
+- Owner Codex: /home/thenewtongs/.codex/config.toml selects gpt-6.2-astra, provider freemodel, Responses protocol and the correct Cloudflare Worker proxy. Its parsed MCP server map is empty.
+- B.R.V.I.N. Codex: /home/brvin/.codex/config.toml does not exist.
+- Owner Cline: /home/thenewtongs/.cline/data/settings/providers.json selects provider cline and model cline-free/nemotron-3.5-super-vl; no /home/brvin/.cline exists.
+- Owner provider metadata /home/thenewtongs/.config/brvin/provider.json names gpt-6-astra, while active Codex config and the successful brvin inference use gpt-6.2-astra. Reconcile this before production routing.
+- Cached Codex Cloudflare MCP manifest points to https://mcp.cloudflare.com/mcp using remote Streamable HTTP. The GitHub plugin cache has an installation marker, but no active VM-side authenticated GitHub session has been demonstrated.
+- /home/thenewtongs/.config/git/github-relay-auth exists (158 bytes); its format exposes an extraHeader field name, but the consuming program and authentication meaning are not yet established. No value was displayed.
+- Wrangler is present in the Owner's Node v22.23.5 installation at /home/thenewtongs/.nvm/versions/node/v22.23.5/bin/wrangler. gh and cloudflared were not found in the inspected PATH. SSH inventory showed only known-host files and no SSH keypair.
+- /etc/brvin/integrations.d/ exists and is empty; the FreeModel credential directory contains the canonical credential.
+- No matching B.R.V.I.N./Codex/Cline/Cloudflare systemd service was found. The observed Owner Codex processes (PIDs 92083, 98957, 99039 and 99279) remain running and must not be interrupted during migration.
+
+**Architecture consequence:** a persistent authenticated Owner-to-B.R.V.I.N. request/response channel is now an explicit critical-path requirement under M6/M8. The FreeModel proxy is an inference route, not a remote VM command channel. ChatGPT-side GitHub/Cloudflare connectors do not transfer their sessions or credentials into the VM.
+
+**Next gate:** design the zero-additional-cost remote control channel and validate its threat model/transport; then finish the M1 integration inventory and brvin Codex bootstrap, implement M5/M6, and preserve all Owner-side sources until B.R.V.I.N.-owned acceptance passes.
