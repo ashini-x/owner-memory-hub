@@ -136,3 +136,10 @@ The newly deployed Worker API metadata reports `usage_model: standard`. The pre-
 **Therefore zero-cost status is NOT verified.** No subscription, paid add-on, custom domain, zone or other purchase was created by the deployment call, but account-level plan costs cannot be ruled out. Before enabling routine traffic, obtain the Billing Read OAuth scope or inspect Workers & Pages > Usage Model and account billing directly. Confirm that the account is on Workers Free if the strict ₹0/month requirement remains. Do not upgrade, subscribe, or buy anything to complete this check.
 
 Cloudflare references: https://developers.cloudflare.com/workers/platform/pricing/ and https://developers.cloudflare.com/workers/platform/limits/.
+
+
+## VM PAT and Codex MCP registration — 2026-12-07
+
+Owner reports that the GitHub PAT was entered through the hidden-input prompt and the installer printed **GitHub credential installed securely**. Then `codex mcp add github --url https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all --bearer-token-env-var GITHUB_PAT_TOKEN` ran as `brvin` and Codex printed **Added global MCP server 'github'**.
+
+This confirms the credential installation command and global MCP registration completed; it does not yet prove final file permissions, env injection into a running Codex process, gateway health/authentication, MCP initialize/tool listing or GitHub repository access. `bearer_token_env_var` reads the variable from Codex's process environment. Launch a separate fresh `brvin` verification process with that variable read from the protected credential file; do not restart or kill existing Owner/B.R.V.I.N. sessions. Proceed with unauthenticated endpoint rejection, authenticated GitHub `ashini-x` identity validation, MCP initialize/tool discovery and one bounded read-only repository call.
