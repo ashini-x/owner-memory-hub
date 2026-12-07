@@ -18,7 +18,9 @@ Status: test requirements only. A row is not passed until an execution result an
 - AT-M1-06: supported unattended mode is verified from installed CLI help and a bounded safe test.
 - AT-M1-07: Codex task pass and native B.R.V.I.N. inference pass are recorded separately.
 - AT-M1-08: current Codex/Cline/provider/MCP credential sources are enumerated and structurally inspected with all secret values redacted.
-- AT-M1-09: current FreeModel key source is traced from the running process to a durable source and imported to the canonical registry; an authenticated `brvin`-identity test passes before any original source is retired.
+- AT-M1-09: current FreeModel key source is traced from the running process to a durable source and imported to protected `brvin` credential delivery; an authenticated `brvin`-identity test passes before any original source is retired.
+- AT-M1-10: a separate Codex home/provider config under `brvin` completes a real authenticated Codex task through the existing FreeModel proxy without disrupting Owner Codex processes.
+- AT-M1-11: current GitHub/Cloudflare/Cline/MCP sources are inventoried with secrets redacted; live GitHub/Cloudflare VM-side connector installation is deferred to M6 and does not block M1.
 
 ## M2 — Candidate benchmark
 - AT-M2-01: live catalogue parser rejects duplicate, malformed and unavailable IDs.
@@ -66,6 +68,9 @@ Status: test requirements only. A row is not passed until an execution result an
 - AT-M6-11: restart/reconciliation restores valid registry integrations without duplicate processes/tools.
 - AT-M6-12: invalid manifests/missing credentials produce actionable technical status and never a routine Owner approval request.
 - AT-M6-13: connector secrets do not appear in model prompts, logs, task journals, telemetry or terminal output.
+- AT-M6-14: an authenticated persistent Owner-to-B.R.V.I.N. request/response channel submits objectives, returns task status/results and supports STOP without routine terminal relay.
+- AT-M6-15: GitHub is authenticated from the VM through a supported MCP, CLI or API integration; repository read/write operations are limited to the intended account/repositories and are verified.
+- AT-M6-16: Cloudflare is authenticated from the VM through a supported MCP, Wrangler or API integration; required account/Worker inspection operations are verified without disturbing existing production Workers.
 
 ## M7 — Memory/jobs/recovery
 - AT-M7-01: task checkpoint survives process restart.
