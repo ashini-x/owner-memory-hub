@@ -386,3 +386,8 @@ A separate GitHub API/MCP gateway is now deployed in the verified Cloudflare **V
 **Not yet complete:** create a fine-grained PAT owned by **ashini-x**, store only on the VM under protected **/etc/brvin/credentials/github/**, inject as **GITHUB_PAT_TOKEN** into the B.R.V.I.N. Codex process, configure the MCP endpoint in **/home/brvin/.codex/config.toml**, and verify token identity, MCP initialize, tool discovery and a read-only repository operation. Never send the token to ChatGPT or put it in configuration text/logs.
 
 Detailed design and acceptance: **docs/GITHUB_MCP_GATEWAY.md**. M1–M5 campaign remains unstarted; preserve existing Owner and B.R.V.I.N. processes while completing bootstrap.
+
+
+## GitHub MCP gateway — cost audit qualification (2026-12-07)
+
+The new Cloudflare Worker `github-mcp-gateway` is deployed in VM Infrastructure, but its zero-cost status is not yet confirmed. It and the pre-existing `github-git-relay` report `usage_model: standard`. Cloudflare's published pricing states that Workers Paid starts at $5/month and includes the Standard usage model. The ChatGPT Cloudflare OAuth grant can read/write Workers but lacks the separate `Billing Read` scope, so billing profile, account subscriptions and Workers billing usage returned HTTP 403. No subscription or paid add-on was purchased by the Worker upload. Before routine traffic, check the account is on Workers Free (or reconnect Cloudflare with Billing Read); do not upgrade. Detailed gate is in `docs/GITHUB_MCP_GATEWAY.md`.
