@@ -56,7 +56,7 @@ Exit criteria:
 - The merged commit SHA and successful validation run are recorded in current-state and ChatGPT handoff files.
 
 ### M1 — VM, provider and Codex baseline
-**Status:** Partially verified bootstrap; complete baseline refresh pending.
+**Status:** In progress — separate brvin identity, protected FreeModel credential and native inference are verified; remaining Codex/MCP migration, registry test, VM-side service integrations and remote execution baseline are open.
 
 Deliverables:
 - Record current VM identity, OS, architecture, RAM/swap/zram, disk/inodes, available storage and current sudo authority. Preserve the human Owner account `thenewtongs` and create the separate B.R.V.I.N. service/admin identity `brvin` with home `/home/brvin` and unrestricted passwordless sudo (`NOPASSWD: ALL`).
@@ -165,6 +165,7 @@ Deliverables:
 - Automatically discover and activate future manifest-backed API/MCP integrations, update/re-authenticate on credential rotation, and disable/unregister on revocation/removal without routine Owner approval.
 - Import current Codex/Cline/FreeModel and other discovered integration configurations through format-aware adapters.
 - Out-of-band emergency stop, process-group control, audit journal and operation IDs.
+- A secure, persistent, authenticated, outbound-initiated Owner-to-B.R.V.I.N. request/response channel on existing/free infrastructure. It must carry objectives, task status, artifacts/results and STOP requests without exposing an unauthenticated shell or requiring the Owner to relay terminal output. Keep it distinct from the FreeModel inference proxy; allow one initial bootstrap/authorization action, not routine manual operation.
 - Precondition/postcondition, idempotency and reconciliation for state-changing actions.
 - B.R.V.I.N. has standing VM-wide administrative authority through `brvin`; do not imply that workspace-write sandbox equals full VM authority.
 
@@ -335,3 +336,35 @@ The detailed decision, migration sequence and acceptance checks are in `docs/VM_
 ## 9. Automatic integration and credential inheritance
 
 The Owner has accepted automatic current/future API and MCP inheritance as a permanent platform requirement. The canonical integration design and test contract are in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. M1 inventories/imports existing credentials and establishes the manifest/store contract; M6 implements the live Integration Manager and tool registry; M8 verifies automatic rediscovery/recovery under the persistent service. No routine Owner approvals are part of onboarding or connector use.
+
+
+## 3A. Critical-path execution sequence — 2026-12-07 refresh
+
+The milestone definitions and acceptance criteria above remain canonical. Execution may overlap independent work, but the following order addresses the current bottleneck and prevents the Owner from remaining a manual command relay.
+
+1. **Close the remaining M1 baseline.** Reconcile the Owner's existing Codex/Cline/provider configuration against the brvin environment, identify usable VM-side GitHub and Cloudflare authentication paths, reconcile the provider.json model-ID discrepancy, and finish the redacted inventory. Do not retire or disrupt Owner-side sources.
+2. **Establish the secure remote request/response channel (M6/M8 critical-path prerequisite).** Provide a persistent, authenticated, outbound-initiated control channel between the Owner-facing interface and the B.R.V.I.N. runtime on the existing VM. It must carry objectives, task status, results and STOP requests; it must not expose an unauthenticated shell or require the Owner to relay terminal output. Use existing/free infrastructure only and keep the channel distinct from the FreeModel inference proxy. Bootstrap may require one initial installation/authorization action; routine operation must not.
+3. **Build the managed execution foundation (M5 + M6).** Implement the B.R.V.I.N.-managed Codex controller and deterministic VM tool plane, including the API/MCP Integration Manager, manifest validation, credential resolution, tool discovery, audit, cancellation and recovery. Verify GitHub and Cloudflare as actual VM-side integrations rather than inferring them from ChatGPT connector availability or cached plugin manifests.
+4. **Complete M2 and M3.** Benchmark candidates against fixed tasks, then activate adaptive three-tier routing only after exact IDs, context, capabilities, multipliers and account eligibility are verified.
+5. **Implement M4 and integrate M7.** Build the unified executive planner and connect its task/project memory, job ledger and recovery state to the managed execution plane.
+6. **Complete M8.** Run the executive independently of SSH/TUI, with health checks, service supervision, resource limits, STOP and reboot recovery.
+7. **Deliver M9 and M10.** Build the Owner web/mobile workspace, then add research, file, vision and optional voice capabilities.
+8. **Close M11.** Run the end-to-end acceptance matrix on the actual e2-micro VM and complete rollback, security, cost and release evidence.
+
+The secure remote channel is a product requirement, not a convenience. M1/M5/M6/M8 are not considered successful as an Owner-operable system while routine work still depends on copy/pasting shell output between ChatGPT and the VM.
+
+## 3B. Latest evidence snapshot — 2026-12-07
+
+- Dedicated brvin UID/GID 1004 and unrestricted passwordless sudo are verified; the Owner identity thenewtongs remains intact.
+- Protected FreeModel credential import and brvin read access are verified.
+- Authenticated GET /v1/models as brvin returned HTTP 200 and 23 entries.
+- Authenticated POST /v1/responses as brvin using gpt-6.2-astra and medium reasoning returned HTTP 200 and the expected marker BRVIN_NATIVE_INFERENCE_OK.
+- Owner Codex config points to the FreeModel proxy and selects gpt-6.2-astra; no separate /home/brvin/.codex/config.toml exists yet.
+- Owner Cline provider config selects the Cline Free provider; no /home/brvin/.cline exists.
+- Cloudflare MCP cached manifest points at https://mcp.cloudflare.com/mcp; a cached plugin manifest or installation marker is not proof of an authenticated active VM-side session.
+- A GitHub plugin cache marker and a 158-byte github-relay-auth file exist; the relay file's consumer and authentication semantics remain unverified.
+- /etc/brvin/integrations.d/ exists but has no manifest yet; /etc/brvin/credentials/freemodel/FREEMODEL_API_KEY exists.
+- Wrangler is available in the Owner's Node installation; GitHub CLI and cloudflared were not found on the inspected PATH. No matching B.R.V.I.N./Codex systemd unit was found. Existing Owner Codex processes remain active.
+- The Owner's provider metadata file reports gpt-6-astra, while the active Codex config and successful native inference use gpt-6.2-astra. This discrepancy must be reconciled before enabling model routing.
+
+These facts supersede older baseline notes that said native brvin inference was unverified. They do not establish an implemented JARVIS runtime, managed Codex controller, authenticated VM-side GitHub/Cloudflare integration or persistent service.
