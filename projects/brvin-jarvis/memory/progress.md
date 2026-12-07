@@ -101,3 +101,33 @@ Read-only audit from `cline-dev-vm`:
 - The existing Codex processes, tmux session, application workspace and credentials were not migrated or modified by this step.
 
 **Current boundary:** The separate account and sudoers authority are implemented and verified. Credential inventory/access, runtime ownership migration, B.R.V.I.N.-managed Codex operation and persistent service are still pending. Do not claim those later stages are complete.
+
+
+## Current credential/integration inventory — Owner-provided, 2026-12-07
+
+The first read-only credential inventory was supplied by the Owner. No secret values were displayed.
+
+**Existing identity and permissions**
+- `thenewtongs`: UID/GID 1003, groups include `sudo` and `users`; retains working passwordless sudo.
+- `brvin`: UID/GID 1004, home `/home/brvin`, shell `/bin/bash`; unrestricted passwordless sudo installed in `/etc/sudoers.d/90-brvin-admin`. Owner verified as `brvin` that `sudo -n id -u` returns `0`.
+- Direct file access from `brvin` to the Owner's private Codex/Cline/SSH/application paths currently fails; privileged import is required and available through sudo.
+
+**Discovered credential/configuration candidates**
+- `/home/thenewtongs/.codex/auth.json` — 4,038 bytes, mode 0600, Owner-owned.
+- `/home/thenewtongs/.codex/config.toml` — 494 bytes, mode 0600, Owner-owned.
+- `/home/thenewtongs/.cline/data/settings/providers.json` — 295 bytes.
+- `/home/thenewtongs/.cline/cli-node-extra-ca-certs.pem` — 502,293 bytes, mode 0600; trust bundle candidate.
+- Running Codex PIDs 98957 and 99039 expose the environment variable name `FREEMODEL_API_KEY`; PID 92083 did not. Values were not shown.
+- The variable name was not found in the inspected `.bashrc`, `.profile` or `/etc/environment`; its durable source remains unknown.
+- No matching service units were found by the audit's B.R.V.I.N./Codex/Cline service-name filter.
+- The audit did not enumerate every MCP settings filename; a full filename-only scan remains pending.
+- `wrangler`, `gcloud` and `ssh` executables were found; `gh` and `cloudflared` were not found on the inspected PATH. This does not prove that their credentials or MCP integrations are absent.
+
+**Next required work**
+1. Trace the source/injection path of `FREEMODEL_API_KEY` for the running Codex processes without displaying its value.
+2. Inspect Codex auth/config and Cline provider/MCP config structure with all values redacted; enumerate all relevant MCP config files.
+3. Create the canonical registry at `/etc/brvin/integrations.d/` and credential store at `/etc/brvin/credentials/`.
+4. Import current sources and verify authenticated FreeModel/Codex use under `brvin` before retiring old sources.
+5. Implement and test automatic future API/MCP manifest discovery, onboarding, credential rotation/revocation and restart reconciliation.
+
+The automatic registry is specified in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. It is not yet implemented.
