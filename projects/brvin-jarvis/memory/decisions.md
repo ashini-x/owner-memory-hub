@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Accepted Owner Decisions
 
-Last updated: 2026-12-06 (Asia/Kolkata)
+Last updated: 2026-12-07 (Asia/Kolkata)
 
 This file records explicit Owner decisions. Recommendations and unverified technical assumptions belong in roadmap/design documents, not here.
 
@@ -37,3 +37,13 @@ This file records explicit Owner decisions. Recommendations and unverified techn
 17. `owner-memory-hub` is the curated documentation/memory source of truth; application source code remains in its own source repository.
 18. Update the roadmap, progress/current-state record and ChatGPT handoff whenever a phase/milestone is completed, a material decision is made, a failure/rollback occurs or the active context changes.
 19. Completion claims require verifiable evidence. Proposed, implemented, tested, merged, deployed and Owner-accepted are separate statuses.
+
+
+## Dedicated VM administrator identity and standing authority — 2026-12-07
+
+20. Keep the human Owner's Linux account exactly `thenewtongs` with home `/home/thenewtongs`. Create a separate B.R.V.I.N. Linux service/admin account exactly `brvin` with home `/home/brvin`; do not rename, replace or repurpose the human account.
+21. Grant `brvin` unrestricted passwordless sudo authority (`NOPASSWD: ALL`) so B.R.V.I.N. has standing VM-wide super-administrator capability. Use a normal non-zero UID rather than a second UID-0/root identity. No per-command or routine Owner approval prompts are part of the target operating model.
+22. B.R.V.I.N. has authority to access, read, use, manage and rotate all VM-resident operational credentials required for its VM and integrated-service responsibilities. Credentials must be delivered securely and must not be exposed in prompts, chat, logs, shell output or GitHub documentation.
+23. Run the B.R.V.I.N. runtime and managed Codex controller under `brvin` after a staged, recoverable migration. Preserve the existing `thenewtongs` home, application/database state, backups, launcher and provider setup until the new identity passes acceptance.
+24. The standing VM authority does not create external provider permissions or credentials that are absent. Existing service credentials may be used without routine Owner involvement; the existing zero-additional-infrastructure-cost constraint remains a hard system limit.
+25. These are accepted Owner decisions; implementation is not complete until account, sudo, credential access, service identity and unattended operation are verified on the VM.

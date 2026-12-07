@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Project Memory
 
-Last reviewed: 2026-12-06 (Asia/Kolkata)
+Last reviewed: 2026-12-07 (Asia/Kolkata)
 
 ## Product identity
 
@@ -60,3 +60,14 @@ Related GitHub repositories:
 - Record exact paths, branch, commit SHA, test command, test counts, CI run and deployment evidence for completion claims.
 - Distinguish implemented, tested, merged, deployed and accepted; these are different states.
 - Keep a current ChatGPT handoff in the workstream docs and refresh it at every meaningful milestone, phase completion, failure/rollback, architecture decision or context handoff.
+
+
+## Dedicated B.R.V.I.N. VM administrator identity — accepted 2026-12-07
+
+The human Owner account remains `thenewtongs` with home `/home/thenewtongs`. B.R.V.I.N. receives a separate Linux service/admin identity named exactly `brvin`, with target home `/home/brvin`. The existing Owner account, data and working setup must not be renamed, deleted or repurposed.
+
+The `brvin` account is a normal non-zero-UID service identity with unrestricted passwordless sudo (`NOPASSWD: ALL`), providing effective VM super-administrator authority without creating a second UID-0/root account. The B.R.V.I.N. runtime and managed Codex processes should run as `brvin`, elevating privileged operations non-interactively. The Owner must not be required to approve routine VM or engineering actions.
+
+B.R.V.I.N.'s standing VM authority includes access to all VM-resident operational credentials needed for its work, including existing provider/API, Cloudflare, GitHub/SSH and application/service credentials where present. Those secrets must be inventoried and made available to the service through protected credential delivery; values must never be printed, included in prompts, logs or this documentation repository.
+
+**Implementation state:** This is an accepted architecture decision only. Creation of `brvin`, sudoers configuration, credential inventory/migration and runtime ownership transition remain pending VM execution and evidence. Until then, the existing bootstrap application and Codex paths under `/home/thenewtongs` remain unchanged.

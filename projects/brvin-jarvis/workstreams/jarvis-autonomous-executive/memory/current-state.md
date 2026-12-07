@@ -1,10 +1,23 @@
 # JARVIS Autonomous Executive — Current State
 
-Last updated: 2026-12-06 (Asia/Kolkata)
+Last updated: 2026-12-07 (Asia/Kolkata)
 
 ## Overall
 
 **M0 documentation baseline complete.** PR #27 is merged into `main` and both exact-head PR validation and post-merge `main` validation passed. This is not a claim that the JARVIS runtime or full product has been implemented.
+
+## New accepted Owner decision — dedicated VM administrator identity (2026-12-07)
+
+The Owner has accepted a separate B.R.V.I.N. Linux identity:
+- Human Owner remains `thenewtongs` with home `/home/thenewtongs`; existing account and working environment must remain intact.
+- B.R.V.I.N. service/admin account is `brvin` with target home `/home/brvin`.
+- `brvin` must receive unrestricted passwordless sudo (`NOPASSWD: ALL`), giving standing VM-wide super-administrator capability without a second UID-0/root account.
+- B.R.V.I.N. must be able to access and use all VM-resident operational API keys/service credentials needed for its responsibilities. Credential values must never be printed, logged or committed; deliver them through protected service credential storage.
+- Run the persistent runtime and managed Codex controller as `brvin` after a verified migration.
+
+**Not yet implemented or verified:** No evidence in the current baseline confirms that the `brvin` account exists, has sudoers authority, can access the required credentials, or owns the running runtime. The last Owner-provided audit only established the existing `thenewtongs` bootstrap identity. Do not report the new account or privilege grant as active until VM acceptance tests pass.
+
+Canonical design and migration checks: `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`.
 
 ## Repository and programme
 - Documentation repository: `ashini-x/owner-memory-hub` (private).
@@ -37,10 +50,10 @@ Last updated: 2026-12-06 (Asia/Kolkata)
 
 ## Immediate work sequence
 1. M0 is complete; no further documentation-merge work is pending.
-2. Refresh VM/provider/Codex baseline (M1), capturing fresh host, repository, Codex, daemon and credential-presence evidence.
+2. Refresh M1 and implement the accepted identity baseline: preserve `thenewtongs`, create `brvin`, verify unrestricted passwordless sudo, inventory/migrate operational credentials securely, and record current VM/provider/Codex evidence.
 3. Run model-candidate benchmark (M2).
 4. Freeze/activate the three-tier policy only after eligibility and benchmark evidence.
-5. Build unified executive intelligence and managed Codex orchestration.
+5. Build unified executive intelligence and managed Codex orchestration under the `brvin` service identity.
 
 ## Continuity rules
 - Linux user is exactly `thenewtongs`; home is `/home/thenewtongs`.

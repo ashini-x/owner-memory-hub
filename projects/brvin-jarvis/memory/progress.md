@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Project Progress
 
-Last updated: 2026-12-06 (Asia/Kolkata)
+Last updated: 2026-12-07 (Asia/Kolkata)
 
 ## Current overall status
 
@@ -45,3 +45,15 @@ Next, refresh the live VM/provider/Codex state. Proceed to M2 candidate benchmar
 - Merge commit: `48012b41b03a59db6af161d0afba5d0e18e837e2`.
 - Post-merge `main` validation: push workflow run `47675315565` — passed (`Validate owner-memory manifests`).
 - Phase issues: #15–#26 track M0–M11; M0 issue #15 is closed with the above evidence.
+
+
+## Accepted Owner decision — B.R.V.I.N. administrator identity (2026-12-07)
+
+The Owner has accepted a separate autonomous Linux identity for B.R.V.I.N.:
+- Preserve the human Owner account `thenewtongs` and its home `/home/thenewtongs`.
+- Create `brvin` with home `/home/brvin`, a normal non-zero UID, and unrestricted passwordless sudo (`NOPASSWD: ALL`).
+- Run the B.R.V.I.N. runtime and managed Codex under `brvin`, with standing VM-wide authority and no routine Owner approval prompts.
+- Provide access to all VM-resident operational credentials required by B.R.V.I.N. through protected service credential delivery; never expose secret values in logs, prompts, shell output or documentation.
+- Preserve the existing Owner workspace, database, launcher, proxy and backups until a staged migration to B.R.V.I.N.-owned runtime paths passes acceptance.
+
+**Status:** Documentation/decision only. The `brvin` account, sudoers rule, credential access and runtime migration have not yet been verified on the VM. Canonical design: `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`.

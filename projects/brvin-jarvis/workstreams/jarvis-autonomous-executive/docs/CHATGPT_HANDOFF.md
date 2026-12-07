@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Current ChatGPT Continuation Handoff
 
-**Last updated:** 2026-12-06 (Asia/Kolkata)  
+**Last updated:** 2026-12-07 (Asia/Kolkata)  
 **Status:** M0 complete — PR #27 squash-merged; exact-head PR validation and post-merge `main` validation both passed.  
 **Repository:** `ashini-x/owner-memory-hub`.  
 **Merged documentation branch:** `docs/brvin-jarvis-program-20261206`.  
@@ -45,20 +45,22 @@ The Owner gives an outcome. B.R.V.I.N. should plan, select models/tools, direct 
 
 Use the ordered secondary candidates in `THREE_TIER_MODEL_ROUTING.md`. Never silently substitute similar model IDs. Live availability, capabilities, sufficient known context, verified multiplier, account limits and benchmark evidence are mandatory. `context_window: 0` means unknown, not unlimited.
 
-## 4. VM and paths
+## 4. VM and identities
 
 - VM: `cline-dev-vm`; Ubuntu 24.04.5 LTS (reported).
-- Linux user: `thenewtongs` — exact spelling.
-- Home: `/home/thenewtongs`.
-- Application working directory: `/home/thenewtongs/brvin-tmp`.
-- Codex CLI: `0.174.0` (audit output).
-- Codex launcher: `/home/thenewtongs/bin/brvin-codex`.
+- Human Owner Linux account: `thenewtongs`; home: `/home/thenewtongs`. Preserve it; do not rename, delete or repurpose it.
+- Accepted target B.R.V.I.N. service/admin account: `brvin`; target home: `/home/brvin`.
+- `brvin` must have a normal non-zero UID and unrestricted passwordless sudo (`NOPASSWD: ALL`), giving standing VM-wide administrative authority without a second UID-0/root identity.
+- **Implementation status:** `brvin` account, sudoers rule, service credential access and runtime migration are not yet verified as implemented. Do not assume they exist.
+- Existing application working directory during bootstrap: `/home/thenewtongs/brvin-tmp`.
+- Existing Codex CLI: `0.174.0` (audit output).
+- Existing Codex launcher: `/home/thenewtongs/bin/brvin-codex`.
 - Existing tmux session: `brvin-final-codex`.
 - Last Owner-confirmed TUI model: `gpt-6.2-astra`, Medium reasoning.
-- FreeModel credentials are stored locally; never display or upload them.
-- Existing FreeModel Worker endpoint: `https://freemodel-proxy.thenewtongs.workers.dev/v1`.
+- FreeModel credentials are stored locally; B.R.V.I.N. must gain service access through protected credential delivery without displaying or logging values.
+- Existing FreeModel Worker endpoint: `https://freemodel-proxy.thennewtongs.workers.dev/v1`.
 
-Do not rename the Linux account, replace the Worker, recreate the VM, or disturb unrelated Cline/SSH/Cloudflare configuration.
+Do not rename the human Owner account, replace the Worker, recreate the VM or disturb unrelated Cline/SSH/Cloudflare configuration. Create the separate `brvin` account and migrate runtime/data only with backup, verification and rollback.
 
 ## 5. Bootstrap evidence already observed
 
@@ -94,7 +96,7 @@ Do not rename the Linux account, replace the Worker, recreate the VM, or disturb
 
 ## 8. Autonomy requirement
 
-The target is no routine Owner approval queue: an Owner objective authorizes ordinary task sub-steps and full-access VM engineering within the declared task scope. Codex runs unattended under tmux during bootstrap; ultimately the B.R.V.I.N. runtime/service supervises execution independently of SSH/TUI. Do not claim this is implemented until the actual installed Codex mode, credential inheritance, task lifecycle, monitoring, process stop and restart/recovery acceptance pass.
+The target is no routine Owner approval queue. The Owner has granted B.R.V.I.N. standing VM-wide administrative authority through the separate `brvin` identity and unrestricted passwordless sudo; the Owner provides objectives, not per-task permission lists or command approvals. Codex runs unattended under tmux during bootstrap; ultimately the B.R.V.I.N. runtime/service supervises execution independently of SSH/TUI. Do not claim this is implemented until the actual installed Codex mode, credential inheritance, task lifecycle, monitoring, process stop and restart/recovery acceptance pass.
 
 Deterministic authority, redaction, audit, checkpoints, rollback and emergency STOP are required. No secret disclosure, unbounded external spending, unrelated destructive changes or blind replay of ambiguous side effects.
 
@@ -106,3 +108,11 @@ Deterministic authority, redaction, audit, checkpoints, rollback and emergency S
 - Update current-state, roadmap, progress and this handoff at every meaningful milestone, decision, failure/rollback or context handoff.
 - Record exact backup path for failed/rolled-back work.
 - Do not mark a test passed based only on a plan or model statement.
+
+## 10. New accepted Owner decision — dedicated B.R.V.I.N. administrator (2026-12-07)
+
+Read `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md` as the canonical specification.
+
+The Owner wants two distinct Linux identities: human `thenewtongs` remains unchanged; B.R.V.I.N. gets its own `brvin` service/admin account. The service identity receives unrestricted passwordless sudo and standing VM-wide authority. B.R.V.I.N. must be able to access/use/manage all operational API keys and service credentials resident on the VM, including current provider/FreeModel, Cloudflare, GitHub/SSH and application credentials where present. Credentials must be delivered securely and never printed or included in prompts/logs/GitHub.
+
+Next implementation sequence: (1) audit users, sudoers, SSH, paths, Codex, service state and credential locations without revealing values; (2) create `brvin` and verify `sudo -n id -u` returns `0`; (3) migrate operational credential access securely; (4) move/run B.R.V.I.N. and managed Codex under `brvin` only after backup-backed validation. Keep the current `/home/thenewtongs/brvin-tmp` and existing launcher until migration has passed acceptance. Do not report this decision as implemented yet.
