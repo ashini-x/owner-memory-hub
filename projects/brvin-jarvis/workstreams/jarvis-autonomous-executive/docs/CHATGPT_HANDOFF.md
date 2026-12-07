@@ -51,7 +51,7 @@ Use the ordered secondary candidates in `THREE_TIER_MODEL_ROUTING.md`. Never sil
 - Human Owner Linux account: `thenewtongs`; home: `/home/thenewtongs`. Preserve it; do not rename, delete or repurpose it.
 - Accepted target B.R.V.I.N. service/admin account: `brvin`; target home: `/home/brvin`.
 - `brvin` must have a normal non-zero UID and unrestricted passwordless sudo (`NOPASSWD: ALL`), giving standing VM-wide administrative authority without a second UID-0/root identity.
-- **Implementation status:** `brvin` account, sudoers rule, service credential access and runtime migration are not yet verified as implemented. Do not assume they exist.
+- **Implementation status:** `brvin` account and unrestricted passwordless sudo are implemented and Owner-verified (UID/GID 1004; `/etc/sudoers.d/90-brvin-admin`; `sudo -n id -u` returned `0`). Service credential access, integration-registry implementation and runtime migration remain pending.
 - Existing application working directory during bootstrap: `/home/thenewtongs/brvin-tmp`.
 - Existing Codex CLI: `0.174.0` (audit output).
 - Existing Codex launcher: `/home/thenewtongs/bin/brvin-codex`.
@@ -115,7 +115,7 @@ Read `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md` as the canonical speci
 
 The Owner wants two distinct Linux identities: human `thenewtongs` remains unchanged; B.R.V.I.N. gets its own `brvin` service/admin account. The service identity receives unrestricted passwordless sudo and standing VM-wide authority. B.R.V.I.N. must be able to access/use/manage all operational API keys and service credentials resident on the VM, including current provider/FreeModel, Cloudflare, GitHub/SSH and application credentials where present. Credentials must be delivered securely and never printed or included in prompts/logs/GitHub.
 
-Next implementation sequence: (1) audit users, sudoers, SSH, paths, Codex, service state and credential locations without revealing values; (2) create `brvin` and verify `sudo -n id -u` returns `0`; (3) migrate operational credential access securely; (4) move/run B.R.V.I.N. and managed Codex under `brvin` only after backup-backed validation. Keep the current `/home/thenewtongs/brvin-tmp` and existing launcher until migration has passed acceptance. Do not report this decision as implemented yet.
+Next implementation sequence: (1) trace the durable source of `FREEMODEL_API_KEY` without displaying its value; (2) structurally inspect Codex auth/config, Cline providers/MCP configuration and all relevant existing integration files with values redacted; (3) create/import the canonical `/etc/brvin/integrations.d/` and `/etc/brvin/credentials/` registry; (4) verify authenticated FreeModel/Codex use under `brvin`; (5) migrate the runtime and managed Codex under `brvin` only after backup-backed validation. Keep the current `/home/thenewtongs/brvin-tmp` and existing launcher until migration passes acceptance. The `brvin` account and sudo privilege are already implemented; do not repeat their creation.
 
 
 ## Dedicated administrator identity documentation merge — 2026-12-07
@@ -126,7 +126,7 @@ Next implementation sequence: (1) audit users, sudoers, SSH, paths, Codex, servi
 - The merged identity specification and related updates are present on `main`.
 - Post-merge workflow lookup returned no workflow runs and the combined commit-status lookup returned no checks. Therefore no CI pass is claimed for PR #28.
 
-The decision is documented and merged; the `brvin` Linux account, sudoers rule, credential access and runtime migration are still pending actual VM implementation and acceptance.
+The decision is documented and merged. The `brvin` Linux account and sudoers rule are implemented and Owner-verified; credential access, automatic registry implementation and runtime migration remain pending actual VM implementation and acceptance.
 
 
 ## VM administrator identity baseline audit — Owner-provided, 2026-12-07
