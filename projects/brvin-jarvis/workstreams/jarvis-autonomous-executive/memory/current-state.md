@@ -15,7 +15,7 @@ The Owner has accepted a separate B.R.V.I.N. Linux identity:
 - B.R.V.I.N. must be able to access and use all VM-resident operational API keys/service credentials needed for its responsibilities. Credential values must never be printed, logged or committed; deliver them through protected service credential storage.
 - Run the persistent runtime and managed Codex controller as `brvin` after a verified migration.
 
-**Not yet implemented or verified:** No evidence in the current baseline confirms that the `brvin` account exists, has sudoers authority, can access the required credentials, or owns the running runtime. The last Owner-provided audit only established the existing `thenewtongs` bootstrap identity. Do not report the new account or privilege grant as active until VM acceptance tests pass.
+**Implemented and Owner-verified on 2026-12-07:** Linux account `brvin` exists with UID/GID 1004 and home `/home/brvin`; `/etc/sudoers.d/90-brvin-admin` grants `NOPASSWD: ALL`; `visudo -c` passed; and `sudo -n id -u` run as `brvin` returned `0`. The human Owner account `thenewtongs` and its existing passwordless sudo rule remain intact. **Still pending:** importing operational credentials, implementing the automatic integration registry, migrating runtime ownership and running Codex under `brvin`, and persistent-service acceptance.
 
 Canonical design and migration checks: `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`.
 
@@ -50,7 +50,7 @@ Canonical design and migration checks: `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AU
 
 ## Immediate work sequence
 1. M0 is complete; no further documentation-merge work is pending.
-2. Refresh M1 and implement the accepted identity baseline: preserve `thenewtongs`, create `brvin`, verify unrestricted passwordless sudo, inventory/migrate operational credentials securely, and record current VM/provider/Codex evidence.
+2. Complete the remaining M1 credential/provider baseline: trace the durable source of `FREEMODEL_API_KEY`, inspect Codex/Cline/MCP configuration with values redacted, import the existing integrations into the canonical registry, and verify authenticated use under `brvin`. The `brvin` account and unrestricted passwordless sudo are already implemented and verified.
 3. Run model-candidate benchmark (M2).
 4. Freeze/activate the three-tier policy only after eligibility and benchmark evidence.
 5. Build unified executive intelligence and managed Codex orchestration under the `brvin` service identity.
