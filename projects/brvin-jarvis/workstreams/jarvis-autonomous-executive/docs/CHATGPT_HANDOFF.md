@@ -264,3 +264,22 @@ Verified output:
 **Connector boundary:** GitHub (authenticated login `ashini-x`) and Cloudflare are available as ChatGPT-side connected apps in this session. Those connections do not automatically install credentials, CLIs, MCP servers, or permissions on `cline-dev-vm`. VM-side GitHub and Cloudflare integration remains to be inventoried and implemented separately.
 
 **Next M1 gate:** perform a read-only, value-redacted inventory of Owner and `brvin` Codex/Cline/provider/MCP configuration, executable availability, credential/config filenames and service units. Preserve the live Owner Codex processes and all existing source files. Then design and test the VM-side GitHub/Cloudflare integration path and registry manifests before enabling services or migrating ownership.
+
+
+## Latest continuation state — 2026-12-07
+
+**New verified gate:** native FreeModel inference under the dedicated brvin Linux identity passed. Authenticated GET /v1/models returned HTTP 200 with 23 models. Authenticated Responses API inference using gpt-6.2-astra and medium reasoning returned HTTP 200 and BRVIN_NATIVE_INFERENCE_OK. Do not repeat credential import or the basic inference smoke test.
+
+**Latest read-only VM inventory:**
+- Owner Codex config: gpt-6.2-astra, provider freemodel, Responses API, correct Worker proxy; parsed MCP map empty.
+- No /home/brvin/.codex/config.toml exists.
+- Owner Cline provider config uses Cline Free / cline-free/nemotron-3.5-super-vl; no /home/brvin/.cline exists.
+- Cached Cloudflare plugin manifest points to https://mcp.cloudflare.com/mcp; cache presence does not prove authenticated VM-side use.
+- GitHub plugin installation marker and /home/thenewtongs/.config/git/github-relay-auth exist; the relay's consumer/authentication meaning remains unknown. No gh or cloudflared executable was found on the inspected PATH. Wrangler exists under the Owner's Node v22.23.5 installation.
+- /etc/brvin/integrations.d/ is empty; FreeModel credential exists in the canonical store.
+- No matching persistent B.R.V.I.N./Codex service was found. Owner Codex PIDs 92083, 98957, 99039 and 99279 remain running; do not interrupt them.
+- Reconcile the model-ID discrepancy: Owner provider.json says gpt-6-astra; Owner Codex and the passing inference use gpt-6.2-astra.
+
+**Important programme correction:** add a secure, persistent, authenticated Owner-to-B.R.V.I.N. request/response channel as an explicit M6/M8 critical-path deliverable. The FreeModel Worker proxy is for inference, not remote shell/control. The Owner must not remain the routine command/output relay. Use the existing VM and zero-additional-cost infrastructure; allow one initial bootstrap/authorization action if technically necessary, then remove routine manual operation.
+
+**Next order:** (1) design/validate remote-channel transport and threat model; (2) finish M1 integration/config inventory and brvin Codex setup; (3) implement M5 managed Codex control and M6 VM tool/Integration Manager; (4) complete M2 benchmarks and M3 routing activation; (5) M4 executive planning and M7 memory/recovery; (6) M8 persistent service/remote operation; (7) M9 UI, M10 research/files/vision/voice, and M11 release acceptance.
