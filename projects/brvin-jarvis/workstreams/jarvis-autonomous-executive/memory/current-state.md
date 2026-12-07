@@ -398,3 +398,15 @@ The new Cloudflare Worker `github-mcp-gateway` is deployed in VM Infrastructure,
 The Owner completed the hidden-input installation of a GitHub PAT at `/etc/brvin/credentials/github/GITHUB_PAT_TOKEN`; the terminal confirmed **GitHub credential installed securely**. The Owner then ran `codex mcp add github --url https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all --bearer-token-env-var GITHUB_PAT_TOKEN` as `brvin`; Codex confirmed **Added global MCP server 'github'**.
 
 **Verified at this point:** the PAT storage command completed without printing the value, and the Codex global MCP configuration entry was added. **Not yet verified:** the file's final owner/mode/readability, the gateway's live VM health/auth response, whether the running Codex process has the PAT in its environment, MCP initialization/tool discovery, token identity confirmation as `ashini-x`, or a GitHub repository read. `codex mcp add` stores the environment-variable reference; it does not itself inject the value into an already-running process. Next create a fresh isolated `brvin` Codex verification session with `GITHUB_PAT_TOKEN` read from the protected file, after non-secret health and unauthenticated rejection probes. Preserve existing sessions.
+
+
+## GitHub gateway VM preflight — Owner-provided verification, 2026-12-07
+
+The Owner's cline-dev-vm output verifies:
+- IPv6 GET /healthz: HTTP 200, service github-mcp-gateway, fixed official GitHub MCP upstream, all toolsets, ashini-x identity restriction, token not stored, request logging disabled.
+- Unauthenticated IPv6 GET to /mcp/x/all: HTTP 401, as expected.
+- /etc/brvin/credentials/github/GITHUB_PAT_TOKEN: owner root, group brvin, mode 0440, size 94 bytes. brvin read test succeeded. No token content was shown.
+- Codex mcp list under /home/brvin/.codex: Cloudflare OAuth enabled; GitHub endpoint enabled with Bearer Token Env Var GITHUB_PAT_TOKEN.
+- No active brvin tmux sessions were listed. Two Codex app-server processes (PIDs 128713 and 128793) remain with PPID 1; preserve them and do not assume they have the PAT environment. No active TUI/session has been proven.
+
+Next: launch a new isolated brvin Codex process in a new tmux session, with GITHUB_PAT_TOKEN read from the protected file into its environment. Do not print the variable or expose it through arguments/history. Verify GitHub MCP initialize/tool list, authenticated identity exactly ashini-x, list of accessible repositories and a bounded read-only fetch from ashini-x/owner-memory-hub. Do not perform writes. Preserve the existing daemon processes until session ownership/role is understood. End-to-end GitHub MCP acceptance remains pending.
