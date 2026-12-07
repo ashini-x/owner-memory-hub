@@ -96,8 +96,8 @@ Read-only audit from `cline-dev-vm`:
 - Installed `/etc/sudoers.d/90-brvin-admin` with `brvin ALL=(ALL:ALL) NOPASSWD: ALL`.
 - `visudo -cf` parsed the temporary rule successfully and `visudo -c` parsed the complete sudoers configuration, including the existing Owner rule.
 - As `brvin`, `sudo -n id -u` returned `0`; unrestricted passwordless privilege escalation is verified.
-- The existing `thennewtongs` account's `sudo -n id -u` also returned `0`; Owner recovery/admin access remains intact.
-- The existing `/etc/sudoers.d/90-thennewtongs-brvin` rule was preserved.
+- The existing `thenewtongs` account's `sudo -n id -u` also returned `0`; Owner recovery/admin access remains intact.
+- The existing `/etc/sudoers.d/90-thenewtongs-brvin` rule was preserved.
 - The existing Codex processes, tmux session, application workspace and credentials were not migrated or modified by this step.
 
 **Current boundary:** The separate account and sudoers authority are implemented and verified. Credential inventory/access, runtime ownership migration, B.R.V.I.N.-managed Codex operation and persistent service are still pending. Do not claim those later stages are complete.
