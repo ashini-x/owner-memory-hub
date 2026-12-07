@@ -43,3 +43,24 @@ See `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`. M1 establishes the ide
 ## Automatic integration registry
 
 Accepted requirement: import current VM-resident API/MCP/provider configuration and credentials into the canonical registry, then auto-discover future manifest-backed API/MCP integrations without routine Owner approval. Canonical spec: `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. M1 source inventory/import and M6 Integration Manager implementation are pending.
+
+
+## B.R.V.I.N. FreeModel inference under dedicated Linux identity — Owner-provided verification, 2026-12-07
+
+The Owner ran a bounded authenticated Responses API request from `cline-dev-vm` as Linux user `brvin`, reading only the protected credential at `/etc/brvin/credentials/freemodel/FREEMODEL_API_KEY`. No credential value was displayed.
+
+Verified output:
+- Authenticated `GET /v1/models` as `brvin`: HTTP 200, valid JSON, 23 models returned, including `gpt-6.2-astra`, `gpt-6-luna`, and `gpt-6-astra`.
+- Authenticated `POST /v1/responses` as `brvin`: HTTP 200, valid JSON.
+- Exact requested model: `gpt-6.2-astra`; requested reasoning effort: `medium`.
+- Response ID: `resp_64a272ab3ee9d6f3dda36bac`.
+- Model returned the expected marker `BRVIN_NATIVE_INFERENCE_OK`; acceptance check passed.
+- The initial Python `urllib` request without a descriptive User-Agent received Cloudflare Error 1010; repeating with `User-Agent: brvin-jarvis/0.1` succeeded. This is a client-signature/browser-integrity issue, not evidence of a missing GitHub or Cloudflare VM connection.
+
+**What this proves:** DNS and outbound HTTPS from the VM, Cloudflare Worker proxy access, protected credential readability by `brvin`, FreeModel authentication, model catalogue retrieval, and a real Responses API inference request under the dedicated `brvin` identity.
+
+**What it does not yet prove:** integration into the B.R.V.I.N. application/runtime, Codex provider migration or managed Codex execution under `brvin`, unattended orchestration, a persistent service, or GitHub/Cloudflare app access from the VM.
+
+**Connector boundary:** GitHub (authenticated login `ashini-x`) and Cloudflare (authenticated profile email `thennewtongs@gmail.com`) are available as ChatGPT-side connected apps in this session. Those connections do not automatically install credentials, CLIs, MCP servers, or permissions on `cline-dev-vm`. VM-side GitHub and Cloudflare integration remains to be inventoried and implemented separately.
+
+**Next M1 gate:** perform a read-only, value-redacted inventory of Owner and `brvin` Codex/Cline/provider/MCP configuration, executable availability, credential/config filenames and service units. Preserve the live Owner Codex processes and all existing source files. Then design and test the VM-side GitHub/Cloudflare integration path and registry manifests before enabling services or migrating ownership.
