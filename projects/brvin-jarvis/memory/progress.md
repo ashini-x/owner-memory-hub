@@ -85,7 +85,7 @@ Read-only audit from `cline-dev-vm`:
 - Resources at audit time: 953 MiB RAM total, approximately 576 MiB available, 10 GiB swap with 114 MiB used; root disk 29 GiB total, 15 GiB used, 14 GiB free.
 - The audit's mandate-file `NOT_FOUND` result is inconclusive because the displayed command contained a hidden formatting character in the filename. The earlier file search had found `/home/thenewtongs/BRVIN_JARVIS_FINAL_MASTER_MANDATE.md`; recheck using the exact literal path before relying on the file.
 
-**Next action:** create the dedicated `brvin` account and its separately validated unrestricted passwordless sudoers rule. Do not migrate application data, provider credentials or the live Codex session yet.
+**Next action:** trace the `FREEMODEL_API_KEY` source, structurally inspect Codex/Cline authentication and MCP configuration with values redacted, and establish the canonical Integration & Credential Registry. Do not migrate application data or interrupt the live Codex session yet.
 
 
 ## B.R.V.I.N. Linux administrator account creation — Owner-provided verification, 2026-12-07
