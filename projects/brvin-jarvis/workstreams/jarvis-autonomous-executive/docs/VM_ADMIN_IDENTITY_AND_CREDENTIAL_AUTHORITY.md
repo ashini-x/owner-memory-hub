@@ -102,7 +102,7 @@ For the eventual systemd-managed runtime, prefer systemd service credentials:
 
 If a required CLI or SDK cannot consume systemd credentials directly, use a narrowly scoped root-managed credential file or secure environment injection owned by the service runtime. Do not weaken the entire Owner home permissions as a shortcut.
 
-During bootstrap, credentials may still reside in the existing `/home/thennewtongs` configuration. First inventory their location and consumers without printing values. Migrate or expose them to the B.R.V.I.N. service through a verified mechanism; test the new process can authenticate; only then consider retiring obsolete copies. Never delete the only working credential copy before successful verification.
+During bootstrap, credentials may still reside in the existing `/home/thenewtongs` configuration. First inventory their location and consumers without printing values. Migrate or expose them to the B.R.V.I.N. service through a verified mechanism; test the new process can authenticate; only then consider retiring obsolete copies. Never delete the only working credential copy before successful verification.
 
 ## 5. Boundaries that are not Owner approval queues
 
