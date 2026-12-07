@@ -221,3 +221,14 @@ Verified output:
 **Architecture consequence:** a persistent authenticated Owner-to-B.R.V.I.N. request/response channel is now an explicit critical-path requirement under M6/M8. The FreeModel proxy is an inference route, not a remote VM command channel. ChatGPT-side GitHub/Cloudflare connectors do not transfer their sessions or credentials into the VM.
 
 **Next gate:** design the zero-additional-cost remote control channel and validate its threat model/transport; then finish the M1 integration inventory and brvin Codex bootstrap, implement M5/M6, and preserve all Owner-side sources until B.R.V.I.N.-owned acceptance passes.
+
+
+## Approved two-tranche execution decision — 2026-12-07
+
+Owner-selected sequence: first complete the M0–M5 tranche with one Codex CLI engineering campaign running as `brvin` inside tmux, using the existing FreeModel proxy. M0 is already complete; the campaign must finish M1, M2, M3, M4 and M5 in order, continuing independent work when an external criterion is blocked. GitHub/Cloudflare VM-side MCP/API installations, the Integration Manager and the persistent Owner remote-control channel are deferred to M6. M6–M11 begin only after the M0–M5 closure report is reviewed.
+
+M1/M6 acceptance boundary is clarified: M1 inventories GitHub/Cloudflare/Cline/MCP material and establishes the FreeModel/Codex baseline; it does not require live GitHub/Cloudflare MCP/API onboarding or an automatic API/MCP registry watcher. Those are tested in M6 (AT-M6-08 through AT-M6-16).
+
+Codex must use the installed 0.174.0 version's verified full-access/no-approval option after inspecting exact local help, run as `brvin`, avoid disturbing Owner processes, persist checkpoints, operate sequentially on the 1-GB VM, and never expose secrets. Genuine external credentials/OAuth/permissions/quota/model eligibility cannot be fabricated. Prepare local evidence and documentation updates during Tranche A; synchronize via GitHub once the VM-side GitHub integration is established in M6.
+
+Latest VM evidence remains: `brvin` identity/sudo verified; protected FreeModel key imported; authenticated catalogue (23 entries) and native `gpt-6.2-astra` Responses API inference passed. Owner Codex is configured, but `/home/brvin/.codex/config.toml` is absent and a real Codex task under `brvin` remains an M1 requirement. Owner provider metadata still reports `gpt-6-astra`; reconcile it before routing.
