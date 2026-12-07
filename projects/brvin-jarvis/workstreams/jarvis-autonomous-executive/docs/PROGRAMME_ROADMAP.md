@@ -511,3 +511,18 @@ The separate account contains the Worker `github-git-relay`. The Owner supplied 
 - These results show IPv4 connection failures in this probe and a GitHub IPv6 DNS-resolution failure. They do **not** establish that every destination is IPv6-only/unreachable or that the VM is globally IPv6-only.
 
 **Operational decision:** continue with the existing B.R.V.I.N. tmux session; preserve both sessions. Configure and OAuth-authorize Cloudflare MCP under `/home/brvin/.codex` (the Cloudflare endpoint is reachable over IPv6). Diagnose and use the existing separate-account `github-git-relay` for Git clone/fetch and canonical documentation retrieval; do not disclose its secret or modify its source/DNS. The relay is a read-only Git Smart HTTP proxy and cannot by itself provide GitHub REST API, OAuth or GitHub MCP operations. Test the exact relay hostname and existing configuration before deciding whether an additional API/MCP bridge is needed.
+
+## Bootstrap execution update — Owner-shared Codex report, 2026-12-07 13:39 IST
+
+The active Tranche A Codex process reports:
+- Codex installation and Cloudflare MCP server configuration are in place under the B.R.V.I.N. environment.
+- Cloudflare OAuth login is pending in interactive terminal session `62417`; it is waiting for the full authorization callback URL. No Cloudflare account identity, account selection, Worker access or DNS permissions have yet been verified.
+- The bootstrap has not yet verified the separate `VM Infrastructure` account or made any Cloudflare resource changes.
+- The relay credential/Git configuration under `/home/thennewtongs` were not inspected because the first attempt found the path absent or inaccessible to the `brvin` process. Do not infer the relay is absent. Re-attempt a strictly read-only inspection through narrowly scoped `sudo -n` access, redacting all values, and identify the real configured hostname/consumer. Never reveal the relay secret.
+- GitHub direct IPv4 HTTPS timed out for `github.com`, `api.github.com`, the device authorization endpoint and repository access. GitHub IPv6 DNS resolution failed. No GitHub MCP binary was installed and no untrusted mirror was used.
+- The existing relay has not yet been tested; canonical documentation has not yet been downloaded.
+- No Cloudflare Worker, DNS record, relay code or relay secret was modified.
+
+**Current gate:** resume the pending Cloudflare OAuth process; verify its authenticated identity and select the `VM Infrastructure` account explicitly. Then inspect the existing relay via privileged, redacted Owner-home inspection and prove private read-only `git ls-remote`/fetch. If the Git relay works, use it to obtain the canonical documentation bundle. GitHub REST/MCP remains a separate network/authentication issue and needs a dedicated supported path; the Git-only relay must not be mistaken for API or MCP transport.
+
+Do not restart the existing `brvin-m0-m5` tmux session or create a duplicate Codex process. M1–M5 implementation has not begun.
