@@ -164,3 +164,17 @@ A full repository scan was performed against the `main` Git tree snapshot `21e77
 - A second scan of all 50 current `main` text files after the corrections returned zero incorrect username or Worker-host occurrences.
 
 This was a documentation-only spelling correction. No Cloudflare Worker configuration, deployment, VM account, credential or running process was changed by the audit.
+
+
+## FreeModel credential source candidate — Owner-provided verification, 2026-12-07
+
+The Owner verified:
+- Candidate source: `/home/thenewtongs/.config/brvin/freemodel.env`.
+- File metadata: 70 bytes, owned by `thenewtongs:thennewtongs`, mode `0600`.
+- `FREEMODEL_API_KEY` assignment exists on line 1; its value was not displayed.
+- Direct read by `brvin` is denied under current Owner-only permissions.
+- Previous process audit showed the variable in Codex PIDs 98957 and 99039, absent from PID 92083.
+- The tmux session and global tmux environments both reported the variable absent.
+- PID 98957 had PPID 1 within a user systemd session scope; PID 99039 was child of a shell in the tmux server process tree.
+
+**Evidence status:** This is a strong durable-source candidate, but equality with the values in currently running process environments has not yet been verified. Next import step must compare in memory and report only matching PID IDs/boolean status, never secret bytes. Then create `/etc/brvin/credentials/freemodel/FREEMODEL_API_KEY` as a root-owned, `brvin`-group-readable (mode `0440`) credential under root-controlled mode-`0750` directories. Keep the source unchanged. Verify `brvin` can read a non-empty credential without printing it. The credential import alone does not complete Codex auth/provider configuration or API/MCP registry implementation.
