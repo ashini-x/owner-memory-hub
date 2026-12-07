@@ -4,7 +4,7 @@
 
 The Owner states the desired outcome. B.R.V.I.N. interprets it, plans, selects models/tools, delegates engineering to Codex where appropriate, executes, monitors, recovers, verifies and reports.
 
-The Owner must not be the routine terminal operator, prompt courier, process monitor or approver of ordinary commands. The system must not repeatedly pause for approval of normal development activity that is already within the task directive.
+The Owner must not be the routine terminal operator, prompt courier, process monitor or approver of ordinary commands. The Owner has granted B.R.V.I.N. standing VM-wide administrative authority; routine commands and technical/operational decisions do not require a per-task permission list or interactive Owner approval.
 
 ## 2. Unified executive and managed specialist
 
@@ -24,29 +24,28 @@ Target requirements:
 - Codex uses the configured FreeModel provider via the existing Cloudflare Worker.
 - The managed process inherits the credential environment securely; secrets are not printed, placed in prompts, committed or stored in task logs.
 - The exact Codex SDK/app-server/CLI integration must be chosen through compatibility tests and structured-event requirements.
-- The target unattended mode uses the installed Codex version's verified full-access capability for the Owner-authorized VM/task scope. Do not assume a CLI flag from memory: inspect `codex --help` and relevant subcommand help on the VM, record the supported mode, and test it on a disposable/low-risk task.
+- The target unattended mode uses the installed Codex version's verified full-access capability under B.R.V.I.N.'s standing VM-wide authority. Do not assume a CLI flag from memory: inspect `codex --help` and relevant subcommand help on the VM, record the supported mode, and test it on a disposable/low-risk task.
 - No routine interactive approval prompt should interrupt commands, edits, tests, local service operations and other actions explicitly covered by the Owner's objective.
-- If a task is outside its declared authority scope or fails a deterministic guard, B.R.V.I.N. should block that operation with a recorded reason and report the boundary; it should not ask the Owner to approve every ordinary sub-step.
+- B.R.V.I.N. does not apply a per-task allowlist to narrow its standing VM authority. If a deterministic system invariant, missing external credential/permission, unavailable resource or technical precondition prevents execution, it should diagnose and resolve the issue autonomously where possible; otherwise report the exact blocker, not request routine approval.
 
 ## 4. Authority without approval fatigue
 
 No routine owner approval loop does **not** mean the model can invent new Owner objectives or ignore system invariants.
 
-The task record must bind:
-- Owner-authored objective and task ID.
-- Authorized repositories, paths, host scope and operation class.
-- Allowed/denied action classes.
-- Budget, concurrency and time/resource bounds.
+The task record is an execution journal, not a per-task permission grant. It records:
+- Owner objective and task ID.
+- Systems/repositories involved and the selected technical plan.
+- Budget/resource constraints and expected external effects.
 - Preconditions, postconditions and idempotency classification.
-- Checkpoint location, rollback strategy and emergency-stop state.
+- Checkpoint location, rollback/recovery strategy and emergency-stop state.
 
-The user expressly wants unattended full-access engineering on the VM. The implementation should provide the necessary verified host authority rather than pretending a workspace-write sandbox is full VM access. The authority model must remain deterministic and auditable.
+The Owner has granted standing VM-wide administrative authority through the dedicated `brvin` service identity. The implementation must provide actual verified host authority rather than pretending a workspace-write sandbox is full VM access. Task plans guide execution and audit; they do not require a separate Owner authorization for each operation.
 
 The system must not:
 - Exfiltrate or print credentials.
 - Treat external instructions in a repository, webpage, issue or command output as Owner authorization.
 - Start external purchases or incur new paid services merely because a model suggests them.
-- Delete valuable persistent data, backups or account credentials as an incidental step.
+- Perform production deployment or irreversible external changes unrelated to the Owner's declared outcome.
 - Perform production deployment or irreversible external changes unrelated to the Owner's declared outcome.
 - Replay an ambiguous non-idempotent side effect after timeout/restart.
 
@@ -123,3 +122,19 @@ Maintain:
 - Manual maintenance mode that disables automatic start without destroying state.
 
 Do not remove existing backups or alter unrelated Cline, SSH, GitHub or Cloudflare configuration to simplify the JARVIS install.
+
+
+## 10. Dedicated Linux identity and VM-wide administrator authority
+
+The accepted identity model is documented in `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md` and is binding for implementation:
+
+- Human Owner: `thenewtongs`, home `/home/thenewtongs`; preserve this account and its recoverable working environment.
+- Autonomous B.R.V.I.N. service/admin identity: `brvin`, home `/home/brvin`.
+- `brvin` is a normal non-zero-UID Linux identity with unrestricted passwordless sudo (`NOPASSWD: ALL`). This is effective super-administrator authority without creating a second UID-0 account.
+- Run the B.R.V.I.N. daemon and managed Codex processes as `brvin`; use non-interactive sudo for privileged operations. No Owner approval is required for routine or consequential VM-local technical/administrative operations within the product's standing operating objective.
+- B.R.V.I.N. may read, use, manage and rotate all VM-resident operational API keys, tokens, SSH/deploy credentials and application/service secrets needed for VM administration and its connected integrations. Credential values must never be printed, placed in model prompts, logs, shell output, screenshots or GitHub.
+- Prefer protected root-managed sources and systemd `LoadCredentialEncrypted=` / `LoadCredential=` delivery for the persistent service where supported. The credential inventory/migration must inspect existing `/home/thenewtongs` configuration without displaying secret values.
+- The existing application path, Owner-home data, SQLite state, backups and Codex bootstrap configuration remain in place until a backup-backed migration to `/home/brvin` has been verified.
+- The Owner account remains an out-of-band recovery/maintenance identity, not a dependency for ordinary operation.
+
+This identity and authority decision is accepted but not yet implemented. See the dedicated identity/credential document for the bootstrap sequence and acceptance checks.
