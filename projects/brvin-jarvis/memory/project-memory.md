@@ -70,7 +70,7 @@ The `brvin` account is a normal non-zero-UID service identity with unrestricted 
 
 B.R.V.I.N.'s standing VM authority includes access to all VM-resident operational credentials needed for its work, including existing provider/API, Cloudflare, GitHub/SSH and application/service credentials where present. Those secrets must be inventoried and made available to the service through protected credential delivery; values must never be printed, included in prompts, logs or this documentation repository.
 
-**Implementation state:** `brvin` was created and verified on 2026-12-07 as UID/GID 1004 with `/home/brvin`; `/etc/sudoers.d/90-brvin-admin` grants unrestricted passwordless sudo and `sudo -n id -u` returned `0`. The Owner's `thennewtongs` account and sudo access remain intact. Credential inventory/import, automatic integration registry, runtime ownership migration and managed Codex execution remain pending. Existing bootstrap application and Codex paths under `/home/thenewtongs` remain unchanged.
+**Implementation state:** `brvin` was created and verified on 2026-12-07 as UID/GID 1004 with `/home/brvin`; `/etc/sudoers.d/90-brvin-admin` grants unrestricted passwordless sudo and `sudo -n id -u` returned `0`. The Owner's `thenewtongs` account and sudo access remain intact. Credential inventory/import, automatic integration registry, runtime ownership migration and managed Codex execution remain pending. Existing bootstrap application and Codex paths under `/home/thenewtongs` remain unchanged.
 
 
 ## Integration and credential inheritance
