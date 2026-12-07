@@ -56,14 +56,14 @@ Exit criteria:
 - The merged commit SHA and successful validation run are recorded in current-state and ChatGPT handoff files.
 
 ### M1 — VM, provider and Codex baseline
-**Status:** In progress — separate brvin identity, protected FreeModel credential and native inference are verified; remaining Codex/MCP migration, registry test, VM-side service integrations and remote execution baseline are open.
+**Status:** In progress — `brvin` identity, protected FreeModel credential and native inference are verified. Finish the Owner-preserving Codex bootstrap and M1 evidence in Tranche A; defer GitHub/Cloudflare VM-side MCP/API installation and the remote Owner control channel to M6 in Tranche B.
 
 Deliverables:
 - Record current VM identity, OS, architecture, RAM/swap/zram, disk/inodes, available storage and current sudo authority. Preserve the human Owner account `thenewtongs` and create the separate B.R.V.I.N. service/admin identity `brvin` with home `/home/brvin` and unrestricted passwordless sudo (`NOPASSWD: ALL`).
 - Record canonical application root, exact source remote (if any), branch, HEAD SHA and worktree state.
 - Inventory VM-resident operational credentials, including existing Owner-home/provider configuration, and make required credentials available to the `brvin` runtime through protected service credential delivery without printing or logging values.
-- Trace the source of current process-inherited `FREEMODEL_API_KEY`; import existing Codex auth/config, Cline provider/MCP settings, FreeModel source, CA bundle and other present integrations into the canonical Integration & Credential Registry.
-- Define and verify the registry paths, manifest schema, credential references and automatic discovery/reconciliation contract for future APIs and MCP servers.
+- Trace the source of current process-inherited `FREEMODEL_API_KEY`; import the FreeModel credential and the minimum Codex provider configuration needed for `brvin` through protected delivery. Inventory Cline/MCP/other integration sources without requiring their live onboarding in M1; preserve them for the M6 Integration Manager.
+- Define the canonical registry paths, manifest schema and credential-reference contract. Implementing the live Integration Manager, API/MCP auto-discovery and connector onboarding is M6 work, not an M1 exit dependency.
 - Verify the correct Cloudflare Worker endpoint and authenticated `/v1/models`.
 - Verify current FreeModel quota/limits, pricing metadata and catalogue structure.
 - Verify Codex CLI version, configuration, provider, Responses protocol, app-server daemon environment and launcher.
@@ -77,7 +77,7 @@ Exit criteria:
 - Authenticated catalogue and an actual Codex task pass through the configured Worker.
 - A native B.R.V.I.N. inference smoke test is run separately; Codex success is not accepted as proof of B.R.V.I.N. provider integration.
 - Existing provider/Codex credential source is traced and imported without exposing secret values; source copies remain recoverable until an authenticated `brvin`-identity test passes.
-- Registry startup scan and a test API/MCP manifest auto-onboard without an Owner approval prompt.
+- The required FreeModel credential and Codex provider configuration are usable by `brvin`; the canonical registry layout/schema contract is documented. Live API/MCP auto-onboarding is explicitly deferred to M6.
 - Credentials are never printed, committed or copied into the documentation hub.
 
 ### M2 — Model catalogue normalization and three-tier candidate benchmark
@@ -154,7 +154,7 @@ Exit criteria:
 - No routine approval prompt is presented for ordinary work already authorized by the task directive.
 
 ### M6 — VM authority, tools and operational control plane
-**Status:** Not started under this programme baseline.
+**Status:** Partial bootstrap exists: `brvin` identity/sudo and protected FreeModel credential are verified. The VM tool plane, Integration Manager, GitHub/Cloudflare VM-side integrations and remote request channel remain to be implemented.
 
 Deliverables:
 - Deterministic host-tool registry and policy-aware executor.
@@ -338,20 +338,40 @@ The detailed decision, migration sequence and acceptance checks are in `docs/VM_
 The Owner has accepted automatic current/future API and MCP inheritance as a permanent platform requirement. The canonical integration design and test contract are in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. M1 inventories/imports existing credentials and establishes the manifest/store contract; M6 implements the live Integration Manager and tool registry; M8 verifies automatic rediscovery/recovery under the persistent service. No routine Owner approvals are part of onboarding or connector use.
 
 
-## 3A. Critical-path execution sequence — 2026-12-07 refresh
+## 3A. Approved two-tranche execution sequence — 2026-12-07
 
-The milestone definitions and acceptance criteria above remain canonical. Execution may overlap independent work, but the following order addresses the current bottleneck and prevents the Owner from remaining a manual command relay.
+The Owner's sequencing decision is to complete M0–M5 as the first implementation tranche using one autonomous Codex engineering campaign on the existing VM, then begin M6–M11 as the second tranche. This sequence is now the execution order; the milestone definitions and acceptance criteria remain canonical except for the M1/M6 boundary clarification recorded above.
 
-1. **Close the remaining M1 baseline.** Reconcile the Owner's existing Codex/Cline/provider configuration against the brvin environment, identify usable VM-side GitHub and Cloudflare authentication paths, reconcile the provider.json model-ID discrepancy, and finish the redacted inventory. Do not retire or disrupt Owner-side sources.
-2. **Establish the secure remote request/response channel (M6/M8 critical-path prerequisite).** Provide a persistent, authenticated, outbound-initiated control channel between the Owner-facing interface and the B.R.V.I.N. runtime on the existing VM. It must carry objectives, task status, results and STOP requests; it must not expose an unauthenticated shell or require the Owner to relay terminal output. Use existing/free infrastructure only and keep the channel distinct from the FreeModel inference proxy. Bootstrap may require one initial installation/authorization action; routine operation must not.
-3. **Build the managed execution foundation (M5 + M6).** Implement the B.R.V.I.N.-managed Codex controller and deterministic VM tool plane, including the API/MCP Integration Manager, manifest validation, credential resolution, tool discovery, audit, cancellation and recovery. Verify GitHub and Cloudflare as actual VM-side integrations rather than inferring them from ChatGPT connector availability or cached plugin manifests.
-4. **Complete M2 and M3.** Benchmark candidates against fixed tasks, then activate adaptive three-tier routing only after exact IDs, context, capabilities, multipliers and account eligibility are verified.
-5. **Implement M4 and integrate M7.** Build the unified executive planner and connect its task/project memory, job ledger and recovery state to the managed execution plane.
-6. **Complete M8.** Run the executive independently of SSH/TUI, with health checks, service supervision, resource limits, STOP and reboot recovery.
-7. **Deliver M9 and M10.** Build the Owner web/mobile workspace, then add research, file, vision and optional voice capabilities.
-8. **Close M11.** Run the end-to-end acceptance matrix on the actual e2-micro VM and complete rollback, security, cost and release evidence.
+### Tranche A — M0 through M5: complete before starting M6
 
-The secure remote channel is a product requirement, not a convenience. M1/M5/M6/M8 are not considered successful as an Owner-operable system while routine work still depends on copy/pasting shell output between ChatGPT and the VM.
+M0 is already complete and must not be rebuilt. Start one long-running Codex CLI engineering campaign under Linux identity `brvin`, inside a dedicated tmux session, using the existing FreeModel Cloudflare Worker proxy and a verified no-routine-approval/full-access mode supported by the installed Codex version.
+
+The single campaign must inspect the real application, discover existing modules/tests/data/docs, establish the repository identity without guessing, and then execute these milestones in order:
+
+1. **M1 — VM/provider/Codex baseline:** establish the separate `brvin` Codex home/config, securely inject the existing FreeModel credential, verify a real Codex task under `brvin`, inspect installed CLI help and unattended flags, reconcile the `gpt-6-astra` versus `gpt-6.2-astra` metadata discrepancy, and preserve the Owner's running Codex processes and source files. GitHub/Cloudflare management integrations are not required for this tranche; the existing FreeModel proxy remains the inference transport.
+2. **M2 — Model candidate benchmark:** refresh exact live model metadata, eligibility, context, capability, multiplier/plan limits and cost evidence; run fixed representative tests sequentially on the resource-constrained VM; document candidates that cannot be verified.
+3. **M3 — Adaptive three-tier routing:** inspect and reuse existing routing code; implement/fix eligibility gates, tier selection, safe failover, budget handling and telemetry; run automated and live tests only for candidates whose eligibility is proved.
+4. **M4 — Unified executive intelligence:** implement one cohesive executive persona/planner using the three competencies, task classification, decomposition, model selection, objective tracking and evidence-grounded reporting.
+5. **M5 — Managed Codex controller:** select the compatible SDK/app-server/CLI interface; implement task create/launch/monitor/stream/resume/cancel/finalize, secure credential inheritance, process-group control, task checkpoints and independent completion verification. The Owner must not need to open Codex TUI for tasks managed by the B.R.V.I.N. runtime.
+
+Codex must continue through all unblocked M1–M5 work without asking the Owner to relay prompts, commands or routine approvals. When an external key, OAuth consent, provider permission, quota or unavailable model is genuinely required and cannot be recovered from existing authorized sources, record the precise blocker, continue other independent work, and do not fabricate success. Do not let one blocked test prevent implementation of unrelated M1–M5 deliverables.
+
+Use a single primary agent by default, sequential test execution and strict memory/resource management. Persist progress and restart/resume notes to disk at each milestone boundary and before context compaction or any restart. A single tmux session is the bootstrap execution surface, not proof of the final M8 persistent service.
+
+**Tranche A exit gate:** M1–M5 acceptance tests pass with evidence, or each unpassable criterion has a precise external blocker and all independent work is complete. No milestone may be declared complete solely on Codex's assertion. Record exact code SHA, test logs, command/exit status, benchmark artifacts and unresolved limitations. Prepare local documentation/closure changes; remote GitHub synchronization is deferred to M6 if VM-side GitHub authentication is unavailable.
+
+### Tranche B — M6 through M11: start only after Tranche A is closed
+
+After reviewing the M0–M5 closure report, proceed to M6 and beyond:
+
+1. **M6 — VM authority, tools and operational control plane:** implement host tools, central Integration Manager, registry watchers/reconciliation, secure credential inheritance, GitHub and Cloudflare VM-side MCP/API integrations using the best supported method (MCP, official CLI or API), and the authenticated persistent Owner-to-B.R.V.I.N. request/response channel. Reuse existing Cloudflare resources only after inspecting ownership, bindings, capacity and impact; do not repurpose production resources blindly.
+2. **M7 — Persistent memory, projects, jobs and recovery:** integrate task/session/project memory, checkpoints, audit and safe restart reconciliation.
+3. **M8 — Persistent service and unattended operations:** systemd-supervised runtime, SSH-disconnect and reboot continuity, resource controls, health checks and independent STOP.
+4. **M9 — Owner web/chat workspace:** mobile-first authenticated interface backed by the same runtime/task system.
+5. **M10 — Research, files, voice and vision:** capability-gated, tested integrations.
+6. **M11 — Reliability, security, cost governance and release acceptance:** full end-to-end acceptance on the actual VM and a real Owner objective completed without terminal relay.
+
+The GitHub/Cloudflare provider installations and MCP/API onboarding are intentionally part of M6, not prerequisites for the M0–M5 Codex campaign. The pre-existing FreeModel inference proxy is the only external provider integration required to start Tranche A.
 
 ## 3B. Latest evidence snapshot — 2026-12-07
 
