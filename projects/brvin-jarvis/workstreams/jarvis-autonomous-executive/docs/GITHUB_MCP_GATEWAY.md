@@ -125,3 +125,14 @@ No VM-side test has yet been run against this new endpoint. Cloudflare API deplo
 The deployment created one standard Cloudflare Worker script and enabled its existing account workers.dev subdomain. No new VM, zone, custom domain, DNS record, Workers route, Cloudflare product subscription, GitHub App, paid API plan or billing add-on was created. The account's applicable Workers plan/usage quota still governs request charges; monitor usage and stop if the account is not within the intended zero-cost allowance.
 
 Do not modify or delete the existing `github-git-relay`. Do not expose, print, log or copy any PAT or relay secret into documentation.
+
+
+## 10. Billing verification gate — unresolved
+
+A read-only billing audit was attempted against the **VM Infrastructure** account. The connected Cloudflare OAuth credential can administer Workers and the account membership is Super Administrator, but the current OAuth grant does not include the separate **Billing Read** scope. Cloudflare returned HTTP 403 for billing profile, subscriptions and billing usage. No billing or subscription write operation was attempted.
+
+The newly deployed Worker API metadata reports `usage_model: standard`. The pre-existing `github-git-relay` was also observed with `usage_model: standard` before this deployment. Cloudflare's current pricing documentation says the Workers Paid plan starts at **$5 USD/month** and that the Standard usage model is available to Workers Paid accounts. The connector cannot currently verify whether VM Infrastructure is on Workers Free or Workers Paid.
+
+**Therefore zero-cost status is NOT verified.** No subscription, paid add-on, custom domain, zone or other purchase was created by the deployment call, but account-level plan costs cannot be ruled out. Before enabling routine traffic, obtain the Billing Read OAuth scope or inspect Workers & Pages > Usage Model and account billing directly. Confirm that the account is on Workers Free if the strict ₹0/month requirement remains. Do not upgrade, subscribe, or buy anything to complete this check.
+
+Cloudflare references: https://developers.cloudflare.com/workers/platform/pricing/ and https://developers.cloudflare.com/workers/platform/limits/.
