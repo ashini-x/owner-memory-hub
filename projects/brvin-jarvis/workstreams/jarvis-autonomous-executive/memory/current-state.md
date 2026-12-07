@@ -297,3 +297,25 @@ The deployed `parmar-ai` Worker bundle does contain the application's BRVIN prov
 Do not alter the zone's DNS records or Workers based on the relay assumption. First inspect the local file structure with values redacted, identify the consuming process and configured URL, and test exact VM connectivity per address family. GitHub's own Meta API documentation warns that although it publishes IPv4 and IPv6 ranges, not all GitHub features support IPv6.
 
 Source inspected: `ashini-x/parmar-ai/src/brvin/connect-wizard.ts` (default branch), and the current deployed `parmar-ai` Worker bundle.
+
+## Cloudflare account separation clarification — Owner correction, 2026-12-07
+
+The Owner clarified that the GitHub Git relay Worker belongs to a separate Cloudflare account named **VM Infrastructure**, accessed using the same email identity. That account is distinct from the account currently exposed by the connected ChatGPT Cloudflare integration.
+
+The Owner supplied the complete `github-git-relay` Worker source. It is a private, authenticated, read-only Git Smart HTTP relay:
+- Fixed upstream origin: `https://github.com`.
+- Allowed owner: `ashini-x`.
+- Requires `x-relay-key` matched against Worker secret `RELAY_KEY`.
+- Allows Git discovery, `git-upload-pack`, HEAD and object GET/HEAD only.
+- Blocks Git receive/push and redirects; deliberately does not forward the relay key.
+- Health endpoint `/healthz` is public and reports a read-only service marker.
+
+This is a Git clone/fetch relay, not a general GitHub REST API proxy or GitHub MCP endpoint. Do not replace or broaden its behaviour as part of the access bootstrap without a new threat-model decision. Test the VM's existing remote/relay URL and key consumer; preserve the relay key without showing it.
+
+The prior connected-account audit returned only the other Cloudflare account and therefore **did not establish that the VM Infrastructure account lacked the relay**. No Worker, DNS record or route in VM Infrastructure has been inspected by ChatGPT yet. The user must add the VM Infrastructure Cloudflare account as a second ChatGPT Cloudflare connection where supported. Once visible, inspect only that account's Worker, custom domains/routes, DNS records and bindings; the user reports that it contains only `github-git-relay`.
+
+Distinguish two auth planes:
+1. ChatGPT-side Cloudflare connection: enables this conversation to inspect the VM Infrastructure account.
+2. VM-side Codex Cloudflare MCP OAuth: separately required for Codex on the VM; it is not automatically shared with ChatGPT.
+
+Do not ask the Owner to paste `RELAY_KEY`, API tokens, OAuth tokens or any secret. Keep the strict ₹0/month directive.
