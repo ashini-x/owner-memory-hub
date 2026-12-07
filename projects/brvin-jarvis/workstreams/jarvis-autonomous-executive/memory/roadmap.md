@@ -1,6 +1,6 @@
 # JARVIS Autonomous Executive — Roadmap Snapshot
 
-Last updated: 2026-12-06 (Asia/Kolkata)
+Last updated: 2026-12-07 (Asia/Kolkata)
 
 The canonical detailed plan is `docs/PROGRAMME_ROADMAP.md`. This active-memory file is a compact routing summary for new sessions.
 
@@ -28,3 +28,13 @@ The canonical detailed plan is `docs/PROGRAMME_ROADMAP.md`. This active-memory f
 ## Current next gate
 
 M0 is complete. Refresh exact VM/provider/Codex state for M1 and run M2 benchmarks before freezing candidate lists or activating routing.
+
+## New accepted infrastructure decision — 2026-12-07
+
+- Human Owner account remains `thenewtongs`; do not rename or replace it.
+- Create dedicated B.R.V.I.N. service/admin account `brvin` at `/home/brvin`.
+- Grant unrestricted passwordless sudo (`NOPASSWD: ALL`); B.R.V.I.N. receives standing VM-wide administrative authority.
+- Make all VM-resident operational credentials available to B.R.V.I.N. through protected service credential delivery, without printing or logging secret values.
+- Account creation, credential migration and service ownership remain pending implementation.
+
+See `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`. M1 establishes the identity and credential baseline; M5 must launch managed Codex under `brvin`; M6 completes the broader VM authority/tool plane.
