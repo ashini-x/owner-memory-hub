@@ -58,7 +58,7 @@ Use the ordered secondary candidates in `THREE_TIER_MODEL_ROUTING.md`. Never sil
 - Existing tmux session: `brvin-final-codex`.
 - Last Owner-confirmed TUI model: `gpt-6.2-astra`, Medium reasoning.
 - FreeModel credentials are stored locally; B.R.V.I.N. must gain service access through protected credential delivery without displaying or logging values.
-- Existing FreeModel Worker endpoint: `https://freemodel-proxy.thennewtongs.workers.dev/v1`.
+- Existing FreeModel Worker endpoint: `https://freemodel-proxy.thenewtongs.workers.dev/v1`.
 
 Do not rename the human Owner account, replace the Worker, recreate the VM or disturb unrelated Cline/SSH/Cloudflare configuration. Create the separate `brvin` account and migrate runtime/data only with backup, verification and rollback.
 
@@ -155,8 +155,8 @@ Read-only audit from `cline-dev-vm`:
 - Installed `/etc/sudoers.d/90-brvin-admin` with `brvin ALL=(ALL:ALL) NOPASSWD: ALL`.
 - `visudo -cf` parsed the temporary rule successfully and `visudo -c` parsed the complete sudoers configuration, including the existing Owner rule.
 - As `brvin`, `sudo -n id -u` returned `0`; unrestricted passwordless privilege escalation is verified.
-- The existing `thennewtongs` account's `sudo -n id -u` also returned `0`; Owner recovery/admin access remains intact.
-- The existing `/etc/sudoers.d/90-thennewtongs-brvin` rule was preserved.
+- The existing `thenewtongs` account's `sudo -n id -u` also returned `0`; Owner recovery/admin access remains intact.
+- The existing `/etc/sudoers.d/90-thenewtongs-brvin` rule was preserved.
 - The existing Codex processes, tmux session, application workspace and credentials were not migrated or modified by this step.
 
 **Current boundary:** The separate account and sudoers authority are implemented and verified. Credential inventory/access, runtime ownership migration, B.R.V.I.N.-managed Codex operation and persistent service are still pending. Do not claim those later stages are complete.
