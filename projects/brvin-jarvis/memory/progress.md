@@ -57,3 +57,14 @@ The Owner has accepted a separate autonomous Linux identity for B.R.V.I.N.:
 - Preserve the existing Owner workspace, database, launcher, proxy and backups until a staged migration to B.R.V.I.N.-owned runtime paths passes acceptance.
 
 **Status:** Documentation/decision only. The `brvin` account, sudoers rule, credential access and runtime migration have not yet been verified on the VM. Canonical design: `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`.
+
+
+## Dedicated administrator identity documentation merge — 2026-12-07
+
+- PR #28: https://github.com/ashini-x/owner-memory-hub/pull/28
+- PR head: `7b72be478ed0a9f283c21e310519a07fb540cb09`
+- Squash merge commit: `029cdc6453c29c6df97f01a548a547b6f0cd057d`
+- The merged identity specification and related updates are present on `main`.
+- Post-merge workflow lookup returned no workflow runs and the combined commit-status lookup returned no checks. Therefore no CI pass is claimed for PR #28.
+
+The decision is documented and merged; the `brvin` Linux account, sudoers rule, credential access and runtime migration are still pending actual VM implementation and acceptance.
