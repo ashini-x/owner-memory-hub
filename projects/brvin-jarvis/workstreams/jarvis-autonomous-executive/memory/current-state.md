@@ -66,3 +66,14 @@ Canonical design and migration checks: `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AU
 - M0: https://github.com/ashini-x/owner-memory-hub/issues/15
 - M1–M11: issues #16–#26, linked from `docs/PROGRAMME_ROADMAP.md`.
 - Native GitHub milestone creation is not available through the connected action set; dedicated phase issues are the active tracking records.
+
+
+## Dedicated administrator identity documentation merge — 2026-12-07
+
+- PR #28: https://github.com/ashini-x/owner-memory-hub/pull/28
+- PR head: `7b72be478ed0a9f283c21e310519a07fb540cb09`
+- Squash merge commit: `029cdc6453c29c6df97f01a548a547b6f0cd057d`
+- The merged identity specification and related updates are present on `main`.
+- Post-merge workflow lookup returned no workflow runs and the combined commit-status lookup returned no checks. Therefore no CI pass is claimed for PR #28.
+
+The decision is documented and merged; the `brvin` Linux account, sudoers rule, credential access and runtime migration are still pending actual VM implementation and acceptance.
