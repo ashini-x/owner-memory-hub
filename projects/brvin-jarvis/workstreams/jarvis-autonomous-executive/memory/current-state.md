@@ -94,7 +94,7 @@ Read-only audit from `cline-dev-vm`:
 - Resources at audit time: 953 MiB RAM total, approximately 576 MiB available, 10 GiB swap with 114 MiB used; root disk 29 GiB total, 15 GiB used, 14 GiB free.
 - The audit's mandate-file `NOT_FOUND` result is inconclusive because the displayed command contained a hidden formatting character in the filename. The earlier file search had found `/home/thenewtongs/BRVIN_JARVIS_FINAL_MASTER_MANDATE.md`; recheck using the exact literal path before relying on the file.
 
-**Next action:** create the dedicated `brvin` account and its separately validated unrestricted passwordless sudoers rule. Do not migrate application data, provider credentials or the live Codex session yet.
+**Next action:** trace the FreeModel key source, structurally inspect Codex/Cline authentication and MCP configuration with values redacted, and establish the canonical integration registry. Do not migrate application data or interrupt the live Codex session yet.
 
 
 ## B.R.V.I.N. Linux administrator account creation — Owner-provided verification, 2026-12-07
@@ -110,3 +110,33 @@ Read-only audit from `cline-dev-vm`:
 - The existing Codex processes, tmux session, application workspace and credentials were not migrated or modified by this step.
 
 **Current boundary:** The separate account and sudoers authority are implemented and verified. Credential inventory/access, runtime ownership migration, B.R.V.I.N.-managed Codex operation and persistent service are still pending. Do not claim those later stages are complete.
+
+
+## Current credential/integration inventory — Owner-provided, 2026-12-07
+
+The first read-only credential inventory was supplied by the Owner. No secret values were displayed.
+
+**Existing identity and permissions**
+- `thenewtongs`: UID/GID 1003, groups include `sudo` and `users`; retains working passwordless sudo.
+- `brvin`: UID/GID 1004, home `/home/brvin`, shell `/bin/bash`; unrestricted passwordless sudo installed in `/etc/sudoers.d/90-brvin-admin`. Owner verified as `brvin` that `sudo -n id -u` returns `0`.
+- Direct file access from `brvin` to the Owner's private Codex/Cline/SSH/application paths currently fails; privileged import is required and available through sudo.
+
+**Discovered credential/configuration candidates**
+- `/home/thenewtongs/.codex/auth.json` — 4,038 bytes, mode 0600, Owner-owned.
+- `/home/thenewtongs/.codex/config.toml` — 494 bytes, mode 0600, Owner-owned.
+- `/home/thenewtongs/.cline/data/settings/providers.json` — 295 bytes.
+- `/home/thenewtongs/.cline/cli-node-extra-ca-certs.pem` — 502,293 bytes, mode 0600; trust bundle candidate.
+- Running Codex PIDs 98957 and 99039 expose the environment variable name `FREEMODEL_API_KEY`; PID 92083 did not. Values were not shown.
+- The variable name was not found in the inspected `.bashrc`, `.profile` or `/etc/environment`; its durable source remains unknown.
+- No matching service units were found by the audit's B.R.V.I.N./Codex/Cline service-name filter.
+- The audit did not enumerate every MCP settings filename; a full filename-only scan remains pending.
+- `wrangler`, `gcloud` and `ssh` executables were found; `gh` and `cloudflared` were not found on the inspected PATH. This does not prove that their credentials or MCP integrations are absent.
+
+**Next required work**
+1. Trace the source/injection path of `FREEMODEL_API_KEY` for the running Codex processes without displaying its value.
+2. Inspect Codex auth/config and Cline provider/MCP config structure with all values redacted; enumerate all relevant MCP config files.
+3. Create the canonical registry at `/etc/brvin/integrations.d/` and credential store at `/etc/brvin/credentials/`.
+4. Import current sources and verify authenticated FreeModel/Codex use under `brvin` before retiring old sources.
+5. Implement and test automatic future API/MCP manifest discovery, onboarding, credential rotation/revocation and restart reconciliation.
+
+The automatic registry is specified in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. It is not yet implemented.
