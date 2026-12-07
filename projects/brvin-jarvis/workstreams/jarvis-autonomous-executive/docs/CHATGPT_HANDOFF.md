@@ -215,3 +215,16 @@ The Owner explicitly requires current and future APIs, MCP servers and provider 
 - Canonical specification: `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
 - The specification and linked roadmap, authority, engineering standard, test matrix, memory and handoff updates are merged. The live Integration Manager/registry has not yet been implemented.
 - Post-merge push workflow lookup did not yet return a run; do not claim post-merge validation passed until separately observed.
+
+
+## Repository-wide Owner username and FreeModel hostname spelling audit — 2026-12-07
+
+A full repository scan was performed against the `main` Git tree snapshot `21e7797dc3e1b9357cc227b798210f04fa804b30`:
+- 50 tracked text/configuration files were fetched and scanned: 33 Markdown/MDX documents and 17 JSON/YAML/TOML/TXT/MJS files.
+- The incorrect double-`n` variant of the Owner username was found in five B.R.V.I.N. documents: `projects/brvin-jarvis/memory/progress.md`, `projects/brvin-jarvis/memory/project-memory.md`, `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/current-state.md`, `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md`, and `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
+- All occurrences were corrected to the canonical Linux username `thenewtongs`, including the historical sudoers filename reference.
+- The incorrect FreeModel Worker host in the ChatGPT handoff was corrected to `https://freemodel-proxy.thenewtongs.workers.dev/v1`.
+- Live Cloudflare account API inspection verified account workers.dev subdomain `thenewtongs` (11 exact characters), confirmed Worker script `freemodel-proxy` exists, and reported its workers.dev subdomain enabled.
+- A second scan of all 50 current `main` text files after the corrections returned zero incorrect username or Worker-host occurrences.
+
+This was a documentation-only spelling correction. No Cloudflare Worker configuration, deployment, VM account, credential or running process was changed by the audit.
