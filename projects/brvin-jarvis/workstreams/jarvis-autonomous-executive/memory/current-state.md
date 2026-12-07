@@ -391,3 +391,10 @@ Detailed design and acceptance: **docs/GITHUB_MCP_GATEWAY.md**. M1–M5 campaign
 ## GitHub MCP gateway — cost audit qualification (2026-12-07)
 
 The new Cloudflare Worker `github-mcp-gateway` is deployed in VM Infrastructure, but its zero-cost status is not yet confirmed. It and the pre-existing `github-git-relay` report `usage_model: standard`. Cloudflare's published pricing states that Workers Paid starts at $5/month and includes the Standard usage model. The ChatGPT Cloudflare OAuth grant can read/write Workers but lacks the separate `Billing Read` scope, so billing profile, account subscriptions and Workers billing usage returned HTTP 403. No subscription or paid add-on was purchased by the Worker upload. Before routine traffic, check the account is on Workers Free (or reconnect Cloudflare with Billing Read); do not upgrade. Detailed gate is in `docs/GITHUB_MCP_GATEWAY.md`.
+
+
+## GitHub PAT storage and Codex MCP registration — Owner-provided, 2026-12-07
+
+The Owner completed the hidden-input installation of a GitHub PAT at `/etc/brvin/credentials/github/GITHUB_PAT_TOKEN`; the terminal confirmed **GitHub credential installed securely**. The Owner then ran `codex mcp add github --url https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all --bearer-token-env-var GITHUB_PAT_TOKEN` as `brvin`; Codex confirmed **Added global MCP server 'github'**.
+
+**Verified at this point:** the PAT storage command completed without printing the value, and the Codex global MCP configuration entry was added. **Not yet verified:** the file's final owner/mode/readability, the gateway's live VM health/auth response, whether the running Codex process has the PAT in its environment, MCP initialization/tool discovery, token identity confirmation as `ashini-x`, or a GitHub repository read. `codex mcp add` stores the environment-variable reference; it does not itself inject the value into an already-running process. Next create a fresh isolated `brvin` Codex verification session with `GITHUB_PAT_TOKEN` read from the protected file, after non-secret health and unauthenticated rejection probes. Preserve existing sessions.
