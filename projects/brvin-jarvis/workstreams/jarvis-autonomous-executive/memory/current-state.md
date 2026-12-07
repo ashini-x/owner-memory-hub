@@ -198,6 +198,6 @@ Verified output:
 
 **What it does not yet prove:** integration into the B.R.V.I.N. application/runtime, Codex provider migration or managed Codex execution under `brvin`, unattended orchestration, a persistent service, or GitHub/Cloudflare app access from the VM.
 
-**Connector boundary:** GitHub (authenticated login `ashini-x`) and Cloudflare (authenticated profile email `thennewtongs@gmail.com`) are available as ChatGPT-side connected apps in this session. Those connections do not automatically install credentials, CLIs, MCP servers, or permissions on `cline-dev-vm`. VM-side GitHub and Cloudflare integration remains to be inventoried and implemented separately.
+**Connector boundary:** GitHub (authenticated login `ashini-x`) and Cloudflare are available as ChatGPT-side connected apps in this session. Those connections do not automatically install credentials, CLIs, MCP servers, or permissions on `cline-dev-vm`. VM-side GitHub and Cloudflare integration remains to be inventoried and implemented separately.
 
 **Next M1 gate:** perform a read-only, value-redacted inventory of Owner and `brvin` Codex/Cline/provider/MCP configuration, executable availability, credential/config filenames and service units. Preserve the live Owner Codex processes and all existing source files. Then design and test the VM-side GitHub/Cloudflare integration path and registry manifests before enabling services or migrating ownership.
