@@ -131,3 +131,14 @@ The first read-only credential inventory was supplied by the Owner. No secret va
 5. Implement and test automatic future API/MCP manifest discovery, onboarding, credential rotation/revocation and restart reconciliation.
 
 The automatic registry is specified in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. It is not yet implemented.
+
+
+## Automatic API/MCP integration registry documentation merge — 2026-12-07
+
+- PR #29: https://github.com/ashini-x/owner-memory-hub/pull/29
+- PR head: `d6826b77ff49301ab5fe139683ff0161f41c9b4b`
+- Exact-head validation run `47735883769`: passed (manifest validation and negative tests).
+- Squash merge commit: `222ce9d28a1554465db87498abaa000939da6e8a`.
+- Canonical specification: `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
+- The specification and linked roadmap, authority, engineering standard, test matrix, memory and handoff updates are merged. The live Integration Manager/registry has not yet been implemented.
+- Post-merge push workflow lookup did not yet return a run; do not claim post-merge validation passed until separately observed.
