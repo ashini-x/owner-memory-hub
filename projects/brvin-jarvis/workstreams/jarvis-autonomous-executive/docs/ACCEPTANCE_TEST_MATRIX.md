@@ -17,6 +17,8 @@ Status: test requirements only. A row is not passed until an execution result an
 - AT-M1-05: Codex version/provider/configuration and daemon credential inheritance are verified.
 - AT-M1-06: supported unattended mode is verified from installed CLI help and a bounded safe test.
 - AT-M1-07: Codex task pass and native B.R.V.I.N. inference pass are recorded separately.
+- AT-M1-08: current Codex/Cline/provider/MCP credential sources are enumerated and structurally inspected with all secret values redacted.
+- AT-M1-09: current FreeModel key source is traced from the running process to a durable source and imported to the canonical registry; an authenticated `brvin`-identity test passes before any original source is retired.
 
 ## M2 — Candidate benchmark
 - AT-M2-01: live catalogue parser rejects duplicate, malformed and unavailable IDs.
@@ -58,6 +60,12 @@ Status: test requirements only. A row is not passed until an execution result an
 - AT-M6-05: invalid paths, symlinks and path traversal are rejected.
 - AT-M6-06: command exit code and postcondition determine success.
 - AT-M6-07: secret-bearing arguments and outputs are redacted.
+- AT-M6-08: a new valid API manifest plus credential in the canonical registry is automatically discovered, authenticated and registered without an Owner prompt.
+- AT-M6-09: a new valid MCP manifest plus credential is automatically launched/connected, protocol-negotiated and its tools registered without an Owner prompt.
+- AT-M6-10: credential rotation reloads/re-authenticates only the affected integration; revoked/removed credentials disable the connector and unregister its tools.
+- AT-M6-11: restart/reconciliation restores valid registry integrations without duplicate processes/tools.
+- AT-M6-12: invalid manifests/missing credentials produce actionable technical status and never a routine Owner approval request.
+- AT-M6-13: connector secrets do not appear in model prompts, logs, task journals, telemetry or terminal output.
 
 ## M7 — Memory/jobs/recovery
 - AT-M7-01: task checkpoint survives process restart.

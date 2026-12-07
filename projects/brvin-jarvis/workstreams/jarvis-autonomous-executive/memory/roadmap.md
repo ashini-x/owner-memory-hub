@@ -7,12 +7,12 @@ The canonical detailed plan is `docs/PROGRAMME_ROADMAP.md`. This active-memory f
 | Milestone | Name | Status at baseline |
 |---|---|---|
 | M0 | Documentation and governance baseline | **Complete** — PR #27 merged; exact-head PR and post-merge `main` validation passed |
-| M1 | VM, provider and Codex baseline | Partially verified; full refresh pending |
+| M1 | VM, provider and Codex baseline | Owner and brvin sudo identities verified; credential source tracing/import and registry baseline pending |
 | M2 | Live model candidate benchmark | Pending |
 | M3 | Adaptive three-tier routing | Earlier implementation/design recorded; final policy and live acceptance pending |
 | M4 | Unified JARVIS executive intelligence | Not started |
 | M5 | Autonomous managed Codex controller | CLI smoke passed; B.R.V.I.N.-managed control not started |
-| M6 | VM authority/tools/execution plane | Not started |
+| M6 | VM authority/tools/execution plane | brvin sudo verified; full tool plane and automatic API/MCP Integration Manager pending |
 | M7 | Persistent memory, tasks and recovery | Existing modules reported; integration acceptance pending |
 | M8 | Persistent service, tmux and unattended operations | tmux bootstrap exists; JARVIS service not proven |
 | M9 | Browser/mobile chat workspace | Not started |
@@ -38,3 +38,8 @@ M0 is complete. Refresh exact VM/provider/Codex state for M1 and run M2 benchmar
 - Account creation, credential migration and service ownership remain pending implementation.
 
 See `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`. M1 establishes the identity and credential baseline; M5 must launch managed Codex under `brvin`; M6 completes the broader VM authority/tool plane.
+
+
+## Automatic integration registry
+
+Accepted requirement: import current VM-resident API/MCP/provider configuration and credentials into the canonical registry, then auto-discover future manifest-backed API/MCP integrations without routine Owner approval. Canonical spec: `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. M1 source inventory/import and M6 Integration Manager implementation are pending.

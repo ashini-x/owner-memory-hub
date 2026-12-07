@@ -62,6 +62,8 @@ Deliverables:
 - Record current VM identity, OS, architecture, RAM/swap/zram, disk/inodes, available storage and current sudo authority. Preserve the human Owner account `thenewtongs` and create the separate B.R.V.I.N. service/admin identity `brvin` with home `/home/brvin` and unrestricted passwordless sudo (`NOPASSWD: ALL`).
 - Record canonical application root, exact source remote (if any), branch, HEAD SHA and worktree state.
 - Inventory VM-resident operational credentials, including existing Owner-home/provider configuration, and make required credentials available to the `brvin` runtime through protected service credential delivery without printing or logging values.
+- Trace the source of current process-inherited `FREEMODEL_API_KEY`; import existing Codex auth/config, Cline provider/MCP settings, FreeModel source, CA bundle and other present integrations into the canonical Integration & Credential Registry.
+- Define and verify the registry paths, manifest schema, credential references and automatic discovery/reconciliation contract for future APIs and MCP servers.
 - Verify the correct Cloudflare Worker endpoint and authenticated `/v1/models`.
 - Verify current FreeModel quota/limits, pricing metadata and catalogue structure.
 - Verify Codex CLI version, configuration, provider, Responses protocol, app-server daemon environment and launcher.
@@ -74,6 +76,8 @@ Exit criteria:
 - `thenewtongs` remains intact; `brvin` has a distinct non-zero UID and home, and `sudo -n id -u` executed as `brvin` returns `0` without a password prompt.
 - Authenticated catalogue and an actual Codex task pass through the configured Worker.
 - A native B.R.V.I.N. inference smoke test is run separately; Codex success is not accepted as proof of B.R.V.I.N. provider integration.
+- Existing provider/Codex credential source is traced and imported without exposing secret values; source copies remain recoverable until an authenticated `brvin`-identity test passes.
+- Registry startup scan and a test API/MCP manifest auto-onboard without an Owner approval prompt.
 - Credentials are never printed, committed or copied into the documentation hub.
 
 ### M2 — Model catalogue normalization and three-tier candidate benchmark
@@ -157,6 +161,9 @@ Deliverables:
 - File, directory, process, service, package, network, resource and Git inspection/operation tools.
 - Explicit capability levels and scope: read, modify, privileged administration, external side effect and destructive operation.
 - Verified `brvin` unrestricted passwordless sudo path, full-host tool execution and protected service credential access. Structured operations and typed tool schemas remain preferred implementation interfaces, not restrictions on the account's underlying VM authority.
+- Implement the central Integration Manager for `/etc/brvin/integrations.d/` and `/etc/brvin/credentials/`, including schema validation, credential resolution, MCP/API connection, tool discovery, status and audit records.
+- Automatically discover and activate future manifest-backed API/MCP integrations, update/re-authenticate on credential rotation, and disable/unregister on revocation/removal without routine Owner approval.
+- Import current Codex/Cline/FreeModel and other discovered integration configurations through format-aware adapters.
 - Out-of-band emergency stop, process-group control, audit journal and operation IDs.
 - Precondition/postcondition, idempotency and reconciliation for state-changing actions.
 - B.R.V.I.N. has standing VM-wide administrative authority through `brvin`; do not imply that workspace-write sandbox equals full VM authority.
@@ -167,6 +174,8 @@ Exit criteria:
 - STOP interrupts active child processes.
 - Failure recovery does not repeat ambiguous non-idempotent actions.
 - Prompt injection or untrusted repository/web data cannot grant new authority.
+- New test API and MCP manifests are automatically discovered, authenticated and registered without an Owner prompt; invalid/missing secrets produce technical status rather than approval requests.
+- Credential rotation/revocation refreshes or disables only the affected connector and never leaks secret values.
 
 ### M7 — Persistent memory, projects, jobs and recovery
 **Status:** Existing SQLite/session/job components are documented in prior handoff; current live schema/runtime must be inspected before changes.
@@ -321,3 +330,8 @@ The Owner has accepted a separate B.R.V.I.N. Linux administrator identity:
 - The account creation, sudoers installation, credential inventory/migration and runtime ownership transition are implementation work, not completed facts.
 
 The detailed decision, migration sequence and acceptance checks are in `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`. M1 must establish and verify the account/credential baseline before M5 runs the managed Codex controller under `brvin`; M6 completes the VM tool/authority plane.
+
+
+## 9. Automatic integration and credential inheritance
+
+The Owner has accepted automatic current/future API and MCP inheritance as a permanent platform requirement. The canonical integration design and test contract are in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. M1 inventories/imports existing credentials and establishes the manifest/store contract; M6 implements the live Integration Manager and tool registry; M8 verifies automatic rediscovery/recovery under the persistent service. No routine Owner approvals are part of onboarding or connector use.
