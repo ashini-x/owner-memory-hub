@@ -1,7 +1,7 @@
 # B.R.V.I.N. JARVIS — VM Administrator Identity and Credential Authority
 
 **Decision status:** Accepted Owner decision — 2026-12-07 (Asia/Kolkata)  
-**Implementation status:** Not yet implemented or verified on the VM.  
+**Implementation status:** `brvin` account and unrestricted passwordless sudo implemented and Owner-verified on 2026-12-07; credential registry/import and runtime migration remain pending.  
 **Human Owner account:** `thenewtongs`  
 **Dedicated B.R.V.I.N. service/admin account:** `brvin`
 
@@ -118,8 +118,8 @@ B.R.V.I.N. has broad VM authority, but VM authority does not manufacture externa
 ## 6. Implementation sequence
 
 1. **Baseline audit:** inspect `id`, UID/GID, users/groups, sudoers, SSH policy, home directories, disk/resources, Codex installation, launcher, tmux, systemd, application paths, database state and credential locations. Record credential presence only; never print values.
-2. **Create service identity:** create `brvin` with home `/home/brvin`, a normal non-zero UID, a private group and the shell required by the runtime. Preserve `thenewtongs` unchanged.
-3. **Grant administrator authority:** install a dedicated root-owned sudoers drop-in for `brvin` with `NOPASSWD: ALL`; validate it with `visudo -cf` and `visudo -c`; verify `sudo -n id -u` returns `0` when run as `brvin`.
+2. **Create service identity — COMPLETE:** `brvin` was created on 2026-12-07 with UID/GID 1004, home `/home/brvin`, private group and `/bin/bash` shell. Owner supplied the verification output. Preserve `thenewtongs` unchanged.
+3. **Grant administrator authority — COMPLETE:** `/etc/sudoers.d/90-brvin-admin` contains `brvin ALL=(ALL:ALL) NOPASSWD: ALL`; `visudo -cf` and `visudo -c` passed; as `brvin`, `sudo -n id -u` returned `0`. Owner's existing sudo rule was preserved and also returned `0`.
 4. **Establish credential access:** inventory existing VM operational credentials; define the protected source/credential-delivery mechanism; make B.R.V.I.N. able to use each required credential; test provider authentication without exposing values.
 5. **Migrate runtime ownership:** install/configure the B.R.V.I.N. runtime and Codex controller under `/home/brvin` or an explicitly documented service path. Migrate application data only after backup, permission and rollback validation.
 6. **Unattended process supervision:** run the persistent B.R.V.I.N. service as `brvin`; keep Codex as a managed child process; use tmux only as a bootstrap/debug surface.
@@ -140,7 +140,7 @@ The identity/authority milestone is not complete until all of the following are 
 - Routine development and VM-administration tasks complete without Owner command or approval intervention.
 - Runtime restart/reboot and SSH-disconnect tests pass with task state preserved.
 
-Until those tests pass, the separate account and its authority are **accepted design decisions, not implemented facts**.
+The separate `brvin` account and unrestricted passwordless sudo are **implemented and Owner-verified**. Credential registry/import, credential use by the service, runtime migration, unattended Codex management and the remaining full acceptance suite are still pending.
 
 ## 8. Related references
 
