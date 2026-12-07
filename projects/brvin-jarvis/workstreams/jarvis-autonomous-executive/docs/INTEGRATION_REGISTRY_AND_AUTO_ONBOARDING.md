@@ -229,7 +229,7 @@ Do not log:
 The integration registry is not complete until the following tests pass on the actual VM:
 
 - **AT-IR-01 — Initial import:** current Codex auth/config, Cline provider configuration, FreeModel key source and existing MCP/API configurations are inventoried and imported; source copies remain recoverable.
-- **AT-IR-02 — Owner-home source:** B.R.V.I.N. can securely import a credential from the existing `thennewtongs` home without exposing its value.
+- **AT-IR-02 — Owner-home source:** B.R.V.I.N. can securely import a credential from the existing `thenewtongs` home without exposing its value.
 - **AT-IR-03 — API auto-onboarding:** add a test API manifest and test credential to the canonical locations; B.R.V.I.N. discovers, authenticates and registers the adapter without an Owner prompt.
 - **AT-IR-04 — MCP auto-onboarding:** add a test MCP manifest and test credential; B.R.V.I.N. starts/connects, negotiates protocol, discovers tools and registers them without an Owner prompt.
 - **AT-IR-05 — Credential rotation:** replace a test credential; only the affected integration reloads and re-authenticates successfully.
@@ -244,7 +244,7 @@ The integration registry is not complete until the following tests pass on the a
 
 - `brvin` Linux account: created and verified as UID/GID 1004.
 - `brvin` passwordless unrestricted sudo: installed and verified; `sudo -n id -u` returned `0`.
-- `thennewtongs` Owner account and passwordless sudo: preserved and verified.
+- `thenewtongs` Owner account and passwordless sudo: preserved and verified.
 - Integration registry directories/schema/manager: not yet created.
 - Existing credential source tracing/import: pending.
 - Automatic API/MCP discovery, registration and hot reload: not implemented.
