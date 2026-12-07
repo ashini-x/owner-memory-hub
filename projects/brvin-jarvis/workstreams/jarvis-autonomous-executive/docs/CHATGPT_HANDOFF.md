@@ -230,15 +230,16 @@ A full repository scan was performed against the `main` Git tree snapshot `21e77
 This was a documentation-only spelling correction. No Cloudflare Worker configuration, deployment, VM account, credential or running process was changed by the audit.
 
 
-## FreeModel credential source candidate — Owner-provided verification, 2026-12-07
+## FreeModel credential source match and canonical import — verified 2026-12-07
 
-The Owner verified:
-- Candidate source: `/home/thenewtongs/.config/brvin/freemodel.env`.
-- File metadata: 70 bytes, owned by `thenewtongs:thenewtongs`, mode `0600`.
-- `FREEMODEL_API_KEY` assignment exists on line 1; its value was not displayed.
-- Direct read by `brvin` is denied under current Owner-only permissions.
-- Previous process audit showed the variable in Codex PIDs 98957 and 99039, absent from PID 92083.
-- The tmux session and global tmux environments both reported the variable absent.
-- PID 98957 had PPID 1 within a user systemd session scope; PID 99039 was child of a shell in the tmux server process tree.
+Owner-provided VM output confirms:
 
-**Evidence status:** This is a strong durable-source candidate, but equality with the values in currently running process environments has not yet been verified. Next import step must compare in memory and report only matching PID IDs/boolean status, never secret bytes. Then create `/etc/brvin/credentials/freemodel/FREEMODEL_API_KEY` as a root-owned, `brvin`-group-readable (mode `0440`) credential under root-controlled mode-`0750` directories. Keep the source unchanged. Verify `brvin` can read a non-empty credential without printing it. The credential import alone does not complete Codex auth/provider configuration or API/MCP registry implementation.
+- `/home/thenewtongs/.config/brvin/freemodel.env` matched the live `FREEMODEL_API_KEY` values in Codex PIDs `98957` and `99039`; comparison occurred in memory and the value was never displayed.
+- The key was imported to `/etc/brvin/credentials/freemodel/FREEMODEL_API_KEY`.
+- Directories `/etc/brvin`, `/etc/brvin/credentials`, and `/etc/brvin/credentials/freemodel` are `root:brvin` mode `0750`.
+- The credential file is `root:brvin` mode `0440`; value length is 51 bytes.
+- Running the read check as `brvin` passed; the original Owner source was preserved unchanged.
+
+**Do not repeat the import.** The next step is a bounded authenticated `GET https://freemodel-proxy.thennewtongs.workers.dev/v1/models` request as `brvin`, reading the key only from `/etc/brvin/credentials/freemodel/FREEMODEL_API_KEY`. Print only HTTP status and safe response metadata; never print the credential, authorization header, full environment, or raw error body. A successful catalogue request verifies FreeModel authentication for this identity, but still does not prove B.R.V.I.N.-native inference or migrated Codex operation.
+
+After the smoke test, inspect Codex auth/config, Cline provider config and every MCP configuration file with values redacted; import required configurations through supported formats; then implement the integration manifest/schema/manager and automatic onboarding. Keep the existing Owner-side runtime and source file intact until the new managed runtime passes acceptance.
