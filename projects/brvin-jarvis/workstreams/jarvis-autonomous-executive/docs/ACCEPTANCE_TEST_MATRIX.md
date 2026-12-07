@@ -115,3 +115,11 @@ Status: test requirements only. A row is not passed until an execution result an
 ## Test result recording
 
 Every executed test record must include test ID, date/time (Asia/Kolkata), environment, exact command or procedure, redacted fixture/input, expected result, actual result, pass/fail, log/artifact path, code/commit SHA and source of evidence. A checklist item is not a test result.
+
+## Pre-Tranche A — authenticated access and network bootstrap
+- AT-AB-01: GitHub MCP is authenticated under the dedicated `brvin` Codex home and its effective repository scope is recorded; intended full repository read/write/admin operations are verified without changing protected production settings.
+- AT-AB-02: Cloudflare API MCP is authenticated under the dedicated `brvin` Codex home; account/zone/Workers/DNS capabilities and granted OAuth scopes are recorded, with a safe verification of intended write permission.
+- AT-AB-03: VM IPv4/IPv6 routes and DNS resolution are measured; `curl -4` and `curl -6` outcomes are recorded separately for GitHub OAuth, GitHub API, GitHub MCP, Git HTTPS, raw/release endpoints, Cloudflare MCP and the existing FreeModel proxy.
+- AT-AB-04: the VM-local `github-relay-auth` consumer, relay URL, DNS hostname and protocol are identified without exposing secrets; any required relay correction is tested and reversible.
+- AT-AB-05: Codex web search is tested independently from shell networking; live browsing works through the selected provider/runtime or a documented supported fallback is configured.
+- AT-AB-06: canonical project documentation is present locally under a verified path with repository identity, source commit and file checksums recorded.
