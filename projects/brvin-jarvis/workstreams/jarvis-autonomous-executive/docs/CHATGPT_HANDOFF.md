@@ -204,3 +204,14 @@ The Owner explicitly requires current and future APIs, MCP servers and provider 
 - Current FreeModel key is present as `FREEMODEL_API_KEY` in two running Codex process environments, but its durable source has not yet been traced.
 
 **Immediate next action:** run a targeted read-only source-tracing audit: process parent/launcher/tmux environment metadata, search only for filenames/lines referencing `FREEMODEL_API_KEY` with assignment values fully redacted, inspect Codex auth/config JSON/TOML structure with all values redacted, and enumerate all Cline/Codex MCP config filenames. Then implement/import the canonical registry. Do not kill or replace the existing Codex processes, overwrite auth files, or migrate the live runtime before a successful authenticated `brvin` test.
+
+
+## Automatic API/MCP integration registry documentation merge — 2026-12-07
+
+- PR #29: https://github.com/ashini-x/owner-memory-hub/pull/29
+- PR head: `d6826b77ff49301ab5fe139683ff0161f41c9b4b`
+- Exact-head validation run `47735883769`: passed (manifest validation and negative tests).
+- Squash merge commit: `222ce9d28a1554465db87498abaa000939da6e8a`.
+- Canonical specification: `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
+- The specification and linked roadmap, authority, engineering standard, test matrix, memory and handoff updates are merged. The live Integration Manager/registry has not yet been implemented.
+- Post-merge push workflow lookup did not yet return a run; do not claim post-merge validation passed until separately observed.
