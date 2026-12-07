@@ -153,8 +153,8 @@ If a user places an arbitrary, unlabelled token in an unrelated directory, the s
 
 The initial importer must inspect the whole VM for existing operational integration material, including (not limited to):
 
-- `/home/thennewtongs/.codex/auth.json` and `/home/thennewtongs/.codex/config.toml`.
-- `/home/thennewtongs/.cline/data/settings/providers.json` and all Cline MCP server settings/configuration files.
+- `/home/thenewtongs/.codex/auth.json` and `/home/thenewtongs/.codex/config.toml`.
+- `/home/thenewtongs/.cline/data/settings/providers.json` and all Cline MCP server settings/configuration files.
 - Existing shell, tmux, process and service environments.
 - Existing FreeModel provider configuration and `FREEMODEL_API_KEY` source.
 - Cloudflare Wrangler configuration/authentication and any existing deployment tokens.
@@ -169,10 +169,10 @@ The audit established the following without exposing secret values:
 
 | Item | Observed result | Migration status |
 |---|---|---|
-| Codex auth candidate | `/home/thennewtongs/.codex/auth.json`, 4,038 bytes, mode `0600`, Owner-owned | Not imported |
-| Codex configuration | `/home/thennewtongs/.codex/config.toml`, 494 bytes, mode `0600`, Owner-owned | Not imported |
-| Cline provider configuration | `/home/thennewtongs/.cline/data/settings/providers.json`, 295 bytes | Not imported |
-| Cline extra CA bundle | `/home/thennewtongs/.cline/cli-node-extra-ca-certs.pem`, 502,293 bytes, mode `0600` | Trust bundle to assess/copy if required |
+| Codex auth candidate | `/home/thenewtongs/.codex/auth.json`, 4,038 bytes, mode `0600`, Owner-owned | Not imported |
+| Codex configuration | `/home/thenewtongs/.codex/config.toml`, 494 bytes, mode `0600`, Owner-owned | Not imported |
+| Cline provider configuration | `/home/thenewtongs/.cline/data/settings/providers.json`, 295 bytes | Not imported |
+| Cline extra CA bundle | `/home/thenewtongs/.cline/cli-node-extra-ca-certs.pem`, 502,293 bytes, mode `0600` | Trust bundle to assess/copy if required |
 | FreeModel key in running environment | `FREEMODEL_API_KEY` name appeared in environments of Codex PIDs 98957 and 99039; not in PID 92083 | Source location not yet traced |
 | Owner shell profile | No `FREEMODEL_API_KEY` variable name found in the inspected `.bashrc`, `.profile` or `/etc/environment` | Continue source tracing |
 | Direct access from `brvin` | Not directly readable for Owner `.codex`, `.cline`, `.ssh` and application workspace paths | Expected permissions; use privileged import |
