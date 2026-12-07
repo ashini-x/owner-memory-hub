@@ -150,3 +150,18 @@ Until those tests pass, the separate account and its authority are **accepted de
 - `memory/decisions.md` — accepted Owner decisions.
 - Ubuntu Server user management: https://ubuntu.com/server/docs/how-to/security/user-management/
 - systemd service credentials: https://systemd.io/CREDENTIALS/
+
+
+## 9. Automatic inheritance for current and future integrations
+
+B.R.V.I.N. must not require the Owner to manually transfer every new API key or MCP configuration. The canonical Integration & Credential Registry is specified in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`:
+
+- Integration manifests: `/etc/brvin/integrations.d/`.
+- Credential files: `/etc/brvin/credentials/<integration-id>/`.
+- Existing Owner-home Codex/Cline/provider/MCP configurations and current FreeModel credential source are imported into this registry through redacted, format-aware adapters.
+- A persistent Integration Manager discovers manifests at startup and watches/reconciles configuration and credential changes. Valid integrations are authenticated and registered automatically; MCP tools are discovered from the server protocol and API operations from the declared adapter/OpenAPI schema.
+- Future integration manifest/credential additions, updates, rotations and removals are applied without routine Owner approval. Only the affected connector is refreshed.
+- Credential files contain secret values; manifests contain references only. The runtime injects a credential only into the connector that needs it. Secret values never enter prompts, logs, chat, shell output or GitHub.
+- An unlabelled key by itself does not reveal its API endpoint, request schema or MCP transport/server. A complete integration manifest is therefore required. Known legacy config formats are imported automatically; arbitrary files elsewhere are not guessed as runnable integrations.
+
+This is part of B.R.V.I.N.'s standing VM-wide authority, not an optional feature or a recurring Owner approval step.
