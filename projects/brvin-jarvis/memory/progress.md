@@ -282,3 +282,22 @@ The deployed `parmar-ai` Worker bundle does contain the application's BRVIN prov
 Do not alter the zone's DNS records or Workers based on the relay assumption. First inspect the local file structure with values redacted, identify the consuming process and configured URL, and test exact VM connectivity per address family. GitHub's own Meta API documentation warns that although it publishes IPv4 and IPv6 ranges, not all GitHub features support IPv6.
 
 Source inspected: `ashini-x/parmar-ai/src/brvin/connect-wizard.ts` (default branch), and the current deployed `parmar-ai` Worker bundle.
+
+## GitHub MCP gateway deployment — 2026-12-07
+
+A separate GitHub API/MCP network gateway was deployed in Cloudflare account **VM Infrastructure** to route B.R.V.I.N. VM requests to GitHub's official hosted remote MCP service without requiring direct VM-to-GitHub IPv4 connectivity.
+
+- Worker: **github-mcp-gateway**
+- Account workers.dev hostname: **github-mcp-gateway.vm-infrastructure.workers.dev**
+- MCP endpoint: **https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all**
+- Health: **https://github-mcp-gateway.vm-infrastructure.workers.dev/healthz**
+- Deployed source version annotation: **v1.0.1**
+- Fixed upstream: GitHub official **https://api.githubcopilot.com/mcp/x/all** (all toolsets)
+- Accepts Streamable HTTP MCP GET/POST/DELETE only on the exact MCP path; rejects other paths/methods, blocks redirects, enforces JSON POST and a 2 MiB declared request limit, disables Worker observability/logging and caching.
+- Requires caller-supplied GitHub Bearer token. Before forwarding, validates the token through **api.github.com/user** and accepts only login **ashini-x**. Successful validation is cached for up to 60 seconds by SHA-256 fingerprint in volatile Worker memory. Raw PAT is neither stored nor logged by Worker.
+- Worker has no secret/environment bindings, custom domains, routes or DNS records. workers.dev enabled, previews disabled. No change was made to existing **github-git-relay**.
+- Cloudflare API confirmed Worker upload and subdomain enablement. VM-side live endpoint test and GitHub authentication are not yet complete.
+
+**Next required step:** Owner creates a fine-grained GitHub PAT for **ashini-x**, then imports it through a hidden-input flow into protected **/etc/brvin/credentials/github/**. Configure Codex MCP under **/home/brvin/.codex** with **bearer_token_env_var = GITHUB_PAT_TOKEN** and the gateway URL. Do not paste the token into ChatGPT or hardcode it in TOML, shell commands, Git or logs. Verify VM reachability, HTTP health, 401 rejection, token identity, MCP initialize/tool list, and one bounded read-only repository operation. Only then claim GitHub MCP bootstrap complete.
+
+Full architecture and bootstrap notes: **projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_MCP_GATEWAY.md**.
