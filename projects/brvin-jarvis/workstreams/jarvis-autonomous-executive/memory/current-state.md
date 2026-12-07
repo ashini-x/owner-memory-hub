@@ -170,7 +170,7 @@ This was a documentation-only spelling correction. No Cloudflare Worker configur
 
 The Owner verified:
 - Candidate source: `/home/thenewtongs/.config/brvin/freemodel.env`.
-- File metadata: 70 bytes, owned by `thenewtongs:thennewtongs`, mode `0600`.
+- File metadata: 70 bytes, owned by `thenewtongs:thenewtongs`, mode `0600`.
 - `FREEMODEL_API_KEY` assignment exists on line 1; its value was not displayed.
 - Direct read by `brvin` is denied under current Owner-only permissions.
 - Previous process audit showed the variable in Codex PIDs 98957 and 99039, absent from PID 92083.
