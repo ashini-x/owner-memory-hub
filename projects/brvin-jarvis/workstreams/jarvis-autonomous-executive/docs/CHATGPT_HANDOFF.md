@@ -469,3 +469,15 @@ The Owner reports:
 - Registered bearer-token environment variable: `GITHUB_PAT_TOKEN`.
 
 This is configuration/storage evidence only. `codex mcp add` does not inject the PAT into an already-running process. Pending: verify credential owner/mode/readability without printing it; test workers.dev health and unauthenticated rejection from the VM; launch a fresh isolated `brvin` Codex process with the token loaded from `/etc/brvin/credentials/github/GITHUB_PAT_TOKEN`; verify GitHub login `ashini-x`, MCP initialization/tool list and a bounded read-only repository operation. Preserve existing sessions.
+
+
+## GitHub gateway preflight success — Owner output, 2026-12-07
+
+Owner-provided VM output confirms:
+- GET /healthz over IPv6 returned HTTP 200.
+- Unauthenticated GET /mcp/x/all returned HTTP 401.
+- GitHub PAT file is mode 0440, owner root, group brvin; file size 94 bytes; brvin read access passed. Secret value was not disclosed.
+- codex mcp list shows Cloudflare OAuth and GitHub Bearer-token MCP registration enabled in the brvin home.
+- No active brvin tmux session currently exists. Codex app-server daemon PIDs 128713 and 128793 remain alive; preserve them. They have not been shown to inherit the new PAT.
+
+Next: open a separate brvin Codex verification session with GITHUB_PAT_TOKEN populated from the protected file without printing it; validate MCP initialization/tool discovery, authenticated account ashini-x and a read-only repository fetch. No GitHub write test yet.
