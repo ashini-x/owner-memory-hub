@@ -401,7 +401,7 @@ The Owner has changed the earlier sequencing decision: **establish VM-side GitHu
 - Keep credentials under protected `/etc/brvin/credentials/<integration-id>/` or Codex's private OAuth credential store. Never commit, display or put secrets in prompts/logs.
 - Enable Codex live web search where the configured FreeModel provider/runtime supports it; test this independently from direct shell internet connectivity. The command-line network and hosted web-search tool are separate capabilities.
 - Verify actual network family support from the VM for each destination. Do not assume the VM is IPv6-only or dual-stack without `ip -4/-6 route`, DNS and `curl -4/-6` evidence. Do not assume all GitHub endpoints support IPv6 merely because GitHub's Meta API publishes IPv6 ranges.
-- Inspect the existing `/home/thennewtongs/.config/git/github-relay-auth` file without showing its value; identify its consumer, relay base URL, DNS name and actual purpose before altering it.
+- Inspect the existing `/home/thenewtongs/.config/git/github-relay-auth` file without showing its value; identify its consumer, relay base URL, DNS name and actual purpose before altering it.
 
 ### Cloudflare account audit performed from the connected ChatGPT Cloudflare integration
 
@@ -448,7 +448,7 @@ A further read-only audit of the connected app identities confirmed:
 
 A read-only scan of the deployed Worker script bundles found no dedicated Worker named `github-relay` or `github-proxy`. No route exists under the visible `brvin.in` zone, and no DNS record named for a GitHub relay was returned. The `freemodel-proxy` Worker is pinned to `https://freemodel.in`; it is not a GitHub relay.
 
-The deployed `parmar-ai` Worker bundle does contain the application's BRVIN provider connection wizard compiled from `src/brvin/connect-wizard.ts`. That code calls `https://api.github.com` and `https://api.cloudflare.com/client/v4` directly and implements application-level GitHub App / Cloudflare OAuth connection flows, permission checks, and encrypted storage in the application's D1 database. It is a product connector, not proof of an IPv6 relay or a generic GitHub reverse proxy. The local `/home/thennewtongs/.config/git/github-relay-auth` file's consumer and relationship to this wizard remain unknown.
+The deployed `parmar-ai` Worker bundle does contain the application's BRVIN provider connection wizard compiled from `src/brvin/connect-wizard.ts`. That code calls `https://api.github.com` and `https://api.cloudflare.com/client/v4` directly and implements application-level GitHub App / Cloudflare OAuth connection flows, permission checks, and encrypted storage in the application's D1 database. It is a product connector, not proof of an IPv6 relay or a generic GitHub reverse proxy. The local `/home/thenewtongs/.config/git/github-relay-auth` file's consumer and relationship to this wizard remain unknown.
 
 Do not alter the zone's DNS records or Workers based on the relay assumption. First inspect the local file structure with values redacted, identify the consuming process and configured URL, and test exact VM connectivity per address family. GitHub's own Meta API documentation warns that although it publishes IPv4 and IPv6 ranges, not all GitHub features support IPv6.
 
@@ -518,7 +518,7 @@ The active Tranche A Codex process reports:
 - Codex installation and Cloudflare MCP server configuration are in place under the B.R.V.I.N. environment.
 - Cloudflare OAuth login is pending in interactive terminal session `62417`; it is waiting for the full authorization callback URL. No Cloudflare account identity, account selection, Worker access or DNS permissions have yet been verified.
 - The bootstrap has not yet verified the separate `VM Infrastructure` account or made any Cloudflare resource changes.
-- The relay credential/Git configuration under `/home/thennewtongs` were not inspected because the first attempt found the path absent or inaccessible to the `brvin` process. Do not infer the relay is absent. Re-attempt a strictly read-only inspection through narrowly scoped `sudo -n` access, redacting all values, and identify the real configured hostname/consumer. Never reveal the relay secret.
+- The relay credential/Git configuration under `/home/thenewtongs` were not inspected because the first attempt found the path absent or inaccessible to the `brvin` process. Do not infer the relay is absent. Re-attempt a strictly read-only inspection through narrowly scoped `sudo -n` access, redacting all values, and identify the real configured hostname/consumer. Never reveal the relay secret.
 - GitHub direct IPv4 HTTPS timed out for `github.com`, `api.github.com`, the device authorization endpoint and repository access. GitHub IPv6 DNS resolution failed. No GitHub MCP binary was installed and no untrusted mirror was used.
 - The existing relay has not yet been tested; canonical documentation has not yet been downloaded.
 - No Cloudflare Worker, DNS record, relay code or relay secret was modified.
@@ -526,3 +526,26 @@ The active Tranche A Codex process reports:
 **Current gate:** resume the pending Cloudflare OAuth process; verify its authenticated identity and select the `VM Infrastructure` account explicitly. Then inspect the existing relay via privileged, redacted Owner-home inspection and prove private read-only `git ls-remote`/fetch. If the Git relay works, use it to obtain the canonical documentation bundle. GitHub REST/MCP remains a separate network/authentication issue and needs a dedicated supported path; the Git-only relay must not be mistaken for API or MCP transport.
 
 Do not restart the existing `brvin-m0-m5` tmux session or create a duplicate Codex process. M1–M5 implementation has not begun.
+
+## Owner-confirmed M0–M5 closeout and revised model-routing direction — 2026-12-08
+
+The final M0–M5 campaign transcript was reviewed on 2026-12-08. The recorded application snapshot is branch campaign/m1-m5-20261207, commit c6087e97ab3e9063750556f667f082f877181ebd, clean worktree, 412 regression tests passed in 23.253 seconds. The full local history backup is /home/brvin/checkpoints/campaign-20261207/final-pre-closeout-20261208T023005Z.bundle. These facts describe the local application repository, not this documentation repository.
+
+Latest milestone disposition:
+- M0 complete.
+- M1 complete locally.
+- M2 qualified; the catalogue/multiplier evidence is dated and cost preflight needs refresh.
+- M3 implemented with earlier live smoke evidence; new task-complexity semantics require code alignment.
+- M4 partial; local response-contract/regression work passed, but only the small live probe passed. Medium and major probes returned HTTP 503 using Claude Opus 5.5, and the harness did not exercise the full application orchestrator.
+- M5 controlled lifecycle tests passed using disposable stores and controlled child processes; prior real Codex completed-job E2E remains preserved. Live production Codex cancellation is not claimed.
+- M6–M11 not started.
+
+The Owner confirmed the submitted implementation campaign was performed with exact FreeModel model ID gpt-6.2-astra and reports that Astra works well and better in actual use. Astra was filtered out of the closeout's final live probe due to context metadata; it was not tested and found to fail. The 503 responses were Claude Opus 5.5. Earlier authenticated Astra Responses and Codex smoke successes are also recorded. Treat context_window zero/null/missing as unknown, not zero usable context and not unlimited; use conservative empirical request bounds until maximum context is measured.
+
+Updated routing semantics: Tier 1 is small/routine; Tier 2 is medium; Tier 3 is major/hard. Vision is an independent required capability at any complexity tier, not the definition of Tier 3. Astra is a strong candidate for major/hard work and may also be used for medium. No model ID is hardcoded as the sole choice. Candidate selection must be dynamic, based on exact live ID/access, capabilities, model health, context safety, current verified multiplier and budget, task-specific correctness, tool-call quality, reliability and latency. If Astra is unavailable/overloaded, select the best currently eligible alternative. Medium work may use another candidate when measured evidence shows better value.
+
+The application code, parser/schema, classifier, prompts, orchestrator, selector, tests and telemetry must still be aligned to these semantics. The routing docs are not proof of implementation. Claude Opus 5.5's 503 is a test-window availability observation, not a permanent ban.
+
+Cost qualification: the final live probes proceeded without independently verifying the current FreeModel no-auto-recharge guarantee; no purchase/top-up was sent. Cloudflare monthly cost remains unverified. Do not claim a proven ₹0/month stack. Preserve the strict no-additional-paid-infrastructure/no-spend directive and verify cost/allowance read-only before more live calls or Cloudflare changes.
+
+See docs/SESSION_UPDATE_2026-12-08.md, docs/THREE_TIER_MODEL_ROUTING.md, docs/ACCEPTANCE_TEST_MATRIX.md and docs/CHATGPT_HANDOFF.md for the detailed evidence and next actions. Preserve the application backup and local-only branch; do not push the app branch to an unverified remote.
