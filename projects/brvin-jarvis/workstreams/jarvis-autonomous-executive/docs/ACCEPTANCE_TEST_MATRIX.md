@@ -22,29 +22,44 @@ Status: test requirements only. A row is not passed until an execution result an
 - AT-M1-10: a separate Codex home/provider config under `brvin` completes a real authenticated Codex task through the existing FreeModel proxy without disrupting Owner Codex processes.
 - AT-M1-11: current GitHub/Cloudflare/Cline/MCP sources are inventoried with secrets redacted; live GitHub/Cloudflare VM-side connector installation is deferred to M6 and does not block M1.
 
-## M2 — Candidate benchmark
-- AT-M2-01: live catalogue parser rejects duplicate, malformed and unavailable IDs.
-- AT-M2-02: exact primary IDs are present and task-capable or reported ineligible.
-- AT-M2-03: Tier 1 representative routine-task benchmark is recorded for each tested candidate.
-- AT-M2-04: Tier 2 coding/reasoning benchmark is recorded for each tested candidate.
-- AT-M2-05: Tier 3 visual benchmark is run only for models with confirmed vision capability.
-- AT-M2-06: context=0/missing and unverified multiplier candidates fail closed.
-- AT-M2-07: latency, success, correctness, tool-call accuracy, usage and cost are compared consistently.
+## M2 — Candidate benchmark and cost-safe eligibility
+- AT-M2-01: live catalogue parser rejects duplicate, malformed and unavailable exact IDs.
+- AT-M2-02: candidate account/key/plan access and required capabilities are verified.
+- AT-M2-03: representative Tier 1 small-task benchmark is recorded for each tested candidate.
+- AT-M2-04: Tier 2 medium-task coding/reasoning benchmark uses comparable inputs and records quality, latency and usage.
+- AT-M2-05: Tier 3 major/hard-task benchmark measures complex reasoning and plan quality.
+- AT-M2-06: context_window zero/null/missing is recorded as unknown; Astra is not globally excluded from bounded tasks solely because this metadata is unknown.
+- AT-M2-07: conservative request bounds are recorded for any candidate with unknown context; oversized work uses a measured-context candidate or safe decomposition.
+- AT-M2-08: current multiplier, account allowance and no-auto-recharge/no-top-up condition are verified before live inference.
+- AT-M2-09: task correctness, tool-call accuracy, reliability, latency, usage and verified weighted token cost are compared consistently.
+- AT-M2-10: current catalogue freshness and exact candidate IDs are recorded; historical model availability is not treated as current.
 
-## M3 — Adaptive model routing
-- AT-M3-01: routine turn selects Tier 1 and prefers gpt-6-luna when eligible.
-- AT-M3-02: complex reasoning task selects Tier 2 and prefers exact gpt-6.2-astra when eligible.
-- AT-M3-03: exact gpt-6.2-astra and gpt-6-astra are never conflated.
-- AT-M3-04: image request selects Tier 3 and requires vision capability.
-- AT-M3-05: ineligible primary routes to next eligible candidate and records why.
-- AT-M3-06: account/key quota or auth failures stop rather than cycling model IDs.
-- AT-M3-07: ambiguous timeouts/partial streams are reconciled, not blindly replayed.
+## M3 — Adaptive three-tier task routing
+- AT-M3-01: small/routine work is classified Tier 1 and selects the best eligible candidate dynamically.
+- AT-M3-02: medium engineering/reasoning work is classified Tier 2 and selects the best eligible candidate dynamically.
+- AT-M3-03: major/hard work is classified Tier 3 and considers GPT-6.2 Astra when available, safe and benchmark-supported.
+- AT-M3-04: GPT-6.2 Astra may be selected for Tier 2 or Tier 3; it is not hardcoded as the only model for either tier.
+- AT-M3-05: exact gpt-6.2-astra and gpt-6-astra IDs are never conflated.
+- AT-M3-06: model-scoped 503/overloaded causes that exact model to cool down and permits one bounded sequential fallback.
+- AT-M3-07: account/key quota, spend exhaustion, account-wide rate limit and auth failures stop routing rather than cycling model IDs.
+- AT-M3-08: image/screenshot input adds an independent vision capability requirement at any complexity tier.
+- AT-M3-09: only candidates with currently verified vision capability receive image input.
+- AT-M3-10: context bounds, exact capability, cost gate and circuit-breaker status are checked before dispatch.
+- AT-M3-11: ambiguous timeout, partial stream or uncertain dispatch is reconciled before replay.
+- AT-M3-12: no parallel multi-model fanout occurs by default.
+- AT-M3-13: selected model, complexity tier, capability requirements and fallback reason are visible in safe telemetry.
 
-## M4 — Executive intelligence
-- AT-M4-01: one integrated executive identity applies all three engineering competencies.
-- AT-M4-02: representative small/medium/major tasks are classified appropriately.
-- AT-M4-03: model route and task plan are traceable with explicit uncertainty.
-- AT-M4-04: final responses are grounded in structured system/tool evidence.
+## M4 — Executive intelligence and orchestrator acceptance
+- AT-M4-01: one integrated executive identity applies the three engineering competencies.
+- AT-M4-02: representative small, medium and major tasks are classified as Tier 1, Tier 2 and Tier 3 respectively.
+- AT-M4-03: vision is represented independently from complexity classification.
+- AT-M4-04: a structured plan includes task objective, steps, constraints, verification and uncertainty.
+- AT-M4-05: the actual application orchestrator routes the task; direct provider probes alone do not satisfy acceptance.
+- AT-M4-06: the selected exact model ID and selection reason are traceable from classification through final response.
+- AT-M4-07: bounded live acceptance covers Tier 2 and Tier 3 using Astra where eligible, with dynamic alternatives tested separately.
+- AT-M4-08: model-scoped overload fallback is bounded and does not replay ambiguous requests or exceed budget.
+- AT-M4-09: final responses are grounded in structured system/tool evidence and one executive task record.
+- AT-M4-10: production runtime remains disabled until live acceptance and cost gates are explicitly passed.
 
 ## M5 — Managed Codex controller
 - AT-M5-01: B.R.V.I.N. creates a Codex task without Owner opening the Codex TUI.
@@ -170,7 +185,7 @@ The active Tranche A Codex process reports:
 - Codex installation and Cloudflare MCP server configuration are in place under the B.R.V.I.N. environment.
 - Cloudflare OAuth login is pending in interactive terminal session `62417`; it is waiting for the full authorization callback URL. No Cloudflare account identity, account selection, Worker access or DNS permissions have yet been verified.
 - The bootstrap has not yet verified the separate `VM Infrastructure` account or made any Cloudflare resource changes.
-- The relay credential/Git configuration under `/home/thennewtongs` were not inspected because the first attempt found the path absent or inaccessible to the `brvin` process. Do not infer the relay is absent. Re-attempt a strictly read-only inspection through narrowly scoped `sudo -n` access, redacting all values, and identify the real configured hostname/consumer. Never reveal the relay secret.
+- The relay credential/Git configuration under `/home/thenewtongs` were not inspected because the first attempt found the path absent or inaccessible to the `brvin` process. Do not infer the relay is absent. Re-attempt a strictly read-only inspection through narrowly scoped `sudo -n` access, redacting all values, and identify the real configured hostname/consumer. Never reveal the relay secret.
 - GitHub direct IPv4 HTTPS timed out for `github.com`, `api.github.com`, the device authorization endpoint and repository access. GitHub IPv6 DNS resolution failed. No GitHub MCP binary was installed and no untrusted mirror was used.
 - The existing relay has not yet been tested; canonical documentation has not yet been downloaded.
 - No Cloudflare Worker, DNS record, relay code or relay secret was modified.
