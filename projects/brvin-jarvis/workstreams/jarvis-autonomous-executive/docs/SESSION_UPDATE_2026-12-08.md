@@ -158,3 +158,46 @@ Codex CLI was recorded as 0.174.0. The campaign launcher is /home/brvin/bin/star
 - No new paid infrastructure or spend.
 - Separate planned, implemented, locally tested, live-tested, deployed and accepted states.
 - Preserve backups and record exact command, test result, exit status and SHA for every acceptance claim.
+
+
+## Repository-wide Owner username and FreeModel Worker hostname audit — final verification (2026-12-08)
+
+The repository search identified 14 stale spellings across six documentation files. Every occurrence was replaced with the canonical Owner Linux username and exact home-path spelling:
+
+| File | Stale occurrences corrected |
+|---|---:|
+| projects/brvin-jarvis/memory/progress.md | 2 |
+| projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/current-state.md | 3 |
+| projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/roadmap.md | 2 |
+| projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md | 3 |
+| projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md | 3 |
+| projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/ACCEPTANCE_TEST_MATRIX.md | 1 |
+| **Total** | **14** |
+
+The exact Worker hostname was checked separately. No incorrect duplicated-letter hostname remains in the audited docs. The canonical endpoint is:
+https://freemodel-proxy.thenewtongs.workers.dev/v1
+
+### Direct committed-file verification
+
+After the corrections, 17 current files were fetched from the GitHub main branch and checked directly (not only through search snippets):
+- README.md
+- B.R.V.I.N. project memory, progress and decisions
+- Workstream current-state, roadmap and decisions
+- ChatGPT handoff and this session record
+- Three-tier routing specification
+- Programme roadmap
+- Acceptance test matrix
+- Integration registry specification
+- VM administrator identity/credential authority specification
+- Autonomous execution/authority specification
+- Owner Intelligence Cline workstream current-state and continuation prompt
+
+**Result across those 17 fetched documents:**
+- Incorrect Owner username spelling: 0 occurrences.
+- Incorrect FreeModel Worker hostname: 0 occurrences.
+- Canonically spelled Owner username is preserved wherever referenced.
+- Correct FreeModel Worker hostname appears in the relevant progress, handoff and session records.
+
+The earlier repository-search results were used to discover stale appended references; final verification used the actual current GitHub file contents and blob SHAs after the fixes. This audit covers the repository text/document files listed above; it does not claim that unenumerated binary attachments or external systems were scanned.
+
+No account, Linux username, Worker, DNS record or Cloudflare resource was renamed or changed. This was a documentation-only spelling correction.
