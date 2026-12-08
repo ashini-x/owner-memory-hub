@@ -4,11 +4,17 @@ Last updated: 2026-12-07 (Asia/Kolkata)
 
 This is a workstream-level index. The canonical Owner decision ledger is `projects/brvin-jarvis/memory/decisions.md`.
 
-## Accepted model-routing preferences
-- Tier 1 primary: `gpt-6-luna`.
-- Tier 2 primary: `gpt-6.2-astra`.
-- Tier 3 primary: `gpt-6-luna`, subject to verified vision capability.
-- Secondary candidates are specified in `docs/THREE_TIER_MODEL_ROUTING.md`; availability, capability, known context and verified pricing are hard gates.
+## Accepted model-routing direction — Owner clarification 2026-12-08
+
+- Tier 1 means small/routine task complexity.
+- Tier 2 means medium task complexity.
+- Tier 3 means major/hard task complexity.
+- GPT-6.2 Astra is Owner-confirmed to work well and was used for the submitted implementation campaign; it is a strong candidate for hard work and may also handle medium work within a conservative proven request bound.
+- No model ID is permanently hardcoded as the only choice. Candidate selection is dynamic and based on current availability, exact ID, required capabilities, health, context safety, current verified multiplier, task-specific correctness, tool accuracy, reliability, latency and budget.
+- Select another eligible model for medium when measured evidence supports better quality/cost/latency. Dynamically fall back when Astra or another candidate is unavailable or overloaded.
+- A zero/null/missing context-window field means unknown; do not treat it as zero actual context or unlimited. Use conservative bounds until measured.
+- Vision is independent of complexity; any tier may require it, and image input requires verified vision capability.
+- See docs/THREE_TIER_MODEL_ROUTING.md and docs/SESSION_UPDATE_2026-12-08.md for current policy and evidence.
 
 ## Accepted operating direction
 - One B.R.V.I.N. executive identity combines the three engineering competencies.
