@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Project Memory
 
-Last reviewed: 2026-12-07 (Asia/Kolkata)
+Last reviewed: 2026-12-08 (Asia/Kolkata)
 
 ## Product identity
 
@@ -25,24 +25,25 @@ These are competencies of one executive intelligence, not three independent chat
 
 ## Model policy
 
-B.R.V.I.N. must use its three-tier adaptive model router rather than using GPT-6.2 Astra for every interaction.
+B.R.V.I.N. uses an adaptive, model-agnostic three-tier router. The tiers represent task complexity:
+- Tier 1 — Small/routine work.
+- Tier 2 — Medium reasoning, coding/debugging and bounded engineering.
+- Tier 3 — Major/hard architecture, complex incidents, critical recovery and highest-complexity reasoning.
 
-- Tier 1 — Front Desk: preferred primary `gpt-6-luna`, followed by the approved candidate order in `docs/THREE_TIER_MODEL_ROUTING.md`.
-- Tier 2 — Deep Reasoning / Advanced Engineering: preferred primary `gpt-6.2-astra`, followed by the approved candidate order in `docs/THREE_TIER_MODEL_ROUTING.md`.
-- Tier 3 — Visual Intelligence: preferred primary `gpt-6-luna`, followed by vision-capable alternatives in `docs/THREE_TIER_MODEL_ROUTING.md`.
+GPT-6.2 Astra is Owner-confirmed to work well and was used for the submitted implementation campaign. It is a strong candidate for Tier 3 and may also be selected for Tier 2. Do not reject Astra solely because FreeModel reports context_window as zero; interpret zero/missing/null as unknown, not zero capacity or unlimited capacity. Use a conservative empirically demonstrated request envelope until its actual context is measured.
 
-Every preference is conditional on exact live catalogue ID, account/key availability, required capability, sufficient known context, verified multiplier/plan eligibility, circuit-breaker state and quality evidence. Do not silently substitute a similarly named model. `context_window: 0` means unknown/unusable for conservative eligibility; it does not mean unlimited context.
+No model is hardcoded as the only model for a tier. Choose dynamically from the current exact catalogue using account availability, capability, model health, context safety, current verified multiplier, budget, task-specific benchmark quality, tool-call correctness, reliability and latency. Medium tasks may use Astra or another better-tested eligible model such as Terra, DeepSeek or GLM. For hard work, consider Astra first when suitable; dynamically fall back when it is unavailable or overloaded.
+
+Vision is an independent capability requirement, not the definition of Tier 3. Any complexity tier may require image understanding; image inputs require a currently verified vision-capable candidate. See workstreams/jarvis-autonomous-executive/docs/THREE_TIER_MODEL_ROUTING.md.
 
 ## Current architecture intent
 
 - One executive orchestrator owns task lifecycle, decisions and reporting.
-- Tier 1 handles routine conversations and initial task classification.
-- Tier 2 is invoked for complex reasoning, coding, architecture and difficult diagnosis.
-- Tier 3 is selected when image/screenshot input requires verified vision capability; it is a capability path, not simply a more expensive linear escalation tier.
-- B.R.V.I.N. calls Codex programmatically through a managed SDK/app-server/CLI control plane, with the exact mechanism selected after a measured compatibility test.
-- The runtime, persistent task journal and memory must be independent of an interactive SSH/TUI session.
-- tmux is the current continuity mechanism for unattended engineering sessions; systemd-managed service supervision is a later product milestone.
-- Runtime and memory should remain lightweight for the existing 1 GB VM. No new paid infrastructure or additional VM is assumed.
+- Task classifier emits complexity tier 1/2/3 (small/medium/major) and an independent required-capabilities set.
+- Vision/image input adds a vision requirement at any complexity tier; it does not automatically make the task Tier 3.
+- B.R.V.I.N. calls Codex programmatically through a managed SDK/app-server/CLI control plane, selected after measured compatibility testing.
+- Runtime, persistent task journal and memory must be independent of interactive SSH/TUI sessions.
+- Keep the current runtime lightweight for the existing 1 GB VM. No new paid infrastructure or additional VM is assumed.
 
 ## Source-code and documentation separation
 
