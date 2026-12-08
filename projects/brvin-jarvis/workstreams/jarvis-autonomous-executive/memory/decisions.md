@@ -36,7 +36,7 @@ This is a workstream-level index. The canonical Owner decision ledger is `projec
 - Give B.R.V.I.N. standing authority to access and use all VM-resident operational API keys, service tokens, SSH/deploy credentials and application secrets necessary for its responsibilities.
 - Run the persistent runtime and managed Codex controller as `brvin`; migrate files and credentials only through verified, recoverable steps.
 - No routine Owner approvals. Audit, redaction, checkpoints, rollback and emergency STOP are internal system controls, not approval gates.
-- Implementation and verification are pending; the decision is documented in `docs/VM_ADMIN_IDENTITY_AND_CREDENTIAL_AUTHORITY.md`.
+- The `brvin` account and unrestricted passwordless sudo were implemented and Owner-verified on 2026-12-07. Protected FreeModel credential delivery and authenticated native inference under `brvin` were subsequently verified. The managed Codex campaign and controller work are recorded in the 2026-12-08 M0–M5 closeout. The broader Integration Manager and persistent service remain M6/M8 work.
 
 
 ## Automatic API/MCP integration registry — 2026-12-07
