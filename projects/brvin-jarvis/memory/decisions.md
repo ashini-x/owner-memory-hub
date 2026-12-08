@@ -50,7 +50,7 @@ This file records explicit Owner decisions. Recommendations and unverified techn
 22. B.R.V.I.N. has authority to access, read, use, manage and rotate all VM-resident operational credentials required for its VM and integrated-service responsibilities. Credentials must be delivered securely and must not be exposed in prompts, chat, logs, shell output or GitHub documentation.
 23. Run the B.R.V.I.N. runtime and managed Codex controller under `brvin` after a staged, recoverable migration. Preserve the existing `thenewtongs` home, application/database state, backups, launcher and provider setup until the new identity passes acceptance.
 24. The standing VM authority does not create external provider permissions or credentials that are absent. Existing service credentials may be used without routine Owner involvement; the existing zero-additional-infrastructure-cost constraint remains a hard system limit.
-25. These are accepted Owner decisions; each implementation layer must be reported separately. The `brvin` account and unrestricted passwordless sudo were verified on 2026-12-07; credential access, registry, runtime migration and unattended operation remain pending.
+25. These are accepted Owner decisions; each implementation layer must be reported separately. The `brvin` account and unrestricted passwordless sudo were verified on 2026-12-07. Protected FreeModel credential delivery and authenticated inference under `brvin` were subsequently verified; the M0–M5 campaign implemented the managed Codex controller with recorded lifecycle acceptance. The automatic Integration Manager, persistent service, and full product unattended operation remain later roadmap work.
 
 
 ## Automatic integration and credential inheritance — 2026-12-07
