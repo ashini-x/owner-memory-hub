@@ -230,7 +230,7 @@ The Owner has changed the earlier sequencing decision: **establish VM-side GitHu
 - Keep credentials under protected `/etc/brvin/credentials/<integration-id>/` or Codex's private OAuth credential store. Never commit, display or put secrets in prompts/logs.
 - Enable Codex live web search where the configured FreeModel provider/runtime supports it; test this independently from direct shell internet connectivity. The command-line network and hosted web-search tool are separate capabilities.
 - Verify actual network family support from the VM for each destination. Do not assume the VM is IPv6-only or dual-stack without `ip -4/-6 route`, DNS and `curl -4/-6` evidence. Do not assume all GitHub endpoints support IPv6 merely because GitHub's Meta API publishes IPv6 ranges.
-- Inspect the existing `/home/thennewtongs/.config/git/github-relay-auth` file without showing its value; identify its consumer, relay base URL, DNS name and actual purpose before altering it.
+- Inspect the existing `/home/thenewtongs/.config/git/github-relay-auth` file without showing its value; identify its consumer, relay base URL, DNS name and actual purpose before altering it.
 
 ### Cloudflare account audit performed from the connected ChatGPT Cloudflare integration
 
@@ -277,7 +277,7 @@ A further read-only audit of the connected app identities confirmed:
 
 A read-only scan of the deployed Worker script bundles found no dedicated Worker named `github-relay` or `github-proxy`. No route exists under the visible `brvin.in` zone, and no DNS record named for a GitHub relay was returned. The `freemodel-proxy` Worker is pinned to `https://freemodel.in`; it is not a GitHub relay.
 
-The deployed `parmar-ai` Worker bundle does contain the application's BRVIN provider connection wizard compiled from `src/brvin/connect-wizard.ts`. That code calls `https://api.github.com` and `https://api.cloudflare.com/client/v4` directly and implements application-level GitHub App / Cloudflare OAuth connection flows, permission checks, and encrypted storage in the application's D1 database. It is a product connector, not proof of an IPv6 relay or a generic GitHub reverse proxy. The local `/home/thennewtongs/.config/git/github-relay-auth` file's consumer and relationship to this wizard remain unknown.
+The deployed `parmar-ai` Worker bundle does contain the application's BRVIN provider connection wizard compiled from `src/brvin/connect-wizard.ts`. That code calls `https://api.github.com` and `https://api.cloudflare.com/client/v4` directly and implements application-level GitHub App / Cloudflare OAuth connection flows, permission checks, and encrypted storage in the application's D1 database. It is a product connector, not proof of an IPv6 relay or a generic GitHub reverse proxy. The local `/home/thenewtongs/.config/git/github-relay-auth` file's consumer and relationship to this wizard remain unknown.
 
 Do not alter the zone's DNS records or Workers based on the relay assumption. First inspect the local file structure with values redacted, identify the consuming process and configured URL, and test exact VM connectivity per address family. GitHub's own Meta API documentation warns that although it publishes IPv4 and IPv6 ranges, not all GitHub features support IPv6.
 
@@ -301,3 +301,28 @@ A separate GitHub API/MCP network gateway was deployed in Cloudflare account **V
 **Next required step:** Owner creates a fine-grained GitHub PAT for **ashini-x**, then imports it through a hidden-input flow into protected **/etc/brvin/credentials/github/**. Configure Codex MCP under **/home/brvin/.codex** with **bearer_token_env_var = GITHUB_PAT_TOKEN** and the gateway URL. Do not paste the token into ChatGPT or hardcode it in TOML, shell commands, Git or logs. Verify VM reachability, HTTP health, 401 rejection, token identity, MCP initialize/tool list, and one bounded read-only repository operation. Only then claim GitHub MCP bootstrap complete.
 
 Full architecture and bootstrap notes: **projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_MCP_GATEWAY.md**.
+
+
+Progress record — M0–M5 closeout and Astra routing correction (2026-12-08)
+
+## M0–M5 final closeout and Owner model-routing clarification — 2026-12-08
+
+The Owner uploaded the final M0–M5 closeout transcript. The application repo state recorded in that transcript is /home/brvin/jarvis, branch campaign/m1-m5-20261207, final commit c6087e97ab3e9063750556f667f082f877181ebd, clean working tree, 412 tests passed in 23.253 seconds. Backup: /home/brvin/checkpoints/campaign-20261207/final-pre-closeout-20261208T023005Z.bundle. M6–M11 are not started.
+
+Current milestone summary:
+- M0 complete.
+- M1 complete locally.
+- M2 qualified; candidate catalogue and multipliers exist, but the multiplier registry is dated 2026-12-05 and billing/no-auto-recharge checks require refresh.
+- M3 implemented with earlier live smoke; revised three-complexity-tier semantics require application code alignment.
+- M4 partial: local response-contract/regression tests passed; one small live probe passed using DeepSeek V4.1 Flash 1017; medium and major direct probes using Claude Opus 5.5 returned HTTP 503 overloaded. The harness did not exercise the full application orchestrator.
+- M5 controlled completion/cancellation/interruption-resume lifecycle acceptance passed with disposable databases/test child processes; earlier real Codex completed-job E2E preserved. Live production Codex cancellation not claimed.
+
+The final M4 catalogue snapshot had 21 model records, 14 eligible entries and 7 rejected entries. Astra was excluded from the final probe by a context-metadata eligibility filter; it was not probed and did not fail. The medium/major 503s belonged to Claude Opus 5.5 for that test window. The recorded context and multiplier information must be refreshed before routing decisions.
+
+Owner clarification (2026-12-08): the submitted implementation campaign was performed with exact FreeModel model ID gpt-6.2-astra; the Owner confirms that Astra works well and is better in actual use. Earlier setup evidence also records a successful authenticated Astra Responses request and Codex smoke. Do not globally reject Astra due to context_window zero. Treat that field as unknown, not zero usable capacity and not unlimited. Use a conservative empirical request bound until actual context is measured. Astra is a strong major/hard candidate and may also be used for medium tasks when appropriate.
+
+Routing direction: Tier 1 = small/routine; Tier 2 = medium; Tier 3 = major/hard. Vision becomes an independent capability requirement for any task with image input, rather than defining Tier 3. Do not hardcode a fixed model ID as the only choice. Dynamically choose from current exact available IDs using health, capability, safe context, current verified cost/multiplier, task benchmarks, tool correctness, reliability and latency. Medium tasks may select another stronger value candidate; Astra should be considered for hard tasks and fallback dynamically to another currently eligible candidate if unavailable/overloaded.
+
+Strict cost rule remains no additional paid infrastructure or spend (₹0/month target). Final closeout records that FreeModel no-auto-recharge was not independently verified before three live calls; this was a preflight deviation. No purchase/top-up operation occurred. Cloudflare monthly cost remains unverified. Verify account allowance and no-top-up read-only before more inference; verify Cloudflare account/plan/billing before changes. No production database write/migration occurred; production inference/vision remained disabled/unapproved.
+
+The application worktree and test state must be refreshed before modifying code. Detailed evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-08.md. Current next actions: verify cost preflight; align application schema/parser/classifier/orchestrator/model selector with three complexity tiers and independent vision; run bounded live acceptance through the actual orchestrator; reconcile M4 and keep M0–M5 PARTIAL until resolved or explicitly accepted. Do not start M6 prematurely.
