@@ -10,13 +10,17 @@ This file records explicit Owner decisions. Recommendations and unverified techn
 2. B.R.V.I.N. is one unified intelligence with three integrated competencies: Principal DevOps Engineer, Senior AI Scientist and Executive Systems Architect. These are not three independently speaking personas.
 3. The Owner should provide objectives and outcomes. B.R.V.I.N. should independently plan, direct tools/Codex, execute within its authority, monitor, recover, verify and report. The Owner must not be the routine command runner or approval operator.
 
-## Three-tier model preferences
+## Three-tier model-routing decision — updated 2026-12-08
 
-4. **Tier 1 primary:** `gpt-6-luna`; use the documented secondary candidate order only when exact catalogue availability and all eligibility conditions are met.
-5. **Tier 2 primary:** `gpt-6.2-astra`; use the documented secondary candidate order only when exact catalogue availability and all eligibility conditions are met.
-6. **Tier 3 primary:** `gpt-6-luna`; only when the exact catalogue entry confirms `vision` and all other eligibility checks pass.
-7. Do not treat `gpt-6.2-astra` and `gpt-6-astra` as interchangeable. Do not silently substitute any model ID.
-8. The model router must use all three tiers. GPT-6.2 Astra is not the universal model for every interaction.
+4. B.R.V.I.N. must use three adaptive task-complexity tiers: Tier 1 small/routine, Tier 2 medium, Tier 3 major/hard.
+5. GPT-6.2 Astra is confirmed by the Owner as working well and was used for the submitted implementation campaign. It must remain a strong candidate for major/hard work and may also be selected for medium work.
+6. Do not reject GPT-6.2 Astra solely because FreeModel reports context_window as zero. Zero/null/missing means unknown, not zero usable context and not unlimited context. Use a conservative empirically established request bound until its maximum is measured.
+7. Do not hardcode a single model ID as the only option for any tier. Select dynamically from the currently authenticated, available and suitable candidate pool based on exact ID, task-specific quality, capabilities, health, safe context, verified current multiplier, budget, tool-call correctness, reliability and latency.
+8. For medium work, another model may be selected over Astra when comparable benchmarks and verified cost/quality evidence support it. For hard work, Astra is a strong candidate when available and suitable; if it is down/overloaded, dynamically select the best eligible alternative.
+9. Vision is an independent capability requirement, not the definition of Tier 3. Any complexity tier can require image understanding; only a model with currently verified vision capability may receive image input.
+10. Exact model IDs must never be conflated (including gpt-6.2-astra vs gpt-6-astra); every substitute and fallback reason must be recorded.
+11. Model-scoped 503/overload may trigger bounded cooldown and sequential fallback. Account-wide quota, authentication or spend-limit errors stop routing; ambiguous dispatched requests must be reconciled before replay.
+12. These preferences do not permit new spending. The strict no-additional-paid-infrastructure / ₹0-month target and verified cost preflight remain hard constraints.
 
 ## Engineering execution and autonomy
 
