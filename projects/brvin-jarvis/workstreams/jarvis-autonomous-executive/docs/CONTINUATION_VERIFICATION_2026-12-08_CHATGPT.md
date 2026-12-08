@@ -1,0 +1,19 @@
+## Continuation verification note — 2026-12-08 (ChatGPT)
+Documentation baseline pinned to Owner Memory Hub `main` commit `b71f09c5a9e1a2480313e961726e561ef1254ebd` (2026-12-08T06:44:20Z; commit message: Update Owner decision ledger implementation boundary).
+Read at that exact commit:
+- `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md` (blob `1c5bc53d60a619312e488b441f2dab2b733f6b89`)
+- `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-08.md` (blob `3840ad6b1dd8b684d276c75356f2c234535e85ce`)
+- `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/current-state.md` (blob `4698eb90d89fe5aa08d8c4b47e5bdeb287884d6e`)
+- `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/roadmap.md` (blob `477a7f105a3a8888cbdab339313ba20ef82979f6`)
+- `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/decisions.md` (blob `f5c61fc3e069aec73b9991f084edafe1eb28eeee`)
+
+Verified programme boundary from the pinned handoff/session record: M0–M5 remains PARTIAL and locally frozen; M6–M11 not started. Application closeout SHA is `c6087e97ab3e9063750556f667f082f877181ebd` on local branch `campaign/m1-m5-20261207`; historical final native regression 412 passed in 23.253s. This application SHA is not the documentation commit.
+Routing policy: Tier 1 small/routine; Tier 2 medium; Tier 3 major/hard. Vision is an independent capability requirement. Exact FreeModel model ID `gpt-6.2-astra` is Owner-confirmed used successfully for the submitted campaign; context metadata zero/null/missing means unknown and is not grounds for global rejection. Use conservative empirically supported bounds; do not invent a maximum context.
+
+Continuation attempt limitation: this ChatGPT session has GitHub repository read/write access but no VM/SSH execution connector. Therefore no live VM inventory was performed and no claim is made about current VM identity, disk/RAM/swap, Git HEAD/worktree/remotes, tmux sessions or Codex processes. No VM session/process was touched. Preserve Owner account `thenewtongs`, home `/home/thenewtongs`, B.R.V.I.N. account `brvin`, both existing tmux sessions and all backups.
+
+Cost gate: no-auto-recharge/no-top-up and current account allowance were not verified; Cloudflare billing status/current monthly cost was not verified. Cloudflare API search was attempted but the available search action required an API discovery script and returned `cloudflare is not defined`; no account/billing read succeeded. No live inference, top-up, purchase, Cloudflare mutation, VM mutation or production DB operation was performed. The strict ₹0/month additional-cost gate remains BLOCKED. Do not dispatch further live inference until a read-only, authoritative cost preflight passes.
+
+Next safe action: obtain a read-only VM audit through the existing operator's Windows PowerShell SSH path or a supported VM connector, preserving existing sessions. Record exact identity/resource state, `git -C /home/brvin/jarvis status --short --branch`, HEAD, remotes (redacted only where credentials appear), tmux sessions and Codex process inventory. Verify source remote without assuming a repository. Separately obtain authoritative read-only FreeModel no-auto-recharge/account allowance and Cloudflare account plan/billing status. Only after cost safety passes, plan the router alignment and M4 end-to-end acceptance in a backed-up working branch; keep M0–M5 frozen until explicit acceptance criteria are satisfied.
+
+This note records this session's actions and limitations. It does not change application source or assert fresh test/live acceptance.
