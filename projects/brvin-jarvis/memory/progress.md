@@ -365,3 +365,32 @@ Runbook, new-chat handoff and session evidence are in:
 Architecture: workstreams/jarvis-autonomous-executive/docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md  
 Runbook: workstreams/jarvis-autonomous-executive/docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md  
 Session evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
+
+## Owner Memory Phases 2–5 implementation closeout — 2026-12-15
+
+**Scope clarification:** This section records the Owner Memory reader/writeback integration campaign called Phases 2–5 in the December 15 session. It is separate from the JARVIS application programme milestones M0–M5 recorded above; those application milestone statuses are not changed by this entry.
+
+**Pinned baseline and live memory refresh**
+- Repository `main` baseline used for the verified refresh: `b7bd9baca615a90eea754f7cf8b560c674bd7d0f`.
+- The bounded refresh validated 11 Git objects and all 8 active allowlisted memory documents.
+- Git read relay health and GitHub MCP gateway health passed after the health probes adopted an explicit descriptive User-Agent to avoid Cloudflare Error 1010 browser-signature blocking.
+- Runtime memory mode was set to remote-by-default with the previously verified stale-cache fallback retained. The final campaign report recorded the cache at the pinned SHA with `stale=False`.
+
+**Writer implementation and reliability corrections**
+- The writer was aligned to stateful MCP protocol `2025-11-25`, validates the negotiated protocol version, and sends `MCP-Protocol-Version` on each POST after initialization. The deployed Cloudflare gateway was not changed; inspection confirmed it forwards `MCP-Protocol-Version` and `Mcp-Session-Id`.
+- Tool-call error handling now preserves bounded `content`/`structuredContent` diagnostics and redacts bearer/PAT material rather than replacing every upstream failure with a generic message.
+- The diagnostic campaign passed 11 focused writer tests and the full 429-test regression suite (25.826 seconds). Python compilation and `git diff --check` passed.
+- Earlier campaign stages also passed the relay/gateway health checks, pinned live refresh, and the 426-test full regression run. The protocol-fix run passed 9 focused tests and 427 full regression tests.
+- No database migration, production service start, AI inference, or vision request was performed by these campaigns.
+
+**Credential and writeback findings**
+- The earlier VM-side PAT write attempt was rejected by GitHub when creating a Git reference: HTTP 403, `Resource not accessible by personal access token`. The exact upstream diagnostic was captured after fixing error preservation.
+- The Owner subsequently installed a replacement fine-grained PAT in the existing protected VM credential path. The Owner then verified MCP gateway authentication and discovery with that credential: 116 tools were listed, including `get_file_contents`, `create_branch`, `create_or_update_file`, and `create_pull_request`.
+- MCP authentication and tool discovery do not by themselves prove permission to perform writes. A successful VM-originated branch creation using the replacement PAT has not yet been evidenced.
+- This closeout documentation change is being submitted through the separate ChatGPT-connected GitHub integration. That operation is not evidence of the VM PAT's write permission or of the VM writer completing an end-to-end writeback.
+
+**Acceptance status**
+- Owner Memory remote refresh, pinned document validation, remote-by-default runtime mode, stale-cache fallback, MCP protocol correction, diagnostic preservation, compilation and 429-test regression are verified.
+- The approved documentation writeback is submitted as a draft PR for review; it is not merged by this operation.
+- VM-originated write authorization and end-to-end execution of the VM writeback CLI remain a distinct acceptance item. Do not mark that credential path complete until the replacement PAT successfully performs the approved branch/file/PR sequence through the VM's MCP gateway.
+- No changes are made here to application programme M0–M5 status, Oracle history, VM accounts, Cloudflare configuration, database state, running services or AI inference policy.
