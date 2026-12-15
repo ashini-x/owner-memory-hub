@@ -173,7 +173,7 @@ This specification documents the historical Google VM's two-account model. The O
 
 - `brvin` is the sole human Linux login and sole human sudo administrator on Oracle.
 - Home: `/home/brvin`; non-zero UID; unrestricted passwordless sudo `NOPASSWD: ALL`.
-- Do not create `thennewtongs` or any second human Owner/service/admin Linux account on Oracle.
+- Do not create `thenewtongs` or any second human Owner/service/admin Linux account on Oracle.
 - The Ubuntu image's default `ubuntu` account is only a bootstrap identity and must lose sudo and SSH access after the independent `brvin` login/sudo test succeeds.
 - Root SSH and password SSH are disabled.
 - OCI tenancy identity remains separate from Linux VM identity.
