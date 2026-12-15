@@ -326,3 +326,19 @@ Routing direction: Tier 1 = small/routine; Tier 2 = medium; Tier 3 = major/hard.
 Strict cost rule remains no additional paid infrastructure or spend (₹0/month target). Final closeout records that FreeModel no-auto-recharge was not independently verified before three live calls; this was a preflight deviation. No purchase/top-up operation occurred. Cloudflare monthly cost remains unverified. Verify account allowance and no-top-up read-only before more inference; verify Cloudflare account/plan/billing before changes. No production database write/migration occurred; production inference/vision remained disabled/unapproved.
 
 The application worktree and test state must be refreshed before modifying code. Detailed evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-08.md. Current next actions: verify cost preflight; align application schema/parser/classifier/orchestrator/model selector with three complexity tiers and independent vision; run bounded live acceptance through the actual orchestrator; reconcile M4 and keep M0–M5 PARTIAL until resolved or explicitly accepted. Do not start M6 prematurely.
+
+
+## Oracle A1 migration decision — 2026-12-15
+
+**Decision accepted; migration not started.** The Owner selected OCI Ampere A1 Always Free as the proposed new execution host, subject to live account, home-region, A1 capacity, Always Free resource-label and cost checks.
+
+Target specification: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 standard/full ARM64, default 50 GB boot volume, in the tenancy home region.
+
+**Oracle Linux identity is superseded by the Owner's latest instruction:** `brvin` (`/home/brvin`) is the only human Linux login and the only human passwordless sudo administrator (`NOPASSWD: ALL`). No `thennewtongs` account or second human admin is to be created on Oracle. The image's temporary `ubuntu` bootstrap login must lose sudo and SSH access after independent `brvin` login/sudo verification. Root SSH and password SSH remain disabled. The OCI tenancy owner is a separate cloud identity.
+
+The previous Google VM and its historical accounts/processes are preserved unchanged as rollback. No Oracle account, VCN, VM, transfer, credential migration or cutover has been performed. M0–M5 remains PARTIAL; migration does not satisfy outstanding product acceptance criteria.
+
+Runbook, new-chat handoff and session evidence are in:
+- `workstreams/jarvis-autonomous-executive/docs/ORACLE_A1_MIGRATION_RUNBOOK.md`
+- `workstreams/jarvis-autonomous-executive/docs/ORACLE_A1_MIGRATION_CHATGPT_HANDOFF.md`
+- `workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-15_ORACLE_A1_MIGRATION.md`
