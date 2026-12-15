@@ -87,7 +87,7 @@ The Owner has superseded the previous two-human-account target **for the new Ora
 - Target platform: OCI `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 LTS standard/full ARM64, default 50 GB boot volume, in the tenancy home region, subject to Always Free eligibility.
 - The sole human Linux login on Oracle is exactly `brvin`, home `/home/brvin`.
 - `brvin` is the only human sudo administrator and receives unrestricted passwordless sudo (`NOPASSWD: ALL`) using a normal non-zero UID.
-- Do not create `thennewtongs` or any second human Owner/service/admin Linux account on Oracle.
+- Do not create `thenewtongs` or any second human Owner/service/admin Linux account on Oracle.
 - Oracle's Ubuntu platform image initially provides a bootstrap `ubuntu` login. After a new independent `brvin` SSH login and `sudo -n id -u = 0` pass, lock/non-login that bootstrap account, remove its sudo authority and restrict SSH to `AllowUsers brvin`. Keep a locked bootstrap account only if the image/cloud-init requires it; do not leave it as a human login/admin.
 - Disable root SSH and password SSH. Use a dedicated SSH key for `brvin`.
 - OCI Console/tenancy ownership remains a separate cloud identity; it is not another Linux account.
