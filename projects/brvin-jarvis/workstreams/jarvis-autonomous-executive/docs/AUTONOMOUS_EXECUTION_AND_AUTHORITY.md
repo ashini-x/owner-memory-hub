@@ -184,3 +184,15 @@ GitHub read/write policy:
 The target circuit states are HEALTHY, DEGRADED, OPEN and HALF_OPEN. Runtime implementation and regression tests are required before claiming that the daemon enforces these states. Documentation alone is not runtime acceptance.
 
 The December 15 VM evidence is recorded in the GitHub playbook and operating architecture: PR #32 merge 200ac9bc4bb3fc604b91e107b40388f499271abb; PR #34 merge 122ec292e15a7f0603872ca8807b379a8d467d5b. Owner Memory Phases 2–5 are complete; JARVIS application M0–M5 and M6 remain separate.
+
+
+## 12. GitHub write-success acceptance gate — 2026-12-16
+
+The GitHub write-success contract and disposable VM canary are defined in:
+- `docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md`, section 13 — mandatory write-success checkpoints, terminal states and recovery.
+- `docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md`, section 11 — two-PR publish-and-delete VM canary.
+
+JARVIS must not report a GitHub write as complete based only on a successful tool response. The terminal `SUCCEEDED` state requires exact branch readback, Git blob integrity, PR scope verification, exact-head workflow success, expected-head merge and independent post-merge `main` readback. A delete additionally requires proof that the file is absent and no active manifest references it.
+
+The documented canary is an acceptance requirement, not a completed test. It remains pending until the reusable runner is installed and one VM-originated invocation completes both PR merges and both post-merge checks. A ChatGPT-connected GitHub documentation PR is recorded as `chatgpt_github_connector`, never VM-originated evidence.
+
