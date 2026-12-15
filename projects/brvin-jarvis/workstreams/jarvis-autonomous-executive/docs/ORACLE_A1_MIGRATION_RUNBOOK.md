@@ -133,7 +133,7 @@ Do this before creating any resource.
 4. In Limits, Quotas and Usage, confirm the tenancy's A1 allowance and block-volume allowance.
 5. Check whether `VM.Standard.A1.Flex` is currently offered as **Always Free eligible** in that home region.
 6. Check whether the tenancy is allowed to provision 2 OCPUs and 12 GB RAM. If not, stop and record the exact reason.
-7. Do not upgrade, attach a payment method, purchase credits or create a paid substitute.
+7. Do not upgrade, purchase credits or create a paid substitute. If official account signup requires payment verification, use only a legitimate accepted verification method; do not share payment details in ChatGPT and do not treat verification as permission to upgrade or consume paid resources.
 
 **Gate 0:** proceed only when the user has a valid OCI Free Tier tenancy, home region is known, and the 2 OCPU / 12 GB A1 allocation is visibly Always Free eligible.
 
