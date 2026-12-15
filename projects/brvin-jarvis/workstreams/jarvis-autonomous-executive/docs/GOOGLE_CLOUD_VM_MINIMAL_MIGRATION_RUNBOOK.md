@@ -5,7 +5,7 @@
 **Platform:** Existing Google Cloud Compute Engine VM cline-dev-vm; no Oracle migration.  
 **Google Cloud project:** project-90db7be4-619f-4ed7-89b  
 **Zone:** us-central1-a  
-**Cloud Shell identity:** ashiniogogofficial@gmail.com (cloud identity, distinct from Linux accounts).  
+**Cloud Shell identity:** ashinigogoiofficial@gmail.com (cloud identity, distinct from Linux accounts).  
 **Target Linux administrator:** brvin, /home/brvin.
 
 > This is a staged runbook. A stage is complete only when its verification evidence exists. Do not delete accounts, homes, archives or active workspaces simply because a later stage is documented.
@@ -30,7 +30,7 @@ Keep JARVIS inside Google Cloud on the existing VM. Make Owner Memory Hub the ca
 ## 3. Current verified baseline — 2026-12-15
 
 ### Google Cloud access
-- Active Cloud Shell Google account: ashiniogogofficial@gmail.com.
+- Active Cloud Shell Google account: ashinigogoiofficial@gmail.com.
 - Project: project-90db7be4-619f-4ed7-89b.
 - Instance: cline-dev-vm, zone us-central1-a.
 - Cloud Shell executable ~/bin/brvin connects directly through IAP as brvin; it was successfully tested.
