@@ -1,5 +1,41 @@
 # JARVIS Autonomous Executive — Current State
 
+Last updated: 2026-12-15 (Asia/Kolkata)
+
+
+> **AUTHORITATIVE CURRENT OVERRIDE — 2026-12-15:** The Owner has explicitly directed that B.R.V.I.N. remain on Google Cloud. The Oracle A1 proposal later in this historical file is superseded and must not be executed. The existing Google Compute Engine VM cline-dev-vm remains the execution host. GitHub Owner Memory Hub is the authoritative curated documentation/memory source; the VM retains runtime, tools, credentials, active workspace, operational databases/process state and a small last-known-good memory cache. The designated human/automation Linux administrator is brvin. Legacy Linux accounts and sessions remain in transition until their work, keys, sudo paths and dependencies are safely retired. See memory/operating-architecture.md and docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md.
+
+## Current live transition evidence — 2026-12-15
+
+- Google Cloud project: project-90db7be4-619f-4ed7-89b; zone us-central1-a; instance cline-dev-vm.
+- Cloud Shell identity ashinigogoiofficial@gmail.com is separate from the Linux account with the same local-part and remains needed for Google Cloud administration.
+- Cloud Shell command ~/bin/brvin connects directly through IAP as Linux user brvin. Direct login reports UID/GID 1004, home /home/brvin, and sudo -n whoami returns root.
+- SSHD AllowUsers rule in /etc/ssh/sshd_config.d/00-local-access-hardening.conf was extended to include brvin while retaining thenewtongs and ashinigogoiofficial. Old access is not yet retired.
+- sudo remains available to four named Linux accounts at last audit: brvin, thenewtongs, ashinigogoiofficial and ubuntu. brvin is the intended sole designated human/automation admin, but this end state is not yet achieved. The ubuntu account has both sudo-group membership and an explicit cloud-init NOPASSWD rule. google-sudoers currently includes ashinigogoiofficial and brvin.
+- thenewtongs still owns active tmux session brvin-final-codex and Codex processes operating from /home/thenewtongs/brvin-tmp. Preserve and checkpoint before retiring the account or home.
+- brvin has existing active tmux sessions brvin-m0-m5 and brvin-m0-m5-closeout. Do not kill or duplicate them during migration.
+- Disk audit: 29 GB root filesystem, about 23 GB used. After removing only /home/thenewtongs/.npm/_cacache, free space increased from about 5.1 GB to about 5.5 GB; the old npm cache now occupies about 420 KB.
+- /home/brvin is about 1.5 GB; /home/thenewtongs about 2.9 GB; /home/ashinigogoiofficial about 32 KB; /home/ubuntu about 20 KB.
+- Two approximately 2.8 GB backups exist at /var/backups/brvin-migration-20261215T055959Z and /var/backups/brvin-migration-20261215T060239Z. Both contain 50,873 tar entries; only the SQLite logs_2.sqlite-shm and logs_2.sqlite-wal entries differ. The later archive's recorded SHA256 check passed. They are not yet proven interchangeable; do not delete either until WAL/SHM freshness and SQLite consistency are resolved.
+- The GitHub-first architecture and runbook are documented. The VM-side memory reader/writer has not yet been implemented or accepted. Previously documented VM GitHub write attempts returned HTTP 403; verify current identity and scope before relying on writeback.
+
+## Immediate next steps — Google Cloud GitHub-first migration
+
+1. Merge the GitHub documentation PR only after exact-head manifest validation and review.
+2. Perform a fresh read-only VM audit of /home/brvin/jarvis and /home/thenewtongs/brvin-tmp, source remotes, uncommitted changes, databases, credentials metadata, Codex processes and tmux sessions.
+3. Implement GitHub retrieval at a pinned commit SHA using the explicit manifest allowlist; prove no full repository clone is needed.
+4. Verify VM-side write permission separately and implement task closeout/current-state writeback without exposing secrets.
+5. Preserve and reconcile the old Codex session and workspace before changing ownership or deleting data.
+6. Inspect the two backup WAL/SHM differences and remove only a proven redundant archive.
+7. Clean unused Codex releases and workspace duplicates only after reference checks and backups.
+8. Retire unnecessary sudo/SSH access from legacy Linux accounts after Google metadata-managed keys and cloud-init dependencies are resolved.
+9. Lock/remove obsolete Linux accounts and homes only after no process, systemd job, scheduled task or application dependency remains.
+10. Record measured disk recovery, final admin/SSH state and acceptance evidence in GitHub.
+
+Detailed operating architecture: docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md  
+Detailed runbook: docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md  
+Session evidence: docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
+
 Last updated: 2026-12-07 (Asia/Kolkata)
 
 ## Overall
