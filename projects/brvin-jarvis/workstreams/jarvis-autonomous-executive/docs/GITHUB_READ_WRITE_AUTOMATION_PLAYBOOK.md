@@ -230,3 +230,36 @@ not a permanent expected tool count.
 Do not replace the existing MCP client or file parser with a separately
 implemented transport/decoder. A diagnostic parser must respect the
 dictionary return type of `list_tools()` and the MCP resource content block.
+
+## 12. VM-native end-to-end acceptance — PR #36 (2026-12-15)
+
+PR #36 is the first recorded VM-native execution of the complete documentation round-trip through the existing GatewayMCPClient, from fresh pinned reads through merge and post-merge readback.
+
+**Verified execution details**
+
+- VM user: brvin; hostname: cline-dev-vm; workspace: /home/brvin/jarvis.
+- GitHub identity from the VM MCP session: ashini-x.
+- The live tool registry returned 154 entries in this run. This is an observed count, not a required constant.
+- Source main: 566e107ba7c0bf0119982de9ba8173f21a6b138f.
+- Branch: brvin/vm-mcp-docs-20261215T180112Z-83ae5.
+- PR #36: https://github.com/ashini-x/owner-memory-hub/pull/36.
+- PR head: 19e5ebd12a84a84a855f6f7b7a511a6dedc41bb4.
+- The only changed files were GITHUB_MCP_GATEWAY.md (+26) and GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md (+36).
+- The VM read back each file after its update and verified exact content and Git blob SHA before creating the PR.
+- Workflow run 49609760877 completed successfully on the exact PR head; required check Validate owner-memory manifests passed.
+- The VM continuation marked the PR ready, verified the same head again, and merged using expectedHeadSha equal to the exact PR head.
+- GitHub independently confirmed merged=true at 2026-12-15T18:13:30Z.
+- Merge commit and post-merge main SHA: 7e003845c3c2755617e69b7fb09a44a77813e3fa.
+- Post-merge blob SHA: gateway 5b9619e29bf8ab2dda6fbffdcc7be7695bff8e94; playbook 4b6b7851a6e479280bc8684bb0db15f9e5e21d90.
+
+**Execution recovery lessons**
+
+- A script saved in /tmp must explicitly set PYTHONPATH=/home/brvin/jarvis or run as a module from the project. Merely changing the shell's current directory is not sufficient for a script located outside the project.
+- A long MCP session exhausted its request budget after creating PR #36. The write/readback/PR actions had succeeded. The operation was resumed in a fresh VM MCP session after independently reconciling branch, PR and exact-head workflow state. No writes were repeated.
+- The first resume parser incorrectly expected the get_check_runs response to contain a record with head_sha. The successful method was actions_list with method=list_workflow_runs, filtering by exact head_sha, status=completed and conclusion=success.
+- The normalized VM PR response omitted merge_commit_sha after a successful merge. GitHub's independent PR read confirmed the actual merge commit, which matched the new main ref.
+- Do not repeat these mistakes or recreate the client/parser.
+
+**One-command requirement**
+
+The reusable runner specification is now documented in docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md. The target command is a single invocation from Cloud Shell, but the executable has not yet been implemented, installed or tested on the VM. Do not claim that one-command automation is available until its separate implementation and acceptance gate passes.
