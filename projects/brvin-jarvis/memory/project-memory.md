@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Project Memory
 
-Last reviewed: 2026-12-08 (Asia/Kolkata)
+Last reviewed: 2026-12-15 (Asia/Kolkata)
 
 ## Product identity
 
@@ -15,14 +15,14 @@ These are competencies of one executive intelligence, not three independent chat
 
 ## Owner and operating relationship
 
-- Human Owner / administrator: `thenewtongs`.
-- Linux home: `/home/thenewtongs`.
-- VM: `cline-dev-vm`, Ubuntu 24.04.5 LTS, e2-micro class with approximately 953 MiB physical RAM, configured swap and zram.
-- Current M0–M5 application working directory: `/home/brvin/jarvis`.
-- Separate earlier working tree retained: `/home/thenewtongs/brvin-tmp`; do not assume it is the active campaign source.
-- M0–M5 campaign launcher: `/home/brvin/bin/start-m0-m5`; Codex CLI recorded as `0.174.0`.
-- tmux session names changed during bootstrap/campaign; inventory sessions and processes before attaching, starting or stopping anything.
-- The Owner gives outcomes and priorities; B.R.V.I.N. must reason, plan, execute authorized work, monitor, recover, verify and report. The Owner should not be required to relay prompts, run routine commands, watch terminal output or approve every ordinary sub-step.
+- Current designated human/automation Linux administrator: brvin, home /home/brvin, UID/GID 1004, unrestricted passwordless sudo verified on 2026-12-15.
+- Platform: the existing Google Cloud Compute Engine VM cline-dev-vm in project project-90db7be4-619f-4ed7-89b, zone us-central1-a. Remain on Google Cloud; no Oracle migration.
+- Cloud Shell / Google Cloud identity: ashinigogoiofficial@gmail.com. This cloud identity remains distinct from Linux login accounts and is retained for Google Cloud project administration.
+- Legacy Linux accounts thenewtongs, ashinigogoiofficial and ubuntu still exist in the current transition state. Their sudo and SSH access must be retired only after active work, metadata-managed keys and dependencies are verified.
+- The old thenewtongs Codex session brvin-final-codex was still active at the 2026-12-15 audit in /home/thenewtongs/brvin-tmp. Preserve and checkpoint it before account/home retirement.
+- Current JARVIS application workspace: /home/brvin/jarvis. Verify its live Git remote and working-tree state before assuming its source repository.
+- GitHub Owner Memory Hub is the durable documentation/memory source. The VM keeps runtime, tools, credentials, active workspace, task journal/database and a small verified memory snapshot.
+- Do not populate the VM with full historical docs, all handoffs or a full clone of Owner Memory Hub.
 
 ## Model policy
 
@@ -80,23 +80,6 @@ B.R.V.I.N.'s standing VM authority includes access to all VM-resident operationa
 The target design is a central VM-level Integration & Credential Registry for current and future MCP servers, APIs, provider keys and operational service credentials. Existing sources (including Codex auth/config, Cline provider/MCP settings, FreeModel process-environment source and other VM locations) must be imported. Future integrations are added through a manifest in `/etc/brvin/integrations.d/` plus referenced secrets under `/etc/brvin/credentials/<integration-id>/`; the Integration Manager automatically validates, connects, discovers tools and reloads the affected connector without routine Owner approval. The Owner need not copy secrets into prompts or approve connector use. An unlabelled API key alone is not enough to infer endpoint, schema, protocol or operations; known legacy locations are handled by importer adapters. Canonical specification: `workstreams/jarvis-autonomous-executive/docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`. Automatic registry/manager implementation and acceptance remain in M6; do not describe the manager as already deployed.
 
 
-## Oracle A1 migration target and sole Linux owner — accepted 2026-12-15
+## Superseded proposal — Oracle A1 (2026-12-15)
 
-The Owner has superseded the previous two-human-account target **for the new Oracle VM only**.
-
-- Target platform: OCI `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 LTS standard/full ARM64, default 50 GB boot volume, in the tenancy home region, subject to Always Free eligibility.
-- The sole human Linux login on Oracle is exactly `brvin`, home `/home/brvin`.
-- `brvin` is the only human sudo administrator and receives unrestricted passwordless sudo (`NOPASSWD: ALL`) using a normal non-zero UID.
-- Do not create `thenewtongs` or any second human Owner/service/admin Linux account on Oracle.
-- Oracle's Ubuntu platform image initially provides a bootstrap `ubuntu` login. After a new independent `brvin` SSH login and `sudo -n id -u = 0` pass, lock/non-login that bootstrap account, remove its sudo authority and restrict SSH to `AllowUsers brvin`. Keep a locked bootstrap account only if the image/cloud-init requires it; do not leave it as a human login/admin.
-- Disable root SSH and password SSH. Use a dedicated SSH key for `brvin`.
-- OCI Console/tenancy ownership remains a separate cloud identity; it is not another Linux account.
-- Existing Google VM remains unchanged during the migration and is the rollback. Do not rename/delete accounts or interrupt its current jobs during Oracle provisioning.
-- A clean ARM64 runtime must be installed. Do not copy x86 binaries, `node_modules`, Python virtual environments or compiled native artifacts.
-
-The accepted execution procedure and continuation prompt are:
-- `workstreams/jarvis-autonomous-executive/docs/ORACLE_A1_MIGRATION_RUNBOOK.md`
-- `workstreams/jarvis-autonomous-executive/docs/ORACLE_A1_MIGRATION_CHATGPT_HANDOFF.md`
-- `workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-15_ORACLE_A1_MIGRATION.md`
-
-**Status:** architecture and identity decision accepted; OCI account/home-region/A1 capacity unverified; no Oracle VM, VCN, file transfer or cutover has occurred. Oracle Always Free limits and cost eligibility must be checked in the live Console before any resource is created. This 2026-12-15 decision is Oracle-target-specific and supersedes the earlier dual Linux-account plan for Oracle only; historical Google identity documentation remains factual for the old VM.
+An Oracle A1 migration proposal was temporarily recorded on 2026-12-15. The Owner subsequently and explicitly corrected the platform direction: remain entirely within Google Cloud on the existing cline-dev-vm. The Oracle proposal is not an active decision or execution plan. No OCI VM, VCN, transfer or cutover is authorized. The Oracle runbook, handoff and session update are retained as historical records with a superseded notice.
