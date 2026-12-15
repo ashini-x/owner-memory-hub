@@ -342,3 +342,26 @@ Runbook, new-chat handoff and session evidence are in:
 - `workstreams/jarvis-autonomous-executive/docs/ORACLE_A1_MIGRATION_RUNBOOK.md`
 - `workstreams/jarvis-autonomous-executive/docs/ORACLE_A1_MIGRATION_CHATGPT_HANDOFF.md`
 - `workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-15_ORACLE_A1_MIGRATION.md`
+
+
+## Google Cloud GitHub-first architecture — Owner direction and live audit (2026-12-15)
+
+**Current platform decision:** The Owner explicitly directs B.R.V.I.N. to remain entirely within Google Cloud. The existing Compute Engine VM cline-dev-vm remains the execution host. The Oracle A1 proposal recorded earlier on 2026-12-15 is superseded; no OCI provisioning, transfer or cutover is authorized.
+
+**Architecture decision:** GitHub ashini-x/owner-memory-hub is the canonical curated documentation/memory source. JARVIS will load allowlisted files at one pinned commit SHA. The VM remains the execution environment and retains runtime, tools, credentials, active workspace, databases/task journal, process state and a small last-known-good memory cache. A full Owner Memory Hub clone is not required.
+
+**Live transition evidence supplied by the Owner:**
+- Cloud Shell account ashiniogogofficial@gmail.com, project project-90db7be4-619f-4ed7-89b, VM cline-dev-vm, zone us-central1-a.
+- The Cloud Shell command brvin directly connects through IAP as Linux user brvin; UID/GID 1004, home /home/brvin, passwordless sudo verified.
+- Legacy Linux accounts thenewtongs, ashinigogoiofficial and ubuntu still have sudo paths at the audit. Target sole designated human/automation Linux admin brvin is therefore not yet complete.
+- An active thenewtongs Codex/tmux session brvin-final-codex is still operating in /home/thenewtongs/brvin-tmp. Preserve before retirement.
+- brvin's own Codex sessions brvin-m0-m5 and brvin-m0-m5-closeout remain present.
+- Root disk was 29 GB total with 5.1 GB free; removing only the old npm download cache increased free space to about 5.5 GB.
+- Two roughly 2.8 GB backups differ only in SQLite logs_2.sqlite-shm and logs_2.sqlite-wal entries; they are not declared redundant. Later archive checksum verification passed.
+- The VM-side GitHub memory reader/writer has not yet been implemented or accepted. VM-side write permission must be tested independently; historical PAT writes returned HTTP 403.
+
+**Next sequence:** finish documentation PR and validation; build/test pinned-SHA manifest reader; verify writeback; preserve and reconcile old Codex workspace; resolve archive WAL/SHM difference; clean unused binaries/duplicates; retire old sudo and SSH paths; only then remove old home and measure reclaimed disk space.
+
+Architecture: workstreams/jarvis-autonomous-executive/docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md  
+Runbook: workstreams/jarvis-autonomous-executive/docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md  
+Session evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
