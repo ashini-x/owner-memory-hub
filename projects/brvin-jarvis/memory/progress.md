@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Project Progress
 
-Last updated: 2026-12-07 (Asia/Kolkata)
+Last updated: 2026-12-15 (Asia/Kolkata)
 
 ## Current overall status
 
@@ -351,7 +351,7 @@ Runbook, new-chat handoff and session evidence are in:
 **Architecture decision:** GitHub ashini-x/owner-memory-hub is the canonical curated documentation/memory source. JARVIS will load allowlisted files at one pinned commit SHA. The VM remains the execution environment and retains runtime, tools, credentials, active workspace, databases/task journal, process state and a small last-known-good memory cache. A full Owner Memory Hub clone is not required.
 
 **Live transition evidence supplied by the Owner:**
-- Cloud Shell account ashiniogogofficial@gmail.com, project project-90db7be4-619f-4ed7-89b, VM cline-dev-vm, zone us-central1-a.
+- Cloud Shell account ashinigogoiofficial@gmail.com, project project-90db7be4-619f-4ed7-89b, VM cline-dev-vm, zone us-central1-a.
 - The Cloud Shell command brvin directly connects through IAP as Linux user brvin; UID/GID 1004, home /home/brvin, passwordless sudo verified.
 - Legacy Linux accounts thenewtongs, ashinigogoiofficial and ubuntu still have sudo paths at the audit. Target sole designated human/automation Linux admin brvin is therefore not yet complete.
 - An active thenewtongs Codex/tmux session brvin-final-codex is still operating in /home/thenewtongs/brvin-tmp. Preserve before retirement.
