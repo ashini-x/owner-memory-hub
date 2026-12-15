@@ -141,7 +141,7 @@ The application branch and SHA above are local application state; the applicatio
 
 ## New accepted Oracle A1 migration target — 2026-12-15
 
-The Owner has accepted an Oracle Cloud Ampere A1 migration plan. For the **new Oracle VM only**, the sole human Linux login and sole human sudo administrator is `brvin` (`/home/brvin`, non-zero UID, `NOPASSWD: ALL`). Do not create `thennewtongs` or another human admin account on Oracle. The Ubuntu image's initial `ubuntu` account is a temporary bootstrap identity; disable its sudo and SSH access only after independently verifying a new `brvin` SSH session and passwordless sudo. Disable root SSH and password SSH. OCI Console tenancy identity is separate from the Linux account.
+The Owner has accepted an Oracle Cloud Ampere A1 migration plan. For the **new Oracle VM only**, the sole human Linux login and sole human sudo administrator is `brvin` (`/home/brvin`, non-zero UID, `NOPASSWD: ALL`). Do not create `thenewtongs` or another human admin account on Oracle. The Ubuntu image's initial `ubuntu` account is a temporary bootstrap identity; disable its sudo and SSH access only after independently verifying a new `brvin` SSH session and passwordless sudo. Disable root SSH and password SSH. OCI Console tenancy identity is separate from the Linux account.
 
 Target: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 standard/full ARM64, default 50 GB boot volume, home region, all resources visibly Always Free eligible. Strict ₹0/month gate remains. No paid upgrade, no extra paid resources. Existing Google VM is preserved unchanged as rollback.
 
