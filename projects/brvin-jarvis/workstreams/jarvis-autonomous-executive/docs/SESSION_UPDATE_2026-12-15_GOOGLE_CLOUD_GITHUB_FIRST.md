@@ -38,7 +38,7 @@ ChatGPT's GitHub connector is separate from VM-side authentication. The VM's pre
 ## 4. Live Google VM audit evidence
 
 ### Access and identity
-- Cloud Shell active account: ashiniogogofficial@gmail.com.
+- Cloud Shell active account: ashinigogoiofficial@gmail.com.
 - Project: project-90db7be4-619f-4ed7-89b.
 - Zone: us-central1-a; VM: cline-dev-vm.
 - Cloud Shell command brvin was created and successfully connected through IAP directly as brvin.
