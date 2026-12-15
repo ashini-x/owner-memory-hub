@@ -365,3 +365,14 @@ Runbook, new-chat handoff and session evidence are in:
 Architecture: workstreams/jarvis-autonomous-executive/docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md  
 Runbook: workstreams/jarvis-autonomous-executive/docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md  
 Session evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
+
+<!-- BRVIN-CLOSEOUT-SHA256:a245c27615dafd077aa67f4e8a7eda86d3bdf4daf9e3e285227653052d660339 -->
+## BRVIN Owner Memory Phase 2–5 campaign closeout
+
+- Verified run date: 2026-12-15T12:59:42Z.
+- Live GitHub read refresh: passed; pinned main snapshot b7bd9baca615a90eea754f7cf8b560c674bd7d0f validated (11 Git objects and 8 active documents).
+- Runtime memory mode: remote-by-default with verified cache fallback; last accepted cache freshness was stale=false.
+- Regression: full suite passed after MCP transport and error-diagnostic corrections.
+- Writeback: GitHub MCP CallToolResult error text is now preserved with credential redaction; fixed path/branch allowlist retained.
+- Scope: approved progress.md closeout on a new branch and draft PR only; no default-branch write or merge.
+- Database, production services, AI inference and vision: untouched / not started / not invoked.
