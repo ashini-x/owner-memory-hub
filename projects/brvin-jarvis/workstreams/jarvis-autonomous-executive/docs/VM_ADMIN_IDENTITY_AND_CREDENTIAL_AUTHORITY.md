@@ -165,3 +165,17 @@ B.R.V.I.N. must not require the Owner to manually transfer every new API key or 
 - An unlabelled key by itself does not reveal its API endpoint, request schema or MCP transport/server. A complete integration manifest is therefore required. Known legacy config formats are imported automatically; arbitrary files elsewhere are not guessed as runnable integrations.
 
 This is part of B.R.V.I.N.'s standing VM-wide authority, not an optional feature or a recurring Owner approval step.
+
+
+## Oracle-target override — sole `brvin` Linux owner/admin (2026-12-15)
+
+This specification documents the historical Google VM's two-account model. The Owner has subsequently accepted a different target for the new Oracle VM:
+
+- `brvin` is the sole human Linux login and sole human sudo administrator on Oracle.
+- Home: `/home/brvin`; non-zero UID; unrestricted passwordless sudo `NOPASSWD: ALL`.
+- Do not create `thennewtongs` or any second human Owner/service/admin Linux account on Oracle.
+- The Ubuntu image's default `ubuntu` account is only a bootstrap identity and must lose sudo and SSH access after the independent `brvin` login/sudo test succeeds.
+- Root SSH and password SSH are disabled.
+- OCI tenancy identity remains separate from Linux VM identity.
+
+This override does **not** authorize changes to the old Google VM. Keep its historic accounts, files and live sessions unchanged until Oracle passes migration acceptance. The current migration procedure is `ORACLE_A1_MIGRATION_RUNBOOK.md`; the new-chat prompt is `ORACLE_A1_MIGRATION_CHATGPT_HANDOFF.md`.
