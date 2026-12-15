@@ -13,7 +13,8 @@
       "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md",
       "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_MCP_GATEWAY.md",
       "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md",
-      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md"
+      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md",
+      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md"
     ]
   },
   "features": []
