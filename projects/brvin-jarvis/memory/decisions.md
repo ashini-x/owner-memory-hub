@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Accepted Owner Decisions
 
-Last updated: 2026-12-07 (Asia/Kolkata)
+Last updated: 2026-12-15 (Asia/Kolkata)
 
 This file records explicit Owner decisions. Recommendations and unverified technical assumptions belong in roadmap/design documents, not here.
 
@@ -72,3 +72,17 @@ This file records explicit Owner decisions. Recommendations and unverified techn
 36. No additional paid infrastructure or usage is authorized. Do not upgrade to Pay As You Go or create a resource without an Always Free eligible label. Stop on any non-zero estimate or uncertain cost. A1 capacity and idle-reclamation risk must be explicitly recorded.
 
 This dated decision supersedes decisions 20–25 only for the new Oracle VM; those earlier entries remain the historical identity model of the Google VM.
+
+
+## Current platform and memory architecture decisions — 2026-12-15
+
+37. The Owner explicitly directs B.R.V.I.N. to remain entirely within Google Cloud. The existing Compute Engine VM cline-dev-vm remains the execution host. The Oracle A1 proposal recorded earlier on 2026-12-15 is superseded; do not provision OCI resources or migrate/cut over to Oracle.
+38. The designated human/automation Linux administrator on the existing Google VM is exactly brvin with home /home/brvin. Retire unnecessary legacy Linux sudo/SSH access only after preserving active Codex work, verifying Google-managed metadata/keys and testing the brvin route. Required system/root identities remain; the Google Cloud account identity is separate from Linux accounts.
+39. Adopt GitHub-First, Google-Cloud-Resident, VM-Minimal architecture. ashini-x/owner-memory-hub is the curated long-term documentation and decision source; Google Cloud remains the execution platform; JARVIS retrieves, executes, verifies and records.
+40. At each task start, JARVIS must retrieve the explicit active-memory allowlist and required references from one pinned Owner Memory Hub commit. Do not clone or recursively download the full documentation repository. Record the pinned SHA in the task context/closeout.
+41. At task completion, JARVIS must verify outcomes and publish a durable closeout/current-state update through a separately verified, least-privilege GitHub write path. A latest handoff is a pointer/summary, not the sole evidence record. Never convert unverified work into a completed claim.
+42. Keep runtime binaries, active source, operational databases/task journal, credentials, process state and a small last-known-good documentation cache on the VM. Do not store secrets, live SQLite files or large backups in Owner Memory Hub.
+43. VM-side GitHub authentication is separate from ChatGPT's connected GitHub identity. Verify read and write scopes independently; never assume one grants the other.
+44. No new paid infrastructure, new VM, paid GitHub feature, paid storage or additional paid inference is authorized by this architecture. Verify actual cost/eligibility; do not claim ₹0/month without evidence.
+
+The earlier decisions 31–36 describing Oracle A1 are superseded for active execution by decision 37. They remain historical decision records only. The current Google Cloud runbook is docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md.

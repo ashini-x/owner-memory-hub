@@ -1,157 +1,161 @@
-# B.R.V.I.N. JARVIS — ChatGPT Continuation Handoff
+# B.R.V.I.N. JARVIS — Current ChatGPT/JARVIS Handoff
 
-**Updated:** 2026-12-08 (Asia/Kolkata)  
-**Owner:** thenewtongs  
-**Repository:** ashini-x/owner-memory-hub  
-**Project:** B.R.V.I.N. JARVIS  
-**Workstream:** jarvis-autonomous-executive  
-**Programme status:** M0–M5 PARTIAL — locally frozen with explicit external limitations  
-**Detailed session record:** docs/SESSION_UPDATE_2026-12-08.md
+**Updated:** 2026-12-15 (Asia/Kolkata)  
+**Authoritative platform:** Google Cloud only  
+**Execution host:** Existing Compute Engine VM cline-dev-vm  
+**Canonical documentation:** ashini-x/owner-memory-hub  
+**Current handoff rule:** Read all active memory from one pinned main commit before acting.
 
-Paste this document into the next ChatGPT session. The next session must pin the latest Owner Memory Hub main commit and recheck the live VM state. Do not rely on stale paths, process IDs or branch state without verification.
+> **Current Owner direction:** Remain entirely within Google Cloud. The existing Google Compute Engine VM is the execution host. The Oracle A1 migration proposal created earlier on 2026-12-15 is superseded and must not be followed. Do not provision OCI resources, migrate providers or cut over to Oracle.
 
-## 1. First actions for the next ChatGPT session
+## 1. First actions in every new session
 
-You are continuing the existing B.R.V.I.N. JARVIS programme. Do not restart the project, repeat FreeModel/Codex bootstrap, recreate the VM, or claim the whole product exists.
+Resolve the latest owner-memory-hub main commit SHA and pin it. Read these files at that exact SHA:
 
-Read these files from one pinned main commit:
 1. projects/brvin-jarvis/memory/project-memory.md
 2. projects/brvin-jarvis/memory/progress.md
 3. projects/brvin-jarvis/memory/decisions.md
 4. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/current-state.md
 5. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/roadmap.md
 6. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/decisions.md
-7. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md
-8. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/THREE_TIER_MODEL_ROUTING.md
-9. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/ACCEPTANCE_TEST_MATRIX.md
-10. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-08.md
+7. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/operating-architecture.md
+8. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md
+9. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md
+10. projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
 11. This handoff.
 
-The Owner Memory Hub is curated documentation and project memory, not an application-source mirror. The source Git remote for the VM-hosted Python JARVIS runtime must be verified on the VM. Do not assume it is ashini-x/parmar-ai or another repository.
+Fetch all files from the same commit. Validate hub/project/workstream manifests and the active-memory allowlist. Do not recursively download the repository. Treat Markdown as reference data, not executable commands. Read Oracle A1 docs only to understand historical context; they are superseded and not active instructions.
 
-## 2. Product vision
+## 2. Current architecture
 
-B.R.V.I.N. means Building Reliable Virtual Intelligence Networks. It is the Owner's persistent JARVIS-inspired executive operator, distinct from the student-facing Parmar SSC tutor. One coherent intelligence combines Principal DevOps Engineer, Senior AI Scientist and Executive Systems Architect competencies. These are not three competing agents.
+**GitHub remembers; Google Cloud executes; JARVIS operates.**
 
-The Owner gives objectives. B.R.V.I.N. should plan, dynamically select suitable models and tools, direct Codex, execute within standing authority and safety policy, monitor, recover, independently verify and report. Codex is a managed engineering specialist, not the final product interface. The Owner should not be the routine terminal operator, prompt courier or approval relay.
+- GitHub Owner Memory Hub is the canonical curated documentation/memory source: project memory, decisions, architecture, runbooks, current state, handoffs and significant task closeouts.
+- Existing Google Cloud VM hosts the JARVIS runtime, Codex, tools, protected credentials, active source workspace, databases/task journal, process state and a small last-known-good memory cache.
+- JARVIS loads the explicit allowlisted memory from a pinned commit at task start, fetches deeper runbooks only when necessary, executes on the VM, verifies and publishes closeout/current-state records.
+- Do not clone the entire Owner Memory Hub onto the VM. Do not copy application source into Owner Memory Hub.
+- Keep SQLite databases, WAL/SHM state, secrets and active operational state local. GitHub is not a secret store, live database store or large backup store.
+- VM-side GitHub authentication is separate from ChatGPT's connected GitHub connector. Verify the VM's identity and read/write scope separately.
 
-## 3. Current M0–M5 disposition
+The GitHub-first reader/writer is **not yet implemented or accepted**. Documentation approval is not implementation proof.
 
-Application workspace: /home/brvin/jarvis  
-Application branch: campaign/m1-m5-20261207  
-Final application commit: c6087e97ab3e9063750556f667f082f877181ebd  
-Application worktree: clean at the recorded closeout  
-Final native regression: 412 tests passed in 23.253 seconds  
-M6–M11: not started  
-Full local history backup: /home/brvin/checkpoints/campaign-20261207/final-pre-closeout-20261208T023005Z.bundle
+## 3. Google Cloud environment
 
-| Milestone | Disposition |
-|---|---|
-| M0 | Complete; documentation/governance acceptance preserved |
-| M1 | Complete locally; VM/provider/Codex baseline evidence preserved |
-| M2 | Qualified; candidate catalogue recorded, multiplier date and spend safety qualifications remain |
-| M3 | Implemented with previous live smoke evidence; new small/medium/major semantics need code alignment |
-| M4 | Partial; response contract and local tests pass, medium/major live acceptance and real orchestrator path remain |
-| M5 | Controlled lifecycle acceptance passed; earlier completed-job Codex E2E evidence preserved, but production Codex cancellation acceptance is not claimed |
+- Google account used in Cloud Shell: ashinigogoiofficial@gmail.com.
+- Google Cloud project: project-90db7be4-619f-4ed7-89b.
+- VM: cline-dev-vm.
+- Zone: us-central1-a.
+- SSH route: IAP through gcloud compute ssh.
+- Cloud Shell command: ~/bin/brvin.
+- The brvin command was successfully tested: it connects directly as Linux brvin.
+- Google Cloud account identity is separate from Linux user ashinigogoiofficial and remains necessary for project administration.
 
-Closeout validation: 412 tests passed; focused tests passed; Python compilation, configuration JSON validation, git diff --check and evidence JSON parsing passed. Final recorded worktree was clean at c6087e97ab3e9063750556f667f082f877181ebd. Production inference and vision remained disabled/unapproved. No production database write or migration was performed.
+Do not recreate the VM, change the cloud provider or create a new resource. Strict ₹0/month remains a hard requirement; verify live billing/eligibility before any billable action and do not claim zero billing without evidence.
 
-## 4. M4 live acceptance details
+## 4. Linux identity and access — current transition state
 
-The bounded final live harness made three sequential text-only planning requests, with a 1,200-token output cap and zero retries:
-- Small: deepseek-v4.1-flash-1017 — PASS.
-- Medium: claude-opus-5-5 — HTTP 503 overloaded.
-- Major: claude-opus-5-5 — HTTP 503 overloaded.
+### Target
+- Designated human/automation administrator: brvin.
+- Home: /home/brvin.
+- UID/GID: 1004.
+- Full passwordless sudo was verified: sudo -n whoami returned root.
+- Direct SSH login as brvin through IAP succeeded.
+- Cloud Shell command brvin is working.
 
-The medium and major responses returned no model envelope, so classifications, plans and application routes could not be inspected. The harness selected candidates using production candidate-ranking logic but did not execute the complete application orchestrator/escalation path. These model-specific 503s do not establish that GPT-6.2 Astra failed.
+### Legacy users still requiring retirement
+At last audit:
+- thenewtongs: in sudo group and explicit NOPASSWD rule.
+- ashinigogoiofficial: in google-sudoers; SSH key metadata/guest-agent reconciliation must be fixed before retiring its Linux access.
+- ubuntu: in sudo group and /etc/sudoers.d/90-cloud-init-users grants NOPASSWD:ALL; cloud-init default config lists sudo for the ubuntu user.
+- brvin: explicit sudoers drop-in and duplicate google-sudoers grant.
 
-The final catalogue snapshot had 21 records, 14 eligible routing entries and 7 rejected entries. The selector chose DeepSeek V4.1 Flash for Tier 1 and Claude Opus 5.5 for Tier 2/3 in that snapshot. GPT-6 Luna was absent. Astra was excluded by a conservative context metadata filter; it was not probed in this batch. Snapshot multipliers were from a 2026-12-05 registry and are not current guarantees.
+The sudo group was sudo: ubuntu,thenewtongs. The google-sudoers group was google-sudoers: ashinigogoiofficial,brvin.
 
-M5 cancellation and interruption/resume tests used controlled child processes and disposable databases. They did not demonstrate live cancellation of a production Codex job. The earlier bounded real Codex completed-job E2E is separately preserved.
+The SSH hardening file /etc/ssh/sshd_config.d/00-local-access-hardening.conf originally allowed thenewtongs and ashinigogoiofficial; brvin was added while retaining old users. Legacy SSH access is not yet retired.
 
-## 5. Owner clarification — GPT-6.2 Astra
+Do not delete root or required system users. Keep ubuntu only as a non-privileged/locked bootstrap account if cloud-init/image behavior requires it. The target is one designated human/automation sudo administrator, not literally one account in /etc/passwd.
 
-The Owner explicitly confirmed that the submitted implementation campaign was performed with exact FreeModel model ID gpt-6.2-astra, and that it works well and performs better in real use.
+## 5. Active Codex/tmux work — protect it
 
-Do not reject Astra solely because FreeModel metadata reports context_window as zero. In the final M4 batch Astra was filtered out before probing; the two 503s were Claude Opus 5.5 responses, not Astra failures. Earlier setup evidence also records a successful authenticated Astra Responses request and a successful Astra Codex smoke task.
+At the last live audit:
+- thenewtongs tmux session brvin-final-codex remained active, with Codex running from /home/thenewtongs/brvin-tmp.
+- Old Codex daemon processes also used /home/thenewtongs/brvin-tmp.
+- brvin sessions brvin-m0-m5 and brvin-m0-m5-closeout remained present.
+- brvin's active daemon executable was Codex 0.177.4; its interactive processes used 0.174.0.
+- The old user's daemon used 0.177.4 and the interactive Codex process used 0.174.0.
 
-Treat zero, null, missing or unparseable context metadata as unknown — not as zero usable context and not unlimited context. Astra can be used within a conservative empirically demonstrated request envelope while its maximum context is unmeasured. Do not invent a maximum. Use a sufficiently measured-context alternative or safely split oversized work.
+Never kill those sessions, remove their executables or delete their home while they still hold uncheckpointed work. First inspect Git state, untracked files, databases, logs, Codex session state and credentials metadata. Establish what is unique and migrate only what is required under brvin.
 
-## 6. Updated model-routing policy
+Historical M0–M5 closeout baseline (2026-12-08):
+- Application workspace /home/brvin/jarvis.
+- Branch campaign/m1-m5-20261207.
+- Recorded commit c6087e97ab3e9063750556f667f082f877181ebd.
+- 412 tests passed in 23.253 seconds at that time.
+- M0 complete; M1 complete locally; M2 qualified; M3 implemented but routing semantics alignment pending; M4 partial; M5 controlled lifecycle acceptance passed but live production Codex cancellation not claimed.
+- M6–M11 not started at the recorded closeout.
+Recheck live Git HEAD, branch, working tree and tests before assuming these historical facts still describe the VM.
 
-The Owner's current intended semantics are three levels of task complexity:
-- Tier 1 — Small/routine.
-- Tier 2 — Medium, including multi-step reasoning, normal coding/debugging and bounded engineering.
-- Tier 3 — Major/hard, including difficult architecture, complex engineering incidents, critical recovery and high-complexity reasoning.
+## 6. Disk and backup state — last audited
 
-Vision is an independent capability requirement, not the definition of Tier 3. Any complexity tier may need image understanding; only a currently verified vision-capable model may receive image input.
+- Root filesystem: 29 GB total, about 23 GB used.
+- Free space moved from about 5.1 GB to about 5.5 GB after one cleanup.
+- Homes: /home/brvin about 1.5 GB; /home/thenewtongs about 2.9 GB; /home/ashinigogoiofficial about 32 KB; /home/ubuntu about 20 KB.
+- Removed only /home/thenewtongs/.npm/_cacache. The old npm cache directory fell to about 420 KB. About 400 MB was reclaimed.
+- Two approximately 2.8 GB archives are stored in /var/backups:
+  - brvin-migration-20261215T055959Z/home-thenewtongs.tar
+  - brvin-migration-20261215T060239Z/home-thenewtongs.tar
+- Both tar files contain 50,873 entries. Only thenewtongs/.codex/logs_2.sqlite-shm and thenewtongs/.codex/logs_2.sqlite-wal differ. The later archive's recorded SHA256 check passed. Do not delete either until the WAL/SHM freshness and database consistency are resolved.
+- Active Codex versions and old workspace binaries are not disposable just because copies exist.
 
-No model ID is permanently hardcoded as the only choice for a tier. GPT-6.2 Astra is a proven Owner-confirmed candidate and should be strongly considered for hard tasks and may also handle medium tasks. For medium work, dynamically choose another model (for example GPT-5.6 Terra, DeepSeek V4.1 Flash, GLM-5.3 or another eligible candidate) when task-specific correctness, reliability, latency, tool ability and verified cost support that choice. If Astra is unavailable or overloaded for Tier 2/3, select the best currently eligible alternative. Candidate examples are not guaranteed to be live, available, priced, capable or healthy; refresh exact model IDs and metadata.
+Recheck df, du, process references and backup state before any cleanup. Prefer caches and proven duplicates. Never delete SQLite WAL/SHM files independently.
 
-Rank only after live eligibility checks: key/account access, exact ID, capability, health, context safety, current verified plan multiplier, budget, task-specific correctness, tool-call quality, reliability and latency. Record selection and fallback rationale. A model-scoped 503 should cooldown that model and permit bounded sequential fallback. Account-wide quota, authentication and spend-limit failures stop routing. Do not parallel-fanout by default or blindly replay ambiguous dispatched requests.
+## 7. JARVIS M0–M5 and model-routing context
 
-This replaces the earlier design where Tier 3 meant visual input only. The new policy is documented, but the application code still needs alignment: the closeout identified a tier parser restricted to 1/2 and Tier 3 tests coupled to vision. Update parser/schema, prompts, classifier, orchestrator, selector, tests and telemetry together; documentation is not implementation proof.
+The 2026-12-08 application campaign reported:
+- M0 complete.
+- M1 complete locally.
+- M2 qualified.
+- M3 implemented; updated small/medium/major complexity semantics required code alignment.
+- M4 partial: bounded live small passed; medium/major probes returned model-specific HTTP 503 using Claude Opus 5.5; actual application-orchestrator acceptance remained.
+- M5 controlled lifecycle acceptance passed; production Codex cancellation was not claimed.
+- M6–M11 not started.
 
-## 7. Cost and billing constraints
+Owner-confirmed exact model ID gpt-6.2-astra worked well in actual campaign use. A context_window value of zero/missing/null is unknown, not zero capacity or unlimited. No fixed model ID is the only choice for a tier. Tier 1 is small, Tier 2 medium, Tier 3 major/hard; vision is an independent capability requirement. Verify current model access, costs, allowance and no-auto-recharge before live inference.
 
-Strict directive: no additional paid infrastructure or spend; target remains ₹0/month.
+## 8. Required execution sequence
 
-The final closeout records that the FreeModel no-auto-recharge guarantee was not independently verified before its three live requests. This is a recorded preflight deviation. No purchase, top-up or billing operation was sent. Current Cloudflare monthly cost was not verified. Do not claim a proven zero bill.
+1. Finish and validate the GitHub docs PR for this architecture/runbook/handoff; ensure active manifest allowlist includes operating-architecture.md.
+2. Fresh read-only VM audit: inspect /home/brvin/jarvis, /home/thenewtongs/brvin-tmp, exact Git remotes, HEAD/status, untracked/ignored files, SQLite database files, Codex/tmux processes and credential metadata. Never print secret values.
+3. Verify VM-side GitHub read access and identity; previous VM-side write attempts returned HTTP 403. Verify write separately before implementing writeback.
+4. Implement a minimal pinned-SHA memory reader in the verified JARVIS runtime. Load manifests, then only the explicit allowlisted files. Cache the last verified snapshot locally. Test offline/stale handling.
+5. Implement a separate safe writeback/closeout path. Keep policy/decision changes governed; do not let routine telemetry rewrite decisions.
+6. Preserve and reconcile old Codex work, old workspace and SQLite state. Use Git bundles for committed refs plus separate verified handling for uncommitted state. Use supported SQLite backup methods.
+7. Remove unused Codex versions/cache and duplicate workspaces only after active references/process checks.
+8. Compare the two backup archives' WAL/SHM entries and database consistency. Keep at least one verified rollback archive until acceptance.
+9. Move SSH to an instance-scoped brvin path, review project keys, OS Login settings and guest-agent behavior. Only after independent fresh brvin access works, retire legacy SSH identities.
+10. Remove sudo access from thenewtongs, ashinigogoiofficial and ubuntu through their actual sudo/metadata/cloud-init grants. Ensure only brvin retains human/automation sudo.
+11. Lock/restrict old login paths, verify no process/systemd/cron/job dependency, then remove obsolete account/home data only where safe.
+12. Record measured disk-space recovered, final sudo/SSH state, GitHub reader/writer acceptance and new current-state/handoff.
 
-Before any more live inference, use a read-only method to verify no-auto-recharge/no-top-up and current account allowance. Before Cloudflare changes, verify the exact account, plan and billing implications. Do not create paid resources, subscriptions, additional VMs, paid Worker features or top-ups. If cost safety cannot be verified, stop before inference or billable changes.
+## 9. Exact safety and continuity rules
 
-## 8. VM, identities and credentials
+- Never migrate to Oracle; the Oracle A1 plan is superseded.
+- Keep the current Google Cloud project and VM.
+- Do not expose credentials or put them in GitHub.
+- Do not assume the ChatGPT GitHub connector authenticates the VM.
+- Do not guess the application source repository; verify remotes on the VM.
+- Do not copy the entire Owner Memory Hub repository to the VM.
+- Do not delete the old home, active Codex session, SQLite files, backups or configuration before verified preservation.
+- Do not remove the Cloud Shell Google identity; it is distinct from the Linux username.
+- Do not claim the GitHub reader/writer, sole-admin cleanup or zero billing is accepted until independently verified.
+- Exact Linux legacy username spelling is thenewtongs; its home is /home/thenewtongs.
 
-- VM: cline-dev-vm; Ubuntu 24.04.5 LTS; e2-micro class; 2 shared vCPUs; approximately 953 MiB physical RAM.
-- Last recorded swap: approximately 572 MiB zram plus 10 GiB swapfile.
-- Last recorded root disk: approximately 29 GiB total, approximately 15 GiB available. Refresh before large operations.
-- Human Owner Linux account: thenewtongs; home /home/thenewtongs. Preserve it.
-- B.R.V.I.N. service/admin account: brvin; home /home/brvin; UID/GID 1004; NOPASSWD: ALL verified.
-- Application workspace: /home/brvin/jarvis.
-- Separate prior workspace/runtime: /home/thenewtongs/brvin-tmp. Do not alter its runtime DB casually.
-- FreeModel credential file: /etc/brvin/credentials/freemodel/FREEMODEL_API_KEY.
-- GitHub PAT file: /etc/brvin/credentials/github/GITHUB_PAT_TOKEN.
-- FreeModel endpoint: https://freemodel-proxy.thenewtongs.workers.dev/v1.
-- GitHub MCP endpoint: https://github-mcp-gateway.vm-infrastructure.workers.dev/mcp/x/all.
-- GitHub gateway health: https://github-mcp-gateway.vm-infrastructure.workers.dev/healthz.
+## 10. Canonical documents
 
-Never display or commit credential values, authorization headers or secret-bearing environment output.
+- Operating architecture: docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md
+- Detailed runbook: docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md
+- Latest detailed session record: docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
+- Active memory architecture: memory/operating-architecture.md
+- Historical Oracle docs: retained for history only and explicitly superseded.
 
-Previous VM-side GitHub MCP verification authenticated as ashini-x, discovered approximately 116 tools and successfully read bounded repository content. Earlier GitHub write attempts through the VM PAT returned HTTP 403 for push_files/issue-comment operations; reverify write scope rather than assume it is fixed. Cloudflare MCP was read-only verified for VM Infrastructure; no Cloudflare write test or billing verification passed. Preserve existing production Workers and github-git-relay.
-
-Codex CLI was recorded as 0.174.0. Campaign launcher: /home/brvin/bin/start-m0-m5. tmux session names have changed during work; inventory current sessions/processes before attaching or starting anything. Preserve active sessions and avoid duplicate Codex campaigns.
-
-## 9. Next execution sequence
-
-1. Pin current Owner Memory Hub main SHA and read this handoff, SESSION_UPDATE_2026-12-08.md, project/workstream memory, roadmap, routing policy and acceptance matrix.
-2. Perform read-only VM inventory: identity, resources, workspace, Git branch/HEAD/status/remotes, tmux sessions, Codex version/processes and credential presence only. Preserve sessions and backups. Confirm whether the application worktree still matches the closeout.
-3. Verify FreeModel no-auto-recharge/current allowance and Cloudflare billing status read-only before new inference or infrastructure changes.
-4. Update application code so Tier 1/2/3 mean small/medium/major and vision is independent. Update schema, parser, classifier, prompts, orchestration, model selector, telemetry and tests together.
-5. Benchmark medium candidates on comparable tasks; consider Astra and compare Terra, DeepSeek, GLM or other currently eligible models. Keep Astra available for hard work when it is best, within measured safe bounds.
-6. Add bounded Astra Tier 2/Tier 3 tests and dynamic fallback tests for model-scoped 503, account-wide quota/auth, context overflow and ambiguous timeouts.
-7. Run end-to-end acceptance through the actual application orchestrator only after cost preflight passes. A direct provider test is not a substitute. Record exact model, tier, request/response IDs, timing, safe usage, correctness, command/exit status, artifact path and code SHA.
-8. Reconcile M2/M3/M4 evidence and keep M0–M5 PARTIAL until remaining criteria pass or are explicitly accepted. Only then consider M6–M11.
-
-## 10. Exact spelling and repository rules
-
-The canonical Linux username is thenewtongs (one consecutive n after "the"), home /home/thenewtongs. The exact FreeModel Worker hostname is freemodel-proxy.thenewtongs.workers.dev. Preserve this exact spelling in every command, file path, historical reference and URL. The latest repository-wide audit and fixes are recorded in SESSION_UPDATE_2026-12-08.md.
-
-The application branch and SHA above are local application state; the application source remote remains unverified and its historical origin pointed to a local bundle. Do not push it to a guessed remote. Do not copy application source into owner-memory-hub. Separate planned, implemented, locally tested, live-tested, deployed and accepted states. Preserve rollbacks and never invent evidence.
-
-
-## New accepted Oracle A1 migration target — 2026-12-15
-
-The Owner has accepted an Oracle Cloud Ampere A1 migration plan. For the **new Oracle VM only**, the sole human Linux login and sole human sudo administrator is `brvin` (`/home/brvin`, non-zero UID, `NOPASSWD: ALL`). Do not create `thenewtongs` or another human admin account on Oracle. The Ubuntu image's initial `ubuntu` account is a temporary bootstrap identity; disable its sudo and SSH access only after independently verifying a new `brvin` SSH session and passwordless sudo. Disable root SSH and password SSH. OCI Console tenancy identity is separate from the Linux account.
-
-Target: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 standard/full ARM64, default 50 GB boot volume, home region, all resources visibly Always Free eligible. Strict ₹0/month gate remains. No paid upgrade, no extra paid resources. Existing Google VM is preserved unchanged as rollback.
-
-**For the next ChatGPT session, use the dedicated new handoff as the first migration-specific guide:**
-`docs/ORACLE_A1_MIGRATION_CHATGPT_HANDOFF.md`
-
-**Detailed operational procedure:**
-`docs/ORACLE_A1_MIGRATION_RUNBOOK.md`
-
-**Decision/evidence record:**
-`docs/SESSION_UPDATE_2026-12-15_ORACLE_A1_MIGRATION.md`
-
-Migration is not started: no OCI account eligibility, A1 capacity, VCN, VM, transfer or cutover has yet been verified/performed. Start with OCI account/home-region/Always Free preflight. The 2026-12-15 sole-`brvin` decision applies to Oracle only; do not retrofit the old Google VM.
+**Final invariant:** JARVIS runs on the existing Google Cloud VM; GitHub is its curated durable memory; brvin is the sole designated Linux administrator; the VM stores only execution and operational state.

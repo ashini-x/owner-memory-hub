@@ -1,3 +1,5 @@
+> **SUPERSEDED — NOT AN ACTIVE PLAN (Owner direction 2026-12-15):** The Owner explicitly directed B.R.V.I.N. to remain entirely within Google Cloud on the existing Compute Engine VM cline-dev-vm. Do not follow this Oracle runbook/handoff, provision OCI resources, transfer data or perform an Oracle cutover. This file is retained solely as a historical record. The active architecture and procedure are GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md and GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md.
+
 # B.R.V.I.N. JARVIS — Session Update: Oracle A1 Migration Decision
 
 **Date:** 2026-12-15 (Asia/Kolkata)  

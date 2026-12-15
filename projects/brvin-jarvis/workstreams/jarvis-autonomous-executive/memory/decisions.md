@@ -1,6 +1,6 @@
 # JARVIS Autonomous Executive — Workstream Decisions
 
-Last updated: 2026-12-07 (Asia/Kolkata)
+Last updated: 2026-12-15 (Asia/Kolkata)
 
 This is a workstream-level index. The canonical Owner decision ledger is `projects/brvin-jarvis/memory/decisions.md`.
 
@@ -62,3 +62,18 @@ This is a workstream-level index. The canonical Owner decision ledger is `projec
 - Do not create paid resources, upgrade to Pay As You Go, or proceed without Always Free eligibility evidence.
 
 See `docs/ORACLE_A1_MIGRATION_RUNBOOK.md`. This is Oracle-target-specific and supersedes the 2026-12-07 dual-account target only on the new Oracle VM.
+
+
+## Accepted Google Cloud GitHub-first architecture — Owner direction 2026-12-15
+
+- Remain entirely on Google Cloud. The existing Compute Engine VM cline-dev-vm remains the JARVIS execution host. The Oracle A1 proposal from earlier on 2026-12-15 is superseded and must not be followed.
+- Designated human/automation Linux administrator: brvin, home /home/brvin. The legacy Linux users and their sudo/SSH paths are to be retired only after preserving active Codex work and resolving Google metadata-managed SSH keys/cloud-init behavior.
+- GitHub ashini-x/owner-memory-hub is the canonical curated JARVIS documentation/memory repository. It is not an application-source mirror or secret store.
+- JARVIS loads explicit allowlisted memory from one pinned GitHub commit at the start of each task; it does not clone or recursively download the whole repository.
+- JARVIS executes on Google Cloud, retains required operational state locally, verifies outcomes and publishes durable closeouts/current-state changes through a separately verified least-privilege GitHub write path.
+- Keep secrets, active source workspace, SQLite/task journal, process state, tools and a small last-known-good cache on the VM. Do not store secrets or live databases in GitHub.
+- No new paid infrastructure or cloud provider migration is authorized.
+
+Canonical design: docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md  
+Canonical operating runbook: docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md  
+Historical Oracle documents are superseded; they must not be used as active instructions.
