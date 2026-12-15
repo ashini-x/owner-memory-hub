@@ -263,3 +263,84 @@ PR #36 is the first recorded VM-native execution of the complete documentation r
 **One-command requirement**
 
 The reusable runner specification is now documented in docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md. The target command is a single invocation from Cloud Shell, but the executable has not yet been implemented, installed or tested on the VM. Do not claim that one-command automation is available until its separate implementation and acceptance gate passes.
+
+
+## 13. GitHub write-success checkpoints — mandatory acceptance contract (2026-12-16)
+
+A GitHub write is **not successful merely because an MCP/API call returned success**. The terminal status may be `SUCCEEDED` only after the repository's resulting state has been independently read back and matches the task's postconditions.
+
+### Required checkpoints for every publication transaction
+
+1. **Task and intent checkpoint**
+   - Persist task/transaction ID, authenticated execution origin, repository, base branch, exact target paths, requested operation, expected content digest or deletion intent, and the stated postconditions.
+   - Record the pinned source commit SHA and the applicable manifest/path authorization.
+   - Classify each remote operation as read-only, idempotent, or non-idempotent.
+
+2. **Identity and capability checkpoint**
+   - Verify the active GitHub identity and repository permissions for the actual execution path.
+   - Discover live tools and validate each selected tool's current input schema.
+   - Keep credentials in the protected credential path or connector-managed secret store. Never put token values, authorization headers or credential-bearing environment output in the journal, prompt, logs, PR or repository.
+
+3. **Branch checkpoint**
+   - Create a unique working branch from the pinned base commit SHA.
+   - Read the branch ref back and prove it starts from the intended commit before changing files.
+   - If the branch-create response is ambiguous, inspect remote refs before retrying.
+
+4. **Mutation checkpoint**
+   - Verify the precondition for each path: expected absence for create, expected current blob SHA for update/delete.
+   - Persist a `PREPARED` journal state immediately before each non-idempotent write.
+   - Use the exact current blob SHA for update/delete operations. Serialize writes to the same path.
+   - Persist the returned commit/blob identifiers and resulting step state. Never replay an ambiguous write until remote state has been reconciled.
+
+5. **Branch readback and integrity checkpoint**
+   - Fetch every changed path from the working branch after mutation.
+   - Compare exact UTF-8 bytes with the intended content (or confirm the expected absence for deletion).
+   - Recompute Git blob SHA using Git's blob framing and compare it with the fetched blob SHA.
+   - Confirm the complete changed-file set is exactly the task's declared scope. Stop on a mismatch.
+
+6. **Pull-request checkpoint**
+   - Open a draft PR targeting the intended base branch.
+   - Read the PR back and verify repository, base, head branch, current head SHA, draft/open state and complete changed-file list.
+   - Inspect review state; do not proceed with a `CHANGES_REQUESTED` review, unresolved blocker or unexpected file change.
+
+7. **Exact-head validation checkpoint**
+   - Match the required GitHub Actions run to the exact current PR head SHA, not merely to the branch name or an earlier commit.
+   - Require the relevant workflow to finish with `status=completed` and `conclusion=success`.
+   - A queued/in-progress run, a successful run on an older SHA, or a tool-call success is not a passing validation.
+   - If the expected run is absent, use only a verified configured workflow-dispatch route; otherwise stop with a resumable checkpoint.
+
+8. **Merge checkpoint**
+   - Re-read PR metadata and its head immediately before merge.
+   - Mark ready only after validation and review gates pass.
+   - Merge using the repository-approved method and the exact head SHA as the merge precondition (`expectedHeadSha` on the VM MCP contract; the equivalent connector field must be schema-validated).
+   - Do not infer failure from an omitted optional merge-commit field; reconcile the PR and main ref.
+
+9. **Post-merge proof checkpoint**
+   - Read the PR and confirm `merged=true`; record PR number, final head SHA, workflow run ID and merge commit SHA where available.
+   - Resolve the resulting `main` SHA and fetch each changed path from that exact resulting main snapshot.
+   - For writes, verify the exact expected content and Git blob SHA from `main`.
+   - For deletions, verify the file is absent from `main` and that no active manifest still references it.
+   - Record the postcondition evidence and mark `SUCCEEDED` only after all checks pass.
+
+10. **Closeout checkpoint**
+    - Persist a credential-free journal containing source/main SHAs, branch, paths, original/result blob SHAs, PR number, PR head, workflow run, merge result, post-merge verification and execution origin.
+    - Report completed, incomplete, blocked and residual-risk states separately. Keep a link to the PR and relevant workflow run.
+    - The audit record is append-only/versioned; do not rewrite earlier evidence to make a partial transaction appear complete.
+
+### Terminal states and recovery
+
+- `SUCCEEDED`: every applicable checkpoint, including post-merge verification, passed.
+- `WRITE_MERGED_DELETE_PENDING`: a canary/write phase merged, but its planned cleanup/deletion phase has not yet been proven. This is not overall success.
+- `NEEDS_RECONCILIATION`: a timeout, lost response or restart leaves a non-idempotent remote effect uncertain. Inspect GitHub before any retry.
+- `BLOCKED`: a known external prerequisite (permission, required review, workflow, quota, network or service) prevents safe progress; preserve the journal and exact blocker.
+- `FAILED`: a confirmed failure with remote state reconciled and no unresolved side effect.
+
+For an unmerged transaction, rollback may restore modified originals and remove files created by that transaction after verifying their current blob SHAs; close the PR. For an already merged transaction, correction is a compensating PR. Normal deletion removes a file from the current branch but does **not** erase it from Git history. History rewriting or sensitive-data purging is a separate incident procedure.
+
+A fresh MCP session after a request-budget failure is a transport recovery step, not permission to repeat a write. Always reconcile branch, file, PR, workflow and merge state first.
+
+Execution origin is mandatory metadata:
+- `vm_gateway_mcp`: action actually executed by the VM's GatewayMCPClient and protected VM credential.
+- `chatgpt_github_connector`: action actually executed by the ChatGPT-connected GitHub integration.
+Never describe one as the other.
+
