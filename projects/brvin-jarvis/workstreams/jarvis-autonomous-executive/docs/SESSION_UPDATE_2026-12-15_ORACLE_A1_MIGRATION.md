@@ -26,7 +26,7 @@ The Owner repeated and confirmed that the Oracle VM must have exactly one human 
 - normal non-zero UID;
 - unrestricted passwordless sudo `NOPASSWD: ALL`;
 - SSH key only; root SSH and password SSH disabled;
-- no `thennewtongs` Linux account on Oracle;
+- no `thenewtongs` Linux account on Oracle;
 - no second Owner/service/admin Linux login.
 
 Oracle's Ubuntu image documents an initial `ubuntu` bootstrap login. The runbook creates and verifies `brvin` first, then removes the bootstrap user's sudo and SSH access. The locked bootstrap account can remain only if required by cloud-init/image operation. The OCI tenancy Owner identity is distinct from the VM Linux user.
