@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — Accepted Owner Decisions
 
-Last updated: 2026-12-07 (Asia/Kolkata)
+Last updated: 2026-12-15 (Asia/Kolkata)
 
 This file records explicit Owner decisions. Recommendations and unverified technical assumptions belong in roadmap/design documents, not here.
 
