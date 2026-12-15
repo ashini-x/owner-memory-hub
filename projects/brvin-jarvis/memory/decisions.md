@@ -60,3 +60,15 @@ This file records explicit Owner decisions. Recommendations and unverified techn
 28. The automatic onboarding unit is a complete integration manifest plus credentials. An API key by itself does not define an API endpoint, request schema or tool operations; an MCP credential alone does not define its server command/URL, transport or tool list. Arbitrary unlabelled files outside the canonical registry cannot reliably be inferred. Known existing source locations are imported by explicit adapters.
 29. API/MCP onboarding, credential use, refresh and removal must not create an Owner approval queue. Invalid/missing configuration is reported as a technical state and autonomously diagnosed where possible. Existing zero-additional-paid-infrastructure constraint remains in effect.
 30. Credential values remain out of prompts, chat, logs, terminal output and GitHub; the integration runtime injects a connector's required secret directly into that connector through protected credential delivery.
+
+
+## Accepted Oracle target and sole Linux owner decision — 2026-12-15
+
+31. Migrate the B.R.V.I.N. JARVIS execution environment to OCI Ampere A1 Always Free if and only if the live tenancy, region, capacity and resource labels satisfy the strict ₹0/month constraint. Target `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 LTS standard/full ARM64, and the default 50 GB boot volume in the tenancy home region.
+32. The Oracle VM must have exactly one human-operated Linux login: `brvin`, home `/home/brvin`. It is the only human sudo administrator, with a normal non-zero UID and `NOPASSWD: ALL`. Do not create a `thennewtongs` Linux account or any second human Owner/service/admin account on Oracle.
+33. Oracle's Ubuntu image bootstrap login `ubuntu` may be used only for initial provisioning. Once a separately tested `brvin` SSH connection and non-interactive sudo check pass, remove bootstrap sudo rights, lock its password, set nologin and restrict SSH to `brvin`. Retain it locked only if image/cloud-init operation requires it. Root SSH and password SSH remain disabled.
+34. OCI tenancy/Console ownership is separate from Linux VM identity. `brvin` is the sole VM OS owner/admin; cloud IAM and billing remain controlled by the OCI tenancy identity.
+35. This decision applies to the Oracle target only. Preserve the existing Google VM and its historical identities unchanged during migration/rollback. Do not cut over until source inventory, checksummed backups, ARM-native reinstall, DB validation, integration checks, regression tests and recovery tests pass.
+36. No additional paid infrastructure or usage is authorized. Do not upgrade to Pay As You Go or create a resource without an Always Free eligible label. Stop on any non-zero estimate or uncertain cost. A1 capacity and idle-reclamation risk must be explicitly recorded.
+
+This dated decision supersedes decisions 20–25 only for the new Oracle VM; those earlier entries remain the historical identity model of the Google VM.
