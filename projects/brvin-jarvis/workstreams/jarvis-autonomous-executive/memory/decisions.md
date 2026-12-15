@@ -1,6 +1,6 @@
 # JARVIS Autonomous Executive — Workstream Decisions
 
-Last updated: 2026-12-07 (Asia/Kolkata)
+Last updated: 2026-12-15 (Asia/Kolkata)
 
 This is a workstream-level index. The canonical Owner decision ledger is `projects/brvin-jarvis/memory/decisions.md`.
 
