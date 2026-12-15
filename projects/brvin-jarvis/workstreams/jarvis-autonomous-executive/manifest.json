@@ -10,7 +10,10 @@
       "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/roadmap.md",
       "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/decisions.md",
       "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/memory/operating-architecture.md",
-      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md"
+      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md",
+      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_MCP_GATEWAY.md",
+      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md",
+      "projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md"
     ]
   },
   "features": []
