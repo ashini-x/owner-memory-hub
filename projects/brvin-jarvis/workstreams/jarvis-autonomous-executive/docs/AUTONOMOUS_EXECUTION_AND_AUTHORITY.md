@@ -154,3 +154,33 @@ The B.R.V.I.N. runtime owns a central Integration Manager and registry. It autom
 - Integration credentials are injected directly into the connector that needs them. The executive model receives the tool schema and result, never the raw key or authorization header.
 
 The detailed layout, manifest fields, discovery/reload contract, migration plan and acceptance tests are in `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
+
+<!-- BRVIN-GITHUB-MCP-AUTOMATION-20261215 -->
+## GitHub read/write automation — mandatory operating contract (2026-12-15)
+
+The canonical procedures are:
+- docs/GITHUB_MCP_GATEWAY.md
+- docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md
+- memory/operating-architecture.md
+
+At task bootstrap, JARVIS must load these from the workstream activeFiles manifest at a pinned commit. ChatGPT sessions must fetch the live files from GitHub before making repository decisions; do not rely on remembered setup when the source documents are available.
+
+The VM already has an accepted Owner Memory read/write path. Reuse the existing brvin identity, protected PAT file, Cloudflare GitHub MCP gateway, GatewayMCPClient, Owner Memory reader and closeout writer. Do not rebuild the integration or ask the Owner to repeat Phase 2–5 setup without new evidence of a regression.
+
+For the Python MCP client the required order is initialize(), list_tools(), call_tool(). The list_tools() call populates the instance-local registry. A local missing-tool error before discovery is not evidence of remote unavailability.
+
+ChatGPT's connected GitHub integration and the VM PAT/MCP gateway are separate credential paths. Verify the login for each session and label the execution origin accurately. Never claim a ChatGPT connector action was VM-originated, or the reverse.
+
+GitHub read/write policy:
+- Read manifests and active docs at one pinned commit SHA.
+- Use exact live tool schemas, fixed repository/path scope and Git blob SHA verification.
+- Preserve safe upstream diagnostics and redact tokens.
+- Retry a transient read-only request once on a fresh session; maximum two attempts.
+- Never blindly retry a write or ambiguous external side effect.
+- Reconcile remote branch/file/PR state before any write retry.
+- Validate the exact final PR head and required checks; merge only with expectedHeadSha.
+- On persistent transport, auth, protocol, security or integrity failure, open the circuit, mark cached memory stale where appropriate, preserve the task journal and stop repeated probes.
+
+The target circuit states are HEALTHY, DEGRADED, OPEN and HALF_OPEN. Runtime implementation and regression tests are required before claiming that the daemon enforces these states. Documentation alone is not runtime acceptance.
+
+The December 15 VM evidence is recorded in the GitHub playbook and operating architecture: PR #32 merge 200ac9bc4bb3fc604b91e107b40388f499271abb; PR #34 merge 122ec292e15a7f0603872ca8807b379a8d467d5b. Owner Memory Phases 2–5 are complete; JARVIS application M0–M5 and M6 remain separate.
