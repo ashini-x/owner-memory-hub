@@ -195,3 +195,22 @@ the Python client's initialization, discovery, invocation and parsing.
 
 For the verified VM-side usage, retain the existing protected credential,
 gateway, client and parser. Do not recreate the PAT or redeploy the Worker.
+
+## 13. PR #36 VM-native protocol/client acceptance — 2026-12-15
+
+The end-to-end VM publication in PR #36 independently confirmed that the existing gateway and Python client work together for a complete documentation update, validation and merge.
+
+- VM identity: brvin on cline-dev-vm, workspace /home/brvin/jarvis.
+- Protected credential remained at /etc/brvin/credentials/github/GITHUB_PAT_TOKEN; its value was never exposed.
+- VM MCP identity: ashini-x.
+- Live tool discovery returned 154 tools on this run. Earlier December 15 verification returned 116; the count is dynamic and must not be hardcoded.
+- The client is synchronous: initialize() -> list_tools() -> call_tool().
+- list_tools() returns the name-keyed dictionary and populates self._tools.
+- _extract_file() handles the actual MCP resource block and yields content plus Git blob SHA.
+- PR #36 head 19e5ebd12a84a84a855f6f7b7a511a6dedc41bb4 passed workflow run 49609760877 and was merged at 2026-12-15T18:13:30Z.
+- Merge commit: 7e003845c3c2755617e69b7fb09a44a77813e3fa.
+- Post-merge readback verified both changed files from main.
+
+This is VM-originated evidence supplied by the Owner's VM execution output and independently matched to GitHub's PR, workflow and merge records. It is separate from any ChatGPT-connected GitHub operation.
+
+The one-command automation is specified in docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md, but a durable generic runner is not yet installed or accepted. Do not treat the current closeout CLI as a generic multi-file auto-merge tool.
