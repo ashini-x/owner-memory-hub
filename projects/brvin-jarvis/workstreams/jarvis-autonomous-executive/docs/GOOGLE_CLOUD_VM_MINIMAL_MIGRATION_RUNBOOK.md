@@ -1,5 +1,23 @@
 # B.R.V.I.N. JARVIS — Google Cloud VM-Minimal Migration Runbook
 
+## Current acceptance update — Owner Memory GitHub integration (2026-12-15)
+
+The earlier Stage B and Stage C sections describe the implementation plan at the time they were written. The Owner Memory Phase 2–5 implementation and bounded VM read/write path have since been completed and independently published.
+
+Accepted evidence:
+- The VM reader refreshed pinned main snapshot b7bd9baca615a90eea754f7cf8b560c674bd7d0f and validated 11 Git objects and 8 active documents.
+- Runtime memory behavior was remote-by-default with verified stale-cache fallback; last accepted cache freshness was stale=false.
+- Writer tests: 17 focused and 435 full-regression passed; compilation and git diff --check passed.
+- VM writeback CLI exited 0 after exactly one bounded writeback attempt.
+- PR #32 merged to main with merge commit 200ac9bc4bb3fc604b91e107b40388f499271abb.
+- PR #34 merged to main with merge commit 122ec292e15a7f0603872ca8807b379a8d467d5b; its exact-head manifest check passed in run 49585580885.
+
+This acceptance applies to the Owner Memory read/write integration and its guarded documentation PR workflow. It does not complete the wider host migration, legacy-account retirement, backup reconciliation, disk cleanup, Codex process acceptance or JARVIS application M0–M5. Those remain separately gated.
+
+The operating instructions for future GitHub read/write/recovery are in docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md and docs/GITHUB_MCP_GATEWAY.md. The autonomous execution authority and retry-stop contract is in docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md. Do not recreate or reprovision the accepted integration without fresh failure evidence.
+
+
+
 **Decision date:** 2026-12-15 (Asia/Kolkata)  
 **Status:** In progress; documentation architecture approved, runtime migration and legacy-account retirement pending.  
 **Platform:** Existing Google Cloud Compute Engine VM cline-dev-vm; no Oracle migration.  
