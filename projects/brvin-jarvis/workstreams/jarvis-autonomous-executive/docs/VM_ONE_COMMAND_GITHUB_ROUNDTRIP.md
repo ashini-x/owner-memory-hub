@@ -166,3 +166,45 @@ The existing bin/brvin-memory-writeback remains the narrower verified closeout t
 - Never blindly retry branch creation, file writes, PR creation, ready transition or merge.
 - Merge only with the exact expectedHeadSha.
 - A successful tool response is not completion; post-merge main readback is mandatory.
+
+
+## 11. Disposable VM canary: write → merge → delete → merge
+
+**Status as of 2026-12-16: acceptance procedure documented; the runner and this VM canary have NOT yet been implemented/executed.** PR #36 proves the underlying VM-native documentation publication path. It does not prove the reusable one-command runner, automatic delete phase or end-to-end canary.
+
+The first end-to-end canary must run as one top-level command on the VM through the existing `GatewayMCPClient`, protected PAT and Cloudflare GitHub MCP gateway. Codex is not required for the GitHub API transaction itself. The execution journal must label the origin `vm_gateway_mcp`.
+
+### Phase A — publish the exact test value
+
+1. Generate a unique transaction ID and a path beneath:
+   `projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/verification/github-write-smoke/<transaction-id>.txt`.
+2. Pin the starting `main` SHA. Confirm the test path does not exist and is not already in the workstream manifest's `activeFiles`.
+3. Create a dedicated branch from that exact SHA.
+4. In that same branch/PR, add the test path to the workstream manifest's `activeFiles` and create the file with the exact UTF-8 content `Success from B.R.V.I.N.` (no extra text).
+5. Fetch both branch files back. Verify the test file's exact bytes and Git blob SHA, and verify the manifest contains exactly one new test-path entry.
+6. Open a draft PR. Verify its complete changed-file set is limited to the workstream manifest and this single test file.
+7. Require the manifest-validation workflow to complete successfully on the exact PR head. Check review/mergeability state, mark ready, re-read the head and merge with the exact expected head SHA.
+8. Fetch the test file and manifest from the resulting `main` snapshot. Confirm the exact sentinel content remains present and the manifest references the test path. Record PR, workflow run, merge commit and main SHA.
+
+### Phase B — remove only the canary created by Phase A
+
+1. Pin the new `main` SHA after Phase A. Confirm the file content and manifest entry still match the Phase A journal exactly.
+2. Create a second unique branch from that exact SHA.
+3. Delete only the canary file using its current fetched blob SHA. In the same branch/PR, remove only that exact path from the workstream manifest's `activeFiles`.
+4. Read both paths back from the branch: the test file must be absent and the manifest must no longer reference it. Verify the complete diff contains only those two expected changes.
+5. Open a second draft PR and require a completed successful manifest-validation run on its exact current head. Check review/mergeability, mark ready, re-read the head and merge with the exact expected head SHA.
+6. Fetch the resulting `main` snapshot. Confirm the canary file is absent (not merely empty) and the manifest has no reference to it. Record the second PR, workflow, merge commit and final main SHA.
+
+### Canary completion rule
+
+The canary is accepted only when **both** PRs are merged and independently verified:
+- Phase A: exact sentinel exists on `main`.
+- Phase B: exact file is absent from `main`, and its activeFiles entry is absent.
+- Both PR heads passed the required workflow on their exact SHAs.
+- The journal records both branches, PRs, workflow runs, merge commits, pre/post main SHAs, file blob SHA and final absence check.
+- No credential material is present in the journal or output.
+
+If Phase A merges but Phase B is interrupted, record `WRITE_MERGED_DELETE_PENDING`, preserve the Phase A evidence and resume only the deletion phase after remote reconciliation. Do not report the full canary as passed. If an MCP response is lost, inspect remote state before repeating anything. Do not attempt to rewrite Git history; the test file's creation and later deletion remain visible in repository history.
+
+The eventual one-command entry point must run both phases, checkpoint after every non-idempotent operation, recover from a fresh MCP session when needed, and stop with a resumable journal on an invocation-wide quota or any unresolved state. It must not blindly retry writes, PR creation or merge.
+
