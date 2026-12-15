@@ -376,3 +376,32 @@ Session evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_20
 - Writeback: GitHub MCP CallToolResult error text is now preserved with credential redaction; fixed path/branch allowlist retained.
 - Scope: approved progress.md closeout on a new branch and draft PR only; no default-branch write or merge.
 - Database, production services, AI inference and vision: untouched / not started / not invoked.
+
+## 2026-12-15 VM-originated Owner Memory writeback acceptance
+
+**Status: VM-side writeback passed; draft PR remains open for Owner review.** This is the final result of the Owner Memory integration campaign, not a status change to the separate JARVIS application milestones M0–M5.
+
+- Execution identity: Linux user `brvin` on `cline-dev-vm`; project `project-90db7be4-619f-4ed7-89b`; zone `us-central1-a`.
+- Application workspace baseline: `/home/brvin/jarvis`, branch `campaign/m1-m5-20261207`, HEAD `c6087e97ab3e9063750556f667f082f877181ebd`.
+- Final bounded campaign: `BRVIN_OWNER_MEMORY_FINALIZE_VM_WRITEBACK.sh`; report `/home/brvin/BRVIN_OWNER_MEMORY_FINALIZE_VM_WRITEBACK_REPORT.txt`.
+- Backup: `/home/brvin/checkpoints/owner-memory-finalize-writeback-20261215T141543Z`.
+- Focused writer tests: 17 passed. Full regression suite: 435 passed in 24.454 seconds. Compilation and `git diff --check` passed. VM writeback CLI exit 0; exactly one writeback attempt.
+- VM-created branch: `brvin/owner-memory-closeout-20261215T141611Z-a245c276`.
+- VM-created draft PR: [#32 — BRVIN: Owner Memory closeout](https://github.com/ashini-x/owner-memory-hub/pull/32); PR head `cee2fed4598a5aa99c9b6b6e454ce67c77b47dfe); base `main` at `b7bd9baca615a90eea754f7cf8b560c674bd7d0f`.
+- Independent GitHub verification: PR #32 open, draft=true, merged=false, mergeable=true; exactly one changed file, `projects/brvin-jarvis/memory/progress.md`, with 11 additions and no deletions. The `Validate owner-memory manifests` workflow passed (run [49560732600](https://github.com/ashini-x/owner-memory-hub/actions/runs/49560732600)).
+- The previously verified live memory refresh used pinned snapshot `b7bd9baca615a90eea754f7cf8b560c674bd7d0f`, validated 11 Git objects and 8 active allowlisted documents, and left the remote-by-default reader with a fresh last-known-good cache (`stale=False`).
+- No default-branch merge, database migration, production service start, AI inference, or vision request occurred.
+
+**Root-cause knowledge is now documented** in `workstreams/jarvis-autonomous-executive/memory/operating-architecture.md`, section “Verified incident postmortem — 2026-12-15 VM-originated GitHub writeback”. It records the Cloudflare Error 1010 User-Agent fix, stateful MCP `2025-11-25` protocol/header correction, fine-grained PAT permissions, preservation/redaction of MCP upstream errors, resource-block-aware file parsing, strict Git blob SHA validation, the two stale test fixtures and their exact computed hashes, the final evidence, and a future preflight/regression contract.
+
+**Next action:** Owner reviews and merges PR #32 when satisfied. Keep the VM writeback acceptance distinct from application M0–M5; do not start M6 or claim product M0–M5 completion merely because Owner Memory writeback passed.
+
+<!-- OWNER-MEMORY-PUBLICATION-UPDATE-20261215 -->
+## 2026-12-15 Owner Memory publication update
+
+- PR #32 (`BRVIN: Owner Memory closeout`) was marked ready for review and successfully merged into `main` at 2026-12-15T15:21:56Z.
+- GitHub confirmed merge commit `200ac9bc4bb3fc604b91e107b40388f499271abb`; the merged PR head was `cee2fed4598a5aa99c9b6b6e454ce67c77b47dfe`.
+- PR #34 is the follow-up documentation and postmortem PR. Following the merge of PR #32, PR #34 is being retargeted to `main` for independent validation of its documentation changes.
+- PR #34 remains a draft until its own final-base validation succeeds and publication safeguards are satisfied.
+- This closeout covers Owner Memory Phases 2–5 only. It does not mark JARVIS application M0–M5 complete or authorize M6.
+- No database migration, production service start, AI inference, or vision request occurred.

@@ -98,3 +98,140 @@ The architecture is implemented only when all of the following pass:
 - No application-source copy into Owner Memory Hub.
 - No GitHub storage of secrets, SQLite operational databases or large binary backups.
 - No claim that the JARVIS memory reader/writer is already implemented merely because this design is documented.
+
+## Verified incident postmortem — 2026-12-15 VM-originated GitHub writeback
+
+**Purpose:** Preserve the exact failure sequence and tested recovery for future ChatGPT sessions and JARVIS runtime work. Read this section before changing `core/owner_memory_writeback.py`, its MCP transport, file-response parser, GitHub credential handling, or writeback tests. Do not repeat a failed approach listed below without new evidence.
+
+### Final accepted result
+
+On 2026-12-15, the writeback was completed from the Google Compute Engine VM by Linux user `brvin`, using the protected VM PAT through the existing Cloudflare GitHub MCP gateway. This was the VM-originated operation; it was not performed by the separate ChatGPT-connected GitHub integration.
+
+- VM: `cline-dev-vm`; project `project-90db7be4-619f-4ed7-89b`; zone `us-central1-a`.
+- Application workspace: `/home/brvin/jarvis`.
+- Source baseline: branch `campaign/m1-m5-20261207`, HEAD `c6087e97ab3e9063750556f667f082f877181ebd`.
+- Final campaign: `BRVIN_OWNER_MEMORY_FINALIZE_VM_WRITEBACK.sh`.
+- Final report: `/home/brvin/BRVIN_OWNER_MEMORY_FINALIZE_VM_WRITEBACK_REPORT.txt`.
+- Protected backup: `/home/brvin/checkpoints/owner-memory-finalize-writeback-20261215T141543Z`.
+- Focused writer tests: 17 passed.
+- Full regression suite: 435 passed in 24.454 seconds.
+- Compilation and `git diff --check`: passed.
+- VM writeback CLI: exit 0; exactly one writeback attempt.
+- GitHub branch: `brvin/owner-memory-closeout-20261215T141611Z-a245c276`.
+- Draft PR: [#32 — BRVIN: Owner Memory closeout](https://github.com/ashini-x/owner-memory-hub/pull/32).
+- PR head commit: `cee2fed4598a5aa99c9b6b6e454ce67c77b47dfe`; base was `main` at `b7bd9baca615a90eea754f7cf8b560c674bd7d0f`.
+- Exactly one file changed: `projects/brvin-jarvis/memory/progress.md` (11 additions, 0 deletions).
+- Independent GitHub inspection confirmed the PR is open, draft, unmerged, based on `main`, and contains only the approved progress file. The `Validate owner-memory manifests` GitHub Actions check completed successfully: [run 49560732600](https://github.com/ashini-x/owner-memory-hub/actions/runs/49560732600).
+- No merge to `main`, database migration, production service start, AI inference, or vision request occurred.
+
+**Acceptance interpretation:** The Owner Memory integration campaign's VM-side writeback gate passed. PR #32 remains a draft and still requires Owner review/merge. This is separate from the JARVIS application programme's M0–M5 milestone status; do not mark those product milestones complete based on this Owner Memory integration.
+
+### Incident chronology, root causes and verified corrections
+
+#### 1. Cloudflare Error 1010 on health probes
+
+**Symptom:** The Python `urllib` health request to the existing `github-git-relay` `workers.dev` health endpoint received HTTP 403, Cloudflare Error 1010, `browser_signature_banned`. A normal `curl` request to the same endpoint returned HTTP 200 and the expected read-only health JSON.
+
+**Root cause:** The Worker hostname's Cloudflare security layer rejected the default Python request signature/User-Agent. This was not a GitHub PAT failure and did not mean the relay Worker was down.
+
+**Verified correction:** Both Python health probes use an explicit descriptive application User-Agent (the campaign used `brvin-owner-memory/1.0`). Keep the existing Worker protections. Do not loosen Cloudflare security rules or repeatedly retry the banned default signature. A plain `curl` 200 alone does not prove that the Python client's request headers are acceptable.
+
+#### 2. MCP protocol negotiation mismatch
+
+**Symptom:** The writeback client reported that the GitHub MCP gateway negotiated an unexpected protocol version.
+
+**Root cause:** The client used a stateful MCP lifecycle (initialize, initialized notification, tools/list, tools/call and session handling) without consistently pinning a compatible stateful protocol version and required follow-up request headers.
+
+**Verified correction:** Use stateful MCP protocol `2025-11-25`; validate the server-negotiated version against the explicit supported policy; send `MCP-Protocol-Version: 2025-11-25` on every POST after initialization; preserve the session header when a session is in use. The deployed Cloudflare `github-mcp-gateway` Worker already forwards `MCP-Protocol-Version` and `Mcp-Session-Id`; no Worker redeployment or gateway security change was required.
+
+**Do not:** mix a newer stateless protocol's semantics with the older stateful initialize/session sequence. Do not silently accept arbitrary protocol versions.
+
+#### 3. GitHub HTTP 403: insufficient PAT write permission
+
+**Symptom:** The upstream GitHub response was captured as HTTP 403, `Resource not accessible by personal access token`, on `POST /repos/ashini-x/owner-memory-hub/git/refs` during `create_branch`.
+
+**Root cause:** The prior VM PAT could authenticate and identify as `ashini-x`, but lacked the repository write authorization required to create a Git reference. Identity verification and successful MCP tool discovery are not proof of write permission.
+
+**Verified correction:** The Owner created and securely installed a replacement fine-grained PAT configured for all repositories owned by `ashini-x`, with Contents read/write, Pull requests read/write and Metadata read-only. It was installed at the existing protected path `/etc/brvin/credentials/github/GITHUB_PAT_TOKEN`, retaining `root:brvin` ownership and mode `0440`. The token value must never be displayed, copied into ChatGPT, committed, or logged.
+
+After installation, a VM-side MCP check passed authentication and discovered 116 tools, including `get_file_contents`, `create_branch`, `create_or_update_file` and `create_pull_request`. The final VM-originated writeback then proved the required write path in practice.
+
+**Do not:** infer PAT write access from `/user` identity, gateway health, tool availability, or ChatGPT's separate GitHub connection. Verify the VM credential through its own gateway and prove write authorization with the approved, bounded operation.
+
+#### 4. MCP tool execution errors were being hidden
+
+**Symptom:** The writer reported only `GitHub MCP tool create_branch returned an error`, hiding the actual GitHub API rejection.
+
+**Root cause:** `call_tool()` checked `isError == true` but discarded the MCP `CallToolResult.content` and `structuredContent` details.
+
+**Verified correction:** Preserve useful text blocks and structured diagnostic fields, redact bearer/PAT and authorization material, normalize whitespace, and cap diagnostic output (the implementation's bounded diagnostic is 1,200 characters). Preserve the original error category/status where available. Fail closed after reporting the safe diagnostic.
+
+**Permanent requirement:** Never replace an upstream tool error with a generic message if safe diagnostic content is available. Add a test for both structured and text-block error responses and for credential redaction.
+
+#### 5. GitHub file response parsing did not match the actual MCP response shape
+
+**Symptom:** After branch creation was accepted, the writer failed with `GitHub MCP file response did not include text content and a verified blob SHA`.
+
+**Root cause:** The original `_extract_file()` parser assumed file text and SHA would be available in JSON parsed from text blocks or a conventional structured object. The live GitHub MCP `get_file_contents` response uses MCP content blocks/embedded resource content, with a status/text block that reports the Git blob SHA and a resource block carrying the file text. The writer was not extracting the file text from the resource variant.
+
+**Verified correction:** Make the extractor understand the actual MCP resource-content representation as well as supported structured/text variants. Extract the status/SHA and resource text from the response; do not treat the status message itself as the file body. Decode content according to the returned format where applicable. Independently recompute the Git blob object hash over the exact returned UTF-8 bytes using Git's blob framing (`blob <byte-length>\0<content>`) and require the supplied SHA to match before any update. Keep this verification strict.
+
+**Do not:** bypass SHA verification, use the file's plain-text SHA-1 instead of the Git blob object hash, assume all MCP file content is in `structuredContent.content`, or infer success from a non-empty response. If response structure changes, capture a safely redacted sample and update the adapter and fixtures together.
+
+#### 6. Test fixtures contained fabricated/stale Git blob SHAs
+
+**Symptom:** After adding strict blob verification, focused tests failed even though production validation was correctly rejecting the inputs. The first correction fixed two fake fixtures but missed one remaining fixture, so a second campaign still failed before live writeback.
+
+**Root cause:** Existing mocked responses used placeholder hashes (`"a" * 40` and `"b" * 40`) instead of the Git blob SHA for the exact test content. The remaining stale fixture demonstrated that fixing only the first matching test is insufficient.
+
+**Verified fixture hashes:**
+- Exact bytes `# progress` (no trailing newline): Git blob SHA-1 `dcf1d412707a345ec2bfa90c3cde6a78c3ca3eab`.
+- Exact bytes `# Progress\n` (one trailing newline): Git blob SHA-1 `366624721fcc89963bccde4f9d5dd3768d3b4e59`.
+
+These values depend on exact capitalization, byte encoding and trailing newline. Recalculate fixture hashes from the exact bytes in the test rather than copying a hash from similar text. Prefer a shared test helper that computes a Git blob SHA, so future fixture edits cannot silently leave stale hashes.
+
+**Do not:** weaken production hash verification to make a test pass. Fix the fixture and add tests that prove mismatched SHA is rejected and correctly hashed content is accepted.
+
+### Permanent writeback preflight and execution contract
+
+Before a future writeback:
+
+1. Confirm Linux identity is `brvin` and workspace is `/home/brvin/jarvis`. Do not substitute legacy user accounts or home paths.
+2. Load the current pinned Owner Memory snapshot and validate manifests, repository identity, project/workstream IDs and active path allowlist.
+3. Confirm the approved repository, base branch and exact target file path. For this workflow the only approved write target was `projects/brvin-jarvis/memory/progress.md`.
+4. Read the PAT only from `/etc/brvin/credentials/github/GITHUB_PAT_TOKEN` through the protected reader. Never print it, pass it in command-line arguments, interpolate it into a shell command, or include it in an exception.
+5. Use the existing GitHub MCP gateway. The read-only Git relay is Git transport only; it is not a REST/MCP write proxy.
+6. Use the tested descriptive User-Agent for Python health requests. Keep the gateway's fixed upstream, owner restriction, authentication checks, method allowlist, body limit, redirect protections and no-secret-logging policy.
+7. Negotiate stateful MCP `2025-11-25`; validate protocol and maintain required protocol/session headers on subsequent requests.
+8. Discover live tool schemas with `tools/list`; validate required arguments and optional fields against the live schema. Do not guess field names.
+9. For every `tools/call`, preserve safe upstream diagnostics when `isError` is true.
+10. For `get_file_contents`, parse actual text/resource content and reported blob SHA; recompute and verify the Git blob hash before preparing an update.
+11. Create a uniquely named branch from the verified base; check whether it already exists before retrying after an ambiguous timeout or interrupted run.
+12. Update only the allowlisted file with the verified current blob SHA. Preserve the existing file content and append a clearly dated, evidence-based entry; do not overwrite unrelated history.
+13. Create a draft PR targeting `main`; do not merge automatically. Verify the branch, commit, changed-file list, PR state/draft flag and CI result independently.
+14. Record the pinned documentation SHA, source workspace branch/HEAD, backup path, test totals, command exit status, branch, commit, PR URL, changed files and remaining acceptance items in the closeout.
+15. If any step fails, stop at the first failure, preserve the checkpoint and diagnostic, and do not blindly rerun non-idempotent writes. Inspect remote state before deciding whether a branch/file/PR operation already succeeded.
+
+### Regression tests that must remain
+
+- MCP protocol negotiation accepts the approved stateful version and sends the required protocol header on follow-up POSTs.
+- MCP session headers are retained where required.
+- Upstream `isError` content and `structuredContent` are preserved in bounded, redacted diagnostics.
+- Tool schemas are discovered live and required parameters are validated.
+- GitHub file responses containing MCP resource blocks are parsed correctly.
+- Text/resource content and the supplied Git blob SHA are independently verified.
+- Incorrect/missing Git blob SHA is rejected.
+- Exact-content fixtures compute valid Git blob SHAs, including newline/case differences.
+- Branch/file/PR write tests prove the fixed repository and path allowlist, branch-only update, draft PR and no merge to `main`.
+- No test may replace strict production validation with a permissive mock that would conceal malformed live data.
+
+### Separation of identities and evidence
+
+The ChatGPT-connected GitHub integration and the VM's PAT/MCP gateway are separate credential paths. A write performed by ChatGPT must never be recorded as proof that the VM writer works. Conversely, the final PR #32 was initiated by the VM campaign and independently confirmed through GitHub; it is the acceptance evidence for this VM writeback.
+
+The Owner Memory Phases 2–5 integration campaign is not the same as the JARVIS application programme M0–M5. Record them separately. This writeback completion does not by itself close application M0–M5 or start M6.
+
+<!-- OWNER-MEMORY-ARCHITECTURE-PUBLICATION-UPDATE-20261215 -->
+### Publication status update — 2026-12-15
+
+The incident chronology and acceptance statements above were recorded while PR #32 was still a draft. Subsequent publication event: PR #32 was merged into `main` at 2026-12-15T15:21:56Z using merge commit `200ac9bc4bb3fc604b91e107b40388f499271abb`. The earlier statements describing PR #32 as awaiting Owner review describe the state at the time they were written and are superseded by this dated update. PR #34 is the follow-up documentation PR, retargeted to `main` after the merge of PR #32 and subject to its own final validation. This publication update concerns Owner Memory Phases 2–5, not JARVIS application milestones M0–M5.
