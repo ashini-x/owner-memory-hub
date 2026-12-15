@@ -395,3 +395,13 @@ Session evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_20
 **Root-cause knowledge is now documented** in `workstreams/jarvis-autonomous-executive/memory/operating-architecture.md`, section “Verified incident postmortem — 2026-12-15 VM-originated GitHub writeback”. It records the Cloudflare Error 1010 User-Agent fix, stateful MCP `2025-11-25` protocol/header correction, fine-grained PAT permissions, preservation/redaction of MCP upstream errors, resource-block-aware file parsing, strict Git blob SHA validation, the two stale test fixtures and their exact computed hashes, the final evidence, and a future preflight/regression contract.
 
 **Next action:** Owner reviews and merges PR #32 when satisfied. Keep the VM writeback acceptance distinct from application M0–M5; do not start M6 or claim product M0–M5 completion merely because Owner Memory writeback passed.
+
+<!-- OWNER-MEMORY-PUBLICATION-UPDATE-20261215 -->
+## 2026-12-15 Owner Memory publication update
+
+- PR #32 (`BRVIN: Owner Memory closeout`) was marked ready for review and successfully merged into `main` at 2026-12-15T15:21:56Z.
+- GitHub confirmed merge commit `200ac9bc4bb3fc604b91e107b40388f499271abb`; the merged PR head was `cee2fed4598a5aa99c9b6b6e454ce67c77b47dfe`.
+- PR #34 is the follow-up documentation and postmortem PR. Following the merge of PR #32, PR #34 is being retargeted to `main` for independent validation of its documentation changes.
+- PR #34 remains a draft until its own final-base validation succeeds and publication safeguards are satisfied.
+- This closeout covers Owner Memory Phases 2–5 only. It does not mark JARVIS application M0–M5 complete or authorize M6.
+- No database migration, production service start, AI inference, or vision request occurred.
