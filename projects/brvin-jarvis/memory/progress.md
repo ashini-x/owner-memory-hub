@@ -405,3 +405,24 @@ Session evidence: workstreams/jarvis-autonomous-executive/docs/SESSION_UPDATE_20
 - PR #34 remains a draft until its own final-base validation succeeds and publication safeguards are satisfied.
 - This closeout covers Owner Memory Phases 2–5 only. It does not mark JARVIS application M0–M5 complete or authorize M6.
 - No database migration, production service start, AI inference, or vision request occurred.
+
+<!-- BRVIN-GITHUB-DOCS-DRIVEN-READ-WRITE-ACCEPTANCE-20261215 -->
+## 2026-12-15 GitHub documentation-driven automation acceptance
+
+The live main documentation was read before this update. That read exposed stale deployment-time statements that still described VM PAT provisioning and Owner Memory read/write as pending, despite the later Phase 2–5 acceptance and merged PR records. This update corrects those contradictions and makes the operational instructions discoverable to JARVIS through the workstream manifest.
+
+The new authoritative playbook is:
+workstreams/jarvis-autonomous-executive/docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md
+
+Related active references:
+- docs/GITHUB_MCP_GATEWAY.md
+- docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md
+- memory/operating-architecture.md
+- docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md
+- memory/current-state.md
+
+The workstream manifest now loads the gateway guide, automation playbook and authority document in activeFiles. Future ChatGPT sessions and JARVIS tasks must read the live manifest and those documents at one pinned commit before operating on GitHub.
+
+This documentation publication uses the ChatGPT-connected GitHub integration, whose current connected login was verified as ashini-x (user ID 335008601). This is separate from the VM PAT/MCP credential path. Earlier PRs #32 and #34 remain the proof of VM-originated writes and merges; this new publication is not attributed to the VM.
+
+The documentation defines the current accepted VM components, read/write sequence, exact known failures, retry bounds, write reconciliation, stale-cache behavior, expected-head merge guard and explicit distinction between documented circuit-breaker policy and runtime implementation. No new token, gateway, VM, production service, database migration, inference or vision change is part of this documentation task.
