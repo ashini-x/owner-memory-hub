@@ -55,7 +55,7 @@ This is a workstream-level index. The canonical Owner decision ledger is `projec
 - Target: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 standard/full ARM64, 50 GB default boot volume, in the tenancy home region.
 - Oracle target has exactly one human Linux SSH/login identity: `brvin`, home `/home/brvin`.
 - `brvin` is the only human sudo administrator, normal non-zero UID, `NOPASSWD: ALL`.
-- No `thennewtongs` account and no second human Owner/service/admin account on Oracle.
+- No `thenewtongs` account and no second human Owner/service/admin account on Oracle.
 - Bootstrap `ubuntu` user is temporary, loses sudo and SSH access after independent `brvin` verification. Do not leave another SSH or sudo administrator. Root SSH/password login disabled.
 - OCI tenancy Owner is separate cloud identity.
 - Preserve Google VM identities/processes/data unchanged until Oracle acceptance and cutover.
