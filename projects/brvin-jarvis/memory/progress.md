@@ -426,3 +426,29 @@ The workstream manifest now loads the gateway guide, automation playbook and aut
 This documentation publication uses the ChatGPT-connected GitHub integration, whose current connected login was verified as ashini-x (user ID 335008601). This is separate from the VM PAT/MCP credential path. Earlier PRs #32 and #34 remain the proof of VM-originated writes and merges; this new publication is not attributed to the VM.
 
 The documentation defines the current accepted VM components, read/write sequence, exact known failures, retry bounds, write reconciliation, stale-cache behavior, expected-head merge guard and explicit distinction between documented circuit-breaker policy and runtime implementation. No new token, gateway, VM, production service, database migration, inference or vision change is part of this documentation task.
+
+<!-- BRVIN-VM-PR36-ROUNDTRIP-20261215 -->
+## 2026-12-16 — VM-native GitHub documentation round-trip completed (PR #36)
+
+**Status: Successfully merged and independently verified.** This is a VM-originated transaction, not a ChatGPT-connected GitHub write.
+
+- VM: brvin on cline-dev-vm; workspace /home/brvin/jarvis.
+- VM-authenticated GitHub identity: ashini-x.
+- Existing GatewayMCPClient discovered 154 tools in this run.
+- Source main SHA: 566e107ba7c0bf0119982de9ba8173f21a6b138f.
+- Branch: brvin/vm-mcp-docs-20261215T180112Z-83ae5.
+- PR #36: https://github.com/ashini-x/owner-memory-hub/pull/36.
+- PR head SHA: 19e5ebd12a84a84a855f6f7b7a511a6dedc41bb4.
+- Exactly two files changed: GITHUB_MCP_GATEWAY.md and GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md.
+- Both files were read back from the branch and their Git blob hashes verified before PR creation.
+- Workflow run 49609760877 completed successfully against the exact PR head. Required check Validate owner-memory manifests passed.
+- The PR was marked ready and merged from the VM using expectedHeadSha equal to the verified PR head.
+- GitHub independently confirmed merge at 2026-12-15T18:13:30Z.
+- Merge commit and resulting main SHA: 7e003845c3c2755617e69b7fb09a44a77813e3fa.
+- Post-merge readback verified both documents:
+  - GITHUB_MCP_GATEWAY.md blob 5b9619e29bf8ab2dda6fbffdcc7be7695bff8e94.
+  - GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md blob 4b6b7851a6e479280bc8684bb0db15f9e5e21d90.
+
+The VM initially hit its MCP request budget after creating PR #36; the transaction was resumed in a fresh VM MCP session after remote reconciliation. The successful continuation used actions_list/list_workflow_runs to match the exact head SHA. A get_check_runs parser assumption caused an earlier safe stop; no writes were repeated. The merge metadata's missing optional SHA was resolved by independent GitHub PR/main verification.
+
+The next automation objective is a persistent one-command runner. Its specification is in docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md. The runner is not yet installed or VM-accepted; do not claim the single-command workflow is ready until its own implementation, tests and one-command VM acceptance pass.
