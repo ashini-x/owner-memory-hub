@@ -262,3 +262,50 @@ The ChatGPT-connected GitHub integration and VM PAT/MCP gateway are separate cre
 ### Success boundary
 
 Owner Memory Phases 2–5 read/write and documentation publication are complete. This does not assert that the autonomous JARVIS daemon has implemented the documented circuit breaker, does not complete application M0–M5, and does not authorize M6. Runtime retry/circuit-breaker implementation must have its own code and test acceptance.
+
+## Verified VM-native documentation round-trip — PR #36 (2026-12-15)
+
+This entry records the complete successful VM-originated transaction and supersedes any earlier statement implying that only PRs #32 and #34 had demonstrated VM-side publication.
+
+### Verified result
+
+- Execution: directly from the existing VM as Linux user brvin on cline-dev-vm, workspace /home/brvin/jarvis.
+- Authentication: existing protected VM PAT and existing Cloudflare GitHub MCP gateway.
+- GitHub login: ashini-x.
+- Existing Python client: GatewayMCPClient from core.owner_memory_writeback.py.
+- Tool discovery: 154 live tool definitions on this session.
+- Source main SHA: 566e107ba7c0bf0119982de9ba8173f21a6b138f.
+- Branch: brvin/vm-mcp-docs-20261215T180112Z-83ae5.
+- PR #36: https://github.com/ashini-x/owner-memory-hub/pull/36.
+- Head: 19e5ebd12a84a84a855f6f7b7a511a6dedc41bb4.
+- Changed files: GITHUB_MCP_GATEWAY.md (+26) and GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md (+36), exactly two files.
+- Both files were read back and their supplied Git blob SHAs independently matched Git's blob hash over exact UTF-8 bytes.
+- Exact-head workflow run 49609760877 completed successfully; Validate owner-memory manifests passed on the exact head.
+- PR was marked ready, re-read immediately before merge, and merged through the VM MCP tool with expectedHeadSha equal to the exact head.
+- GitHub confirmed merged=true at 2026-12-15T18:13:30Z.
+- Merge commit: 7e003845c3c2755617e69b7fb09a44a77813e3fa.
+- Both files were fetched again from the post-merge main SHA and their final blob hashes verified.
+
+### Failure and recovery record
+
+The operation was completed despite orchestration mistakes; the mistakes were in newly authored harness code, not evidence of a broken VM integration.
+
+1. A script saved under /tmp initially failed to import core because its directory was not on Python's import path. Setting PYTHONPATH=/home/brvin/jarvis corrected the import.
+2. The first publication run then successfully initialized the existing client, discovered 154 tools, verified ashini-x, pinned main, read the manifests and files, created the branch, updated both files with existing blob SHAs, read them back successfully and created PR #36. It stopped at PR verification because the session MCP request budget was exhausted. The script reported the branch and PR; no write was blindly replayed.
+3. A continuation attempt queried get_check_runs but assumed an unsupported parsed response shape. It stopped without changing the PR.
+4. A second continuation used actions_list / list_workflow_runs and verified run 49609760877 by exact head SHA, completed status and success conclusion. It then checked reviews and PR state, marked the PR ready, rechecked the head, and merged with expectedHeadSha.
+5. The VM wrapper's PR metadata response did not expose merge_commit_sha after the merge. This was not a merge failure. GitHub's independent PR read confirmed merge_commit_sha = 7e003845c3c2755617e69b7fb09a44a77813e3fa, matching the post-merge main commit. Both main files passed content/blob verification.
+
+### Permanent lessons
+
+- The existing VM client is synchronous. Do not use asyncio for its lifecycle.
+- list_tools() returns a dictionary keyed by name; do not parse it as a list or nested tools object.
+- Use live inputSchema values and exact VM-side argument casing. The VM MCP merge argument is expectedHeadSha.
+- Use the existing _extract_file() resource-aware parser. Do not write a replacement parser.
+- For exact-head CI acceptance, query actions_list with method=list_workflow_runs and compare head_sha, status and conclusion. Do not infer failure from a get_check_runs adapter that returns another normalized shape.
+- A request-budget exhaustion requires a fresh session and remote reconciliation. Never replay writes.
+- A missing optional merge_commit_sha field must be resolved from the merge result and authoritative GitHub PR/main state, not treated as a failed merge.
+
+### One-command automation follow-up
+
+The full one-command requirement is documented in docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md and included in the workstream activeFiles manifest. A persistent generic runner is not yet implemented or accepted on the VM. Its required design is a single CLI command with a JSON request file, internal checkpointing, fresh-session recovery after request-budget exhaustion, exact-head workflow checks, expectedHeadSha merge guard and post-merge readback. Keep this implementation requirement distinct from the already successful PR #36 transaction.
