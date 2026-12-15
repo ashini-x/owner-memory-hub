@@ -36,7 +36,7 @@ Detailed operating architecture: docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md
 Detailed runbook: docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md  
 Session evidence: docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
 
-Last updated: 2026-12-07 (Asia/Kolkata)
+Historical baseline last updated: 2026-12-07 (Asia/Kolkata)
 
 ## Overall
 
