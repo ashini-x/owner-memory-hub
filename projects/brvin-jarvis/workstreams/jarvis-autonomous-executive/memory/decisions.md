@@ -47,3 +47,18 @@ This is a workstream-level index. The canonical Owner decision ledger is `projec
 - Changes and credential rotation automatically refresh only the affected connector; removals revoke the connector and unregister its tools.
 - Secret values never enter prompts, logs, chat or GitHub. API keys require connector metadata; arbitrary unlabeled token files cannot be safely guessed.
 - Implementation pending. Canonical specification: `docs/INTEGRATION_REGISTRY_AND_AUTO_ONBOARDING.md`.
+
+
+## Accepted Oracle A1 / single-`brvin` identity decision — 2026-12-15
+
+- Migrate the JARVIS runtime to OCI Ampere A1 Always Free, if live eligibility and cost checks pass.
+- Target: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 standard/full ARM64, 50 GB default boot volume, in the tenancy home region.
+- Oracle target has exactly one human Linux SSH/login identity: `brvin`, home `/home/brvin`.
+- `brvin` is the only human sudo administrator, normal non-zero UID, `NOPASSWD: ALL`.
+- No `thennewtongs` account and no second human Owner/service/admin account on Oracle.
+- Bootstrap `ubuntu` user is temporary, loses sudo and SSH access after independent `brvin` verification. Do not leave another SSH or sudo administrator. Root SSH/password login disabled.
+- OCI tenancy Owner is separate cloud identity.
+- Preserve Google VM identities/processes/data unchanged until Oracle acceptance and cutover.
+- Do not create paid resources, upgrade to Pay As You Go, or proceed without Always Free eligibility evidence.
+
+See `docs/ORACLE_A1_MIGRATION_RUNBOOK.md`. This is Oracle-target-specific and supersedes the 2026-12-07 dual-account target only on the new Oracle VM.
