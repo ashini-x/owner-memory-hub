@@ -1,6 +1,6 @@
 # B.R.V.I.N. JARVIS — GitHub MCP Gateway
 
-**Status:** Cloudflare Worker deployed; VM-side PAT provisioning and Codex connection pending.  
+**Current status (2026-12-15):** Cloudflare Worker and VM-side protected PAT are verified for the Owner Memory reader/writeback path; VM-originated PRs #32 and #34 were merged. Codex process-level MCP use remains a separate verification boundary.  
 **Date:** 2026-12-07 (Asia/Kolkata)  
 **Cloudflare account:** `VM Infrastructure` (`d67c35dd7e566ec41f64848aeb1895a4`)  
 **GitHub identity restriction:** `ashini-x`
@@ -61,22 +61,21 @@ POST bodies must use `application/json`; declared bodies larger than 2 MiB are r
 
 The Worker is public on workers.dev, but the MCP route requires a bearer token and enforces the `ashini-x` identity. Its security boundary is GitHub token possession and GitHub's own permission enforcement, not secrecy of the workers.dev URL.
 
-## 5. Token provisioning — pending
 
-The Owner must create a GitHub fine-grained Personal Access Token for the `ashini-x` personal account, with repository access limited to the intended repositories (select all repositories only if that is the intended scope). Store the token on the VM only; never paste it into ChatGPT, GitHub source, Cloudflare source, a prompt, or a log.
+## 5. VM token provisioning — accepted for Owner Memory use (2026-12-15)
 
-For broad repository engineering operations, select the relevant repository permissions required by the intended toolsets. At minimum, review:
-- Metadata: read-only (GitHub requires this for repository access).
-- Contents: read/write.
-- Issues: read/write.
-- Pull requests: read/write.
-- Actions: read/write.
-- Workflows: read/write, where the UI exposes it separately.
-- Checks and commit statuses: read/write where required.
-- Discussions and Projects: read/write only if those features are needed.
-- Repository administration: grant read/write only if B.R.V.I.N. is intentionally allowed to change repository settings.
+The VM-side Owner Memory integration campaign independently verified the protected GitHub credential and its bounded use through the existing gateway.
 
-The remote server exposes all toolsets, but a token does not automatically gain every permission. GitHub enforces the token's actual permissions and account policies on every operation. Organization-level or account-level features may require separate authorization; do not claim them from repository permissions alone.
+- Credential path: /etc/brvin/credentials/github/GITHUB_PAT_TOKEN.
+- Protected file ownership and mode verified in the VM session: root:brvin, 0440; the brvin user could read it.
+- The token value was never printed, copied into ChatGPT, committed or logged.
+- The replacement fine-grained token was documented with Contents read/write, Pull requests read/write and Metadata read-only for the required ashini-x repository operations.
+- The gateway authenticated the VM client as ashini-x and returned 116 MCP tools.
+- The VM-originated writeback and subsequent PR publication in PRs #32 and #34 provide the actual write authorization evidence.
+
+Do not infer that every GitHub API operation or every Codex process has the same effective permissions. Recheck the live identity and exact operation when needed. Never broaden permissions automatically.
+
+The December 7 instructions to create/import a PAT were deployment-time instructions and are historical; they are superseded for the Owner Memory VM reader/writer path by the December 15 acceptance record.
 
 ## 6. Codex configuration
 
@@ -98,27 +97,31 @@ The existing `github-git-relay` Worker remains unchanged. It is a separate, priv
 
 The new `github-mcp-gateway` is a distinct Worker for GitHub's remote MCP server. Repository operations exposed by GitHub MCP can create and update GitHub-side objects (subject to PAT permissions), but the new Worker does not turn the existing Git Smart HTTP relay into a push relay.
 
-## 8. Verification and remaining acceptance
 
-**Verified from Cloudflare API:**
-- Correct `VM Infrastructure` account is visible to the ChatGPT Cloudflare connector.
-- Owner membership is accepted and reports `Super Administrator - All Privileges`.
-- New Worker upload succeeded.
-- workers.dev is enabled; preview URLs are disabled.
-- Worker has no secret bindings, no custom domains and no DNS/zone routes.
-- Observability is disabled.
-- Existing `github-git-relay` source, settings and `RELAY_KEY` binding were not changed.
+## 8. VM-side verification and accepted scope
 
-**Still pending:**
-- Create the fine-grained PAT in GitHub.
-- Import it through a hidden-input flow into protected VM credential storage under `/etc/brvin/credentials/github/`.
-- Configure the `github` MCP server in `/home/brvin/.codex/config.toml` with the environment-variable reference.
-- Launch/restart only the appropriate B.R.V.I.N. Codex process with `GITHUB_PAT_TOKEN` injected; do not disrupt the Owner's processes or duplicate a live campaign.
-- From the VM, verify DNS/TLS to the workers.dev gateway, `GET /healthz`, unauthenticated MCP rejection, successful identity verification, MCP `initialize`, tool listing and one bounded read-only repository operation.
-- Then verify a controlled write to a disposable branch/test issue only when the Owner has explicitly selected the test operation.
-- Record actual available toolsets and effective permission boundaries; do not infer full account administration from successful MCP initialization.
+### Accepted VM-side Owner Memory path — 2026-12-15
 
-No VM-side test has yet been run against this new endpoint. Cloudflare API deployment success is not the same as end-to-end VM connectivity or GitHub authentication success.
+- The VM ran as Linux user brvin on cline-dev-vm, in /home/brvin/jarvis.
+- The protected GitHub credential was readable by brvin without exposing its value.
+- The existing stateful MCP client authenticated as ashini-x and discovered 116 tools.
+- The live Owner Memory refresh used pinned main snapshot b7bd9baca615a90eea754f7cf8b560c674bd7d0f, validated 11 Git objects and 8 active documents, and used remote-by-default memory with verified last-known-good fallback; the accepted cache freshness was stale=false.
+- Focused writer tests: 17 passed. Full regression suite: 435 passed in 24.454 seconds.
+- Compilation and git diff --check passed.
+- The VM writeback CLI exited 0 and made exactly one writeback attempt.
+- PR #32 was merged into main at 2026-12-15T15:21:56Z; merge commit 200ac9bc4bb3fc604b91e107b40388f499271abb.
+- PR #34 was merged into main at 2026-12-15T16:27:47Z; merge commit 122ec292e15a7f0603872ca8807b379a8d467d5b.
+- PR #34 manifest validation passed on exact head 3a12281d5cc0c888a92c07872d32a88865872af3, workflow run 49585580885, check 152688539609.
+
+### Scope boundary
+
+This acceptance proves the VM-side Owner Memory Phase 2–5 read/write and guarded PR publication path. It does not, by itself, prove that every Codex process inherited the PAT, that the complete JARVIS daemon has deployed the documented circuit breaker, or that all GitHub toolsets are authorized. Verify those separately when those capabilities are introduced.
+
+The December 7 pending checklist in the deployment history is historical. It is superseded only for the exact VM Owner Memory read/write path described above. The separate Codex runtime registration and process-environment checks must not be inferred from the Python writer's success.
+
+### ChatGPT-connected GitHub identity boundary
+
+The ChatGPT-connected GitHub integration is a separate authentication path from the VM PAT and Cloudflare MCP gateway. Even where both authenticate as ashini-x, a ChatGPT connector write is not VM-originated evidence. The reverse is also true. Record which path performed each operation.
 
 ## 9. Cost and change boundary
 
@@ -155,3 +158,14 @@ The Owner ran the first tests from cline-dev-vm:
 - tmux ls reported no sessions; existing codex app-server daemons PID 128713 and 128793 remain with PPID 1. Do not terminate them or assume they inherited the new PAT.
 
 This proves gateway reachability, unauthenticated rejection, file read access and Codex server registration. It does not yet prove authenticated GitHub MCP initialization, token identity, tool discovery or repository access. Next use a new isolated tmux/Codex process with the PAT read from the protected file and injected into its environment, then perform identity and read-only repository checks. Do not perform GitHub writes at this stage.
+
+
+## 11. Current automation reference
+
+The operational workflow, error classification, MCP client sequence, retry/stop rules, PR validation and read/write examples are maintained in:
+
+- docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md
+- docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md
+- memory/operating-architecture.md
+
+The workstream manifest includes these as active files so JARVIS can load them during task bootstrap. Read them before rebuilding or changing the existing integration.

@@ -2,6 +2,23 @@
 
 Last updated: 2026-12-15 (Asia/Kolkata)
 
+## CURRENT AUTHORITATIVE OVERRIDE — Owner Memory GitHub automation accepted (2026-12-15)
+
+Owner Memory Phases 2–5 read/write integration and documentation publication are complete. This overrides older same-day snapshots below that said the VM reader/writer, token authorization or GitHub publication were still pending.
+
+- VM: brvin on cline-dev-vm, workspace /home/brvin/jarvis.
+- GitHub: ashini-x via the existing Cloudflare GitHub MCP gateway and protected VM credential at /etc/brvin/credentials/github/GITHUB_PAT_TOKEN. The secret value is never documented.
+- Reader: pinned main snapshot b7bd9baca615a90eea754f7cf8b560c674bd7d0f, 11 Git objects and 8 active documents validated; remote-by-default with verified stale-cache fallback; last accepted stale=false.
+- Writer: 17 focused tests passed; 435 full regression tests passed in 24.454 seconds; compilation and git diff --check passed; VM writeback CLI exited 0 after exactly one attempt.
+- PR #32 merge commit: 200ac9bc4bb3fc604b91e107b40388f499271abb.
+- PR #34 merge commit: 122ec292e15a7f0603872ca8807b379a8d467d5b. Its exact head 3a12281d5cc0c888a92c07872d32a88865872af3 passed manifest validation in run 49585580885 / check 152688539609.
+- The VM-side read/write path is accepted for Owner Memory. The ChatGPT-connected GitHub integration is a separate authentication path and must never be represented as VM-originated.
+- Read the following active files before any future GitHub work: docs/GITHUB_MCP_GATEWAY.md; docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md; docs/AUTONOMOUS_EXECUTION_AND_AUTHORITY.md; memory/operating-architecture.md.
+- JARVIS must reuse the existing integration, read these documents from GitHub at a pinned SHA, and follow the bounded retry/stop/reconcile procedure. Do not recreate the PAT, gateway, reader or writer without new live evidence.
+- Runtime implementation of an autonomous circuit breaker remains a separate acceptance item. Owner Memory completion does not complete application M0–M5 or authorize M6.
+
+
+
 
 > **AUTHORITATIVE CURRENT OVERRIDE — 2026-12-15:** The Owner has explicitly directed that B.R.V.I.N. remain on Google Cloud. The Oracle A1 proposal later in this historical file is superseded and must not be executed. The existing Google Compute Engine VM cline-dev-vm remains the execution host. GitHub Owner Memory Hub is the authoritative curated documentation/memory source; the VM retains runtime, tools, credentials, active workspace, operational databases/process state and a small last-known-good memory cache. The designated human/automation Linux administrator is brvin. Legacy Linux accounts and sessions remain in transition until their work, keys, sudo paths and dependencies are safely retired. See memory/operating-architecture.md and docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md.
 

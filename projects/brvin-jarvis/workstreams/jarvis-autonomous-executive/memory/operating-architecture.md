@@ -235,3 +235,30 @@ The Owner Memory Phases 2–5 integration campaign is not the same as the JARVIS
 ### Publication status update — 2026-12-15
 
 The incident chronology and acceptance statements above were recorded while PR #32 was still a draft. Subsequent publication event: PR #32 was merged into `main` at 2026-12-15T15:21:56Z using merge commit `200ac9bc4bb3fc604b91e107b40388f499271abb`. The earlier statements describing PR #32 as awaiting Owner review describe the state at the time they were written and are superseded by this dated update. PR #34 is the follow-up documentation PR, retargeted to `main` after the merge of PR #32 and subject to its own final validation. This publication update concerns Owner Memory Phases 2–5, not JARVIS application milestones M0–M5.
+
+<!-- BRVIN-GITHUB-AUTOMATION-CURRENT-STATUS-20261215 -->
+## Current authoritative GitHub automation status — 2026-12-15
+
+This section supersedes historical statements above that PR #32 or PR #34 remained drafts, that the Owner Memory writeback was pending, or that its VM credential was still unverified.
+
+### Accepted VM-native Owner Memory path
+
+- VM execution identity: brvin on cline-dev-vm; workspace /home/brvin/jarvis.
+- GitHub identity verified through the VM gateway: ashini-x.
+- Protected credential path: /etc/brvin/credentials/github/GITHUB_PAT_TOKEN; value never exposed.
+- Reader refresh: pinned main snapshot b7bd9baca615a90eea754f7cf8b560c674bd7d0f; 11 Git objects and 8 active documents validated; remote-by-default; last accepted cache stale=false.
+- Writer acceptance: 17 focused tests and 435 full regression tests passed; compilation and git diff --check passed; bounded VM CLI exited 0 after exactly one attempt.
+- PR #32 merge: 200ac9bc4bb3fc604b91e107b40388f499271abb at 2026-12-15T15:21:56Z.
+- PR #34 merge: 122ec292e15a7f0603872ca8807b379a8d467d5b at 2026-12-15T16:27:47Z; exact-head validation run 49585580885 passed for 3a12281d5cc0c888a92c07872d32a88865872af3.
+
+### Current operator source of truth
+
+For future read/write/merge tasks, use docs/GITHUB_READ_WRITE_AUTOMATION_PLAYBOOK.md. The workstream manifest includes that playbook, GITHUB_MCP_GATEWAY.md and AUTONOMOUS_EXECUTION_AND_AUTHORITY.md in activeFiles. This makes the recovery instructions available during JARVIS memory bootstrap.
+
+### Separate ChatGPT and VM execution paths
+
+The ChatGPT-connected GitHub integration and VM PAT/MCP gateway are separate credential paths, even if both show the ashini-x account. Record which path performs each operation. PRs #32 and #34 are VM-originated evidence. A later ChatGPT connector test is separate evidence and must never be attributed to the VM.
+
+### Success boundary
+
+Owner Memory Phases 2–5 read/write and documentation publication are complete. This does not assert that the autonomous JARVIS daemon has implemented the documented circuit breaker, does not complete application M0–M5, and does not authorize M6. Runtime retry/circuit-breaker implementation must have its own code and test acceptance.
