@@ -334,7 +334,7 @@ The application worktree and test state must be refreshed before modifying code.
 
 Target specification: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 standard/full ARM64, default 50 GB boot volume, in the tenancy home region.
 
-**Oracle Linux identity is superseded by the Owner's latest instruction:** `brvin` (`/home/brvin`) is the only human Linux login and the only human passwordless sudo administrator (`NOPASSWD: ALL`). No `thennewtongs` account or second human admin is to be created on Oracle. The image's temporary `ubuntu` bootstrap login must lose sudo and SSH access after independent `brvin` login/sudo verification. Root SSH and password SSH remain disabled. The OCI tenancy owner is a separate cloud identity.
+**Oracle Linux identity is superseded by the Owner's latest instruction:** `brvin` (`/home/brvin`) is the only human Linux login and the only human passwordless sudo administrator (`NOPASSWD: ALL`). No `thenewtongs` account or second human admin is to be created on Oracle. The image's temporary `ubuntu` bootstrap login must lose sudo and SSH access after independent `brvin` login/sudo verification. Root SSH and password SSH remain disabled. The OCI tenancy owner is a separate cloud identity.
 
 The previous Google VM and its historical accounts/processes are preserved unchanged as rollback. No Oracle account, VCN, VM, transfer, credential migration or cutover has been performed. M0–M5 remains PARTIAL; migration does not satisfy outstanding product acceptance criteria.
 
