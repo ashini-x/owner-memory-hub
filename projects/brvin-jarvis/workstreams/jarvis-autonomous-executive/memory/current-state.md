@@ -483,14 +483,14 @@ Target:
 - OCI `VM.Standard.A1.Flex`; 2 OCPUs / 12 GB RAM; Ubuntu 24.04 LTS standard/full ARM64; default 50 GB boot volume; tenancy home region.
 - Only one human Linux login on Oracle: `brvin`, home `/home/brvin`.
 - Only human sudo administrator: `brvin`, non-zero UID, unrestricted passwordless sudo (`NOPASSWD: ALL`).
-- No `thennewtongs` or second Owner/service/admin Linux account on Oracle.
+- No `thenewtongs` or second Owner/service/admin Linux account on Oracle.
 - Initial Ubuntu image bootstrap user is disabled for sudo/SSH after independent `brvin` login and sudo verification.
 - Root SSH and password SSH disabled; key-based SSH restricted to `brvin`.
 - OCI tenancy Owner is a cloud identity, not a Linux login.
 
 Oracle's current documented Always Free A1 allowance is 1,500 OCPU-hours and 9,000 GB-hours/month, equivalent to 2 OCPUs and 12 GB for an Always Free tenancy. Combined boot/block-volume allowance is 200 GB, with five volume backups; default boot volume is 50 GB. Always Free compute must be in the home region. A1 may be reclaimed under its 7-day low-utilization criteria; Free Tier has no SLA. Verify the live Console labels and usage before provisioning.
 
-**Old Google VM:** keep unchanged as rollback. Its historical Owner account `thennewtongs` and separate `brvin` arrangement remain only on the old machine during migration. Do not change its users, data, tmux or Codex processes while provisioning Oracle.
+**Old Google VM:** keep unchanged as rollback. Its historical Owner account `thenewtongs` and separate `brvin` arrangement remain only on the old machine during migration. Do not change its users, data, tmux or Codex processes while provisioning Oracle.
 
 **Next action:** OCI account/home-region/Always Free eligibility preflight. No network, instance, archive, transfer or cutover operation has occurred. Fresh read-only source-VM inventory is also required before packaging.
 
