@@ -169,3 +169,29 @@ The operational workflow, error classification, MCP client sequence, retry/stop 
 - memory/operating-architecture.md
 
 The workstream manifest includes these as active files so JARVIS can load them during task bootstrap. Read them before rebuilding or changing the existing integration.
+
+<!-- BRVIN-VM-NATIVE-MCP-CONTRACT-20261215 -->
+
+## Verified Python client boundary — 2026-12-15 18:01 UTC
+
+The VM's existing `GatewayMCPClient` is the stateful MCP client. The
+Cloudflare Worker forwards authentication, protocol and session headers;
+it does not define the Python wrapper's return types or local tool registry.
+
+The verified Python behavior is:
+
+- `initialize()` is synchronous.
+- `list_tools()` paginates `tools/list`, stores tool definitions in
+  `self._tools`, and returns a dictionary keyed by each tool's name.
+- `call_tool()` is synchronous, sends `tools/call`, and returns a dictionary.
+- Tool errors are raised by the existing client as
+  `OwnerMemoryWritebackError` with bounded credential-redacted details.
+- The existing Owner Memory `_extract_file()` parser handles the GitHub
+  MCP resource block and returns the file content and blob SHA.
+
+Do not treat `list_tools()` as a list or as an object containing a `tools`
+array. Keep the gateway's header-forwarding responsibility separate from
+the Python client's initialization, discovery, invocation and parsing.
+
+For the verified VM-side usage, retain the existing protected credential,
+gateway, client and parser. Do not recreate the PAT or redeploy the Worker.
