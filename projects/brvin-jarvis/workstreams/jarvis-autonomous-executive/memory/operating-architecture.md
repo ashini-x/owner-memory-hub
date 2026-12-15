@@ -230,3 +230,8 @@ Before a future writeback:
 The ChatGPT-connected GitHub integration and the VM's PAT/MCP gateway are separate credential paths. A write performed by ChatGPT must never be recorded as proof that the VM writer works. Conversely, the final PR #32 was initiated by the VM campaign and independently confirmed through GitHub; it is the acceptance evidence for this VM writeback.
 
 The Owner Memory Phases 2–5 integration campaign is not the same as the JARVIS application programme M0–M5. Record them separately. This writeback completion does not by itself close application M0–M5 or start M6.
+
+<!-- OWNER-MEMORY-ARCHITECTURE-PUBLICATION-UPDATE-20261215 -->
+### Publication status update — 2026-12-15
+
+The incident chronology and acceptance statements above were recorded while PR #32 was still a draft. Subsequent publication event: PR #32 was merged into `main` at 2026-12-15T15:21:56Z using merge commit `200ac9bc4bb3fc604b91e107b40388f499271abb`. The earlier statements describing PR #32 as awaiting Owner review describe the state at the time they were written and are superseded by this dated update. PR #34 is the follow-up documentation PR, retargeted to `main` after the merge of PR #32 and subject to its own final validation. This publication update concerns Owner Memory Phases 2–5, not JARVIS application milestones M0–M5.
