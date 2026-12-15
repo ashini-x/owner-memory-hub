@@ -1,6 +1,6 @@
 # JARVIS Autonomous Executive — Current State
 
-Last updated: 2026-12-15 (Asia/Kolkata)
+Last updated: 2026-12-16 (Asia/Kolkata)
 
 ## CURRENT AUTHORITATIVE OVERRIDE — Owner Memory GitHub automation accepted (2026-12-15)
 
@@ -551,3 +551,21 @@ Primary documents:
 - `docs/ORACLE_A1_MIGRATION_RUNBOOK.md`
 - `docs/ORACLE_A1_MIGRATION_CHATGPT_HANDOFF.md`
 - `docs/SESSION_UPDATE_2026-12-15_ORACLE_A1_MIGRATION.md`
+
+## AUTHORITATIVE OVERRIDE — PR #36 VM-native publication and one-command follow-up (2026-12-16)
+
+PR #36 completes a fresh VM-originated documentation read/write/PR/CI/merge/readback transaction. This supersedes older summaries that list only PRs #32 and #34 as VM publication evidence.
+
+- VM identity: brvin on cline-dev-vm; workspace /home/brvin/jarvis.
+- VM GitHub identity: ashini-x.
+- Tool discovery during PR #36: 154 tools (dynamic observation, not invariant).
+- PR #36: https://github.com/ashini-x/owner-memory-hub/pull/36.
+- Exact PR head: 19e5ebd12a84a84a855f6f7b7a511a6dedc41bb4.
+- Exact-head workflow: 49609760877, completed/success.
+- Merge time: 2026-12-15T18:13:30Z.
+- Merge commit and post-merge main SHA: 7e003845c3c2755617e69b7fb09a44a77813e3fa.
+- Gateway and playbook post-merge Git blob checks passed.
+
+The successful transaction reused the existing synchronous GatewayMCPClient, protected VM credential and resource-aware _extract_file parser. No Codex, new PAT, new gateway or replacement MCP client was used.
+
+The next objective is to implement and accept one persistent CLI runner, documented in docs/VM_ONE_COMMAND_GITHUB_ROUNDTRIP.md. Until its code is installed and one-command tested on the VM, do not describe the one-command runner as already available.
