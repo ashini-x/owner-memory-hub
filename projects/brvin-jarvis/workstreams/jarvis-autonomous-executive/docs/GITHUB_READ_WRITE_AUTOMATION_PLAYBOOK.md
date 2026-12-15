@@ -194,3 +194,39 @@ A new ChatGPT session must read this playbook and the active workstream document
 
 If the documents and live GitHub state disagree, prefer a fresh pinned-SHA read plus live PR/check state, preserve historical entries, and add a dated correction. Never silently rewrite an old incident into a different chronology.
 
+<!-- BRVIN-VM-NATIVE-MCP-CONTRACT-20261215 -->
+
+## Verified VM Python MCP client contract — 2026-12-15 18:01 UTC
+
+A fresh VM diagnostic confirmed the actual implementation in
+`core/owner_memory_writeback.py`:
+
+- `initialize()` is synchronous and returns `None`.
+- `list_tools()` is synchronous and returns a dictionary keyed by tool name.
+- The tool dictionary is stored in the same client's local `self._tools`
+  registry.
+- `call_tool(name, arguments)` is synchronous and returns the MCP result
+  dictionary.
+- The existing `call_tool()` raises `OwnerMemoryWritebackError` on
+  `isError=true`, preserving bounded and credential-redacted diagnostics.
+- The existing `_extract_file(result)` parser handles the GitHub MCP
+  resource response and returns `(content, blob_sha)`.
+- File replacement requires the current Git blob SHA; recompute the Git
+  blob hash over the exact UTF-8 bytes before and after the update.
+
+The correct client sequence remains:
+
+1. Construct `GatewayMCPClient` with `_safe_token_from_file()`.
+2. Call `initialize()`.
+3. Call `list_tools()` on that same instance.
+4. Validate the selected tool's live `inputSchema`.
+5. Call `call_tool()` synchronously.
+6. Use `_extract_file()` for repository file reads.
+7. Close the session best-effort.
+
+The December 15 VM inspection registered 154 tools. This is an observation,
+not a permanent expected tool count.
+
+Do not replace the existing MCP client or file parser with a separately
+implemented transport/decoder. A diagnostic parser must respect the
+dictionary return type of `list_tools()` and the MCP resource content block.
