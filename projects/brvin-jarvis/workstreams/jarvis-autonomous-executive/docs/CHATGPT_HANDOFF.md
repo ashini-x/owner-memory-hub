@@ -137,3 +137,21 @@ Codex CLI was recorded as 0.174.0. Campaign launcher: /home/brvin/bin/start-m0-m
 The canonical Linux username is thenewtongs (one consecutive n after "the"), home /home/thenewtongs. The exact FreeModel Worker hostname is freemodel-proxy.thenewtongs.workers.dev. Preserve this exact spelling in every command, file path, historical reference and URL. The latest repository-wide audit and fixes are recorded in SESSION_UPDATE_2026-12-08.md.
 
 The application branch and SHA above are local application state; the application source remote remains unverified and its historical origin pointed to a local bundle. Do not push it to a guessed remote. Do not copy application source into owner-memory-hub. Separate planned, implemented, locally tested, live-tested, deployed and accepted states. Preserve rollbacks and never invent evidence.
+
+
+## New accepted Oracle A1 migration target — 2026-12-15
+
+The Owner has accepted an Oracle Cloud Ampere A1 migration plan. For the **new Oracle VM only**, the sole human Linux login and sole human sudo administrator is `brvin` (`/home/brvin`, non-zero UID, `NOPASSWD: ALL`). Do not create `thennewtongs` or another human admin account on Oracle. The Ubuntu image's initial `ubuntu` account is a temporary bootstrap identity; disable its sudo and SSH access only after independently verifying a new `brvin` SSH session and passwordless sudo. Disable root SSH and password SSH. OCI Console tenancy identity is separate from the Linux account.
+
+Target: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB RAM, Ubuntu 24.04 standard/full ARM64, default 50 GB boot volume, home region, all resources visibly Always Free eligible. Strict ₹0/month gate remains. No paid upgrade, no extra paid resources. Existing Google VM is preserved unchanged as rollback.
+
+**For the next ChatGPT session, use the dedicated new handoff as the first migration-specific guide:**
+`docs/ORACLE_A1_MIGRATION_CHATGPT_HANDOFF.md`
+
+**Detailed operational procedure:**
+`docs/ORACLE_A1_MIGRATION_RUNBOOK.md`
+
+**Decision/evidence record:**
+`docs/SESSION_UPDATE_2026-12-15_ORACLE_A1_MIGRATION.md`
+
+Migration is not started: no OCI account eligibility, A1 capacity, VCN, VM, transfer or cutover has yet been verified/performed. Start with OCI account/home-region/Always Free preflight. The 2026-12-15 sole-`brvin` decision applies to Oracle only; do not retrofit the old Google VM.
