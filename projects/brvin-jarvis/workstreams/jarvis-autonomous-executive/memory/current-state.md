@@ -2,6 +2,22 @@
 
 Last updated: 2026-12-16 (Asia/Kolkata)
 
+## V2-01 read-only audit batch 1 — 2026-12-16
+
+Audit summary: docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md. Source report remains on VM at /var/tmp/brvin-v2-01-readonly-20261216T124014Z.txt.
+
+- brvin NOPASSWD sudo works; account is UID/GID 1004.
+- VM is Ubuntu 24.04.5, 2 vCPU, 953 MiB RAM, zram and 10 GiB swap. Root has 5.3 GiB free / 82% used.
+- Legacy sudo and SSH grants still exist. The sole-designated-admin end state is not achieved.
+- Active Codex processes remain under brvin and thenewtongs; brvin tmux brvin-m0-m5 exists. No JARVIS systemd unit found. Preserve all work.
+- /home/brvin/jarvis remains on campaign/m1-m5-20261207 at c6087e97ab3e9063750556f667f082f877181ebd with 3 modified source files and untracked Owner Memory integration files/tests. Its origin points to a local source-base.bundle, not a verified GitHub app remote.
+- The legacy /home/thenewtongs/brvin-tmp path was not testable in the brvin shell, but privileged inventory found files below it. Resolve path permissions; do not infer deletion.
+- SQLite databases/WAL/SHM files and two ~3.0 GB archives were inventoried only; no integrity/freshness check was run.
+- /etc/brvin/integrations.d is empty; credential files are present but no active Integration Manager is proven.
+- Application tests, provider catalogue/quota/multiplier/billing/no-auto-recharge preflight were not run.
+
+**Status:** V2-01 in progress. Audit batch 1 is evidence only, not implementation acceptance. Next perform read-only path/permissions and dirty-file/process mapping, then plan safe DB/backup checks and test/cost preflight. No destructive action.
+
 ## AUTHORITATIVE PROGRAMME V2 OVERRIDE — 2026-12-16
 
 The Owner has confirmed a broader final product direction: B.R.V.I.N. is to become a persistent, autonomous, general-purpose creation and problem-solving intelligence for feasible software, AI/data, infrastructure, integration, automation, research and technical objectives. It must discover and acquire missing capabilities, coordinate specialist work, execute persistently, independently verify outcomes and accumulate tested knowledge. “Build anything” is the north-star ambition, bounded by real access, compute, legal/safety and cost constraints; it is not a guarantee of unlimited compute or universal success.
