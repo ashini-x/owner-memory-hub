@@ -1,3 +1,19 @@
+# CURRENT PROGRAMME CHECKPOINT — V2 adopted 2026-12-16
+
+The Owner has approved the general-purpose creation and problem-solving product direction. Active execution is now governed by workstream docs/PROGRAMME_ROADMAP.md V2 phases V2-00–V2-14. The previous M0–M11 roadmap and acceptance matrix are retained as historical archives; their GitHub issue IDs #15–#26 must not be reused for V2.
+
+**Current phase:** V2-00 documentation/governance publication.  
+**Next phase:** V2-01 fresh read-only runtime/VM/source revalidation.  
+**No implementation status has been promoted by publishing this roadmap.**
+
+Owner Memory Hub Phases 2–5 read/write and publication are separately accepted; VM-native PR #36 round-trip is recorded verified. The one-command round-trip runner is still pending VM implementation and acceptance.
+
+The 2026-12-08 application closeout (branch campaign/m1-m5-20261207, commit c6087e97ab3e9063750556f667f082f877181ebd, 412 tests) is historical evidence only. Its recorded statuses were M0 complete, M1 locally complete, M2 qualified, M3 implemented with semantics alignment pending, M4 partial and M5 controlled lifecycle acceptance passed; live production cancellation was not claimed. V2-01 must refresh source identity, branch/HEAD, worktree, tests, databases, processes, VM access and cost state before any new implementation.
+
+**Per-step documentation rule:** after every meaningful action batch/result and before starting the next distinct task, update progress/current-state and docs/CHATGPT_HANDOFF.md with exact evidence, unresolved risks and one next action.
+
+---
+
 # B.R.V.I.N. JARVIS — Project Progress
 
 Last updated: 2026-12-15 (Asia/Kolkata)

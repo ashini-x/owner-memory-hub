@@ -43,7 +43,11 @@ Project ID: a1a0c13b-7e4a-4a5a-9e65-7b5f7d4c8a21
 
 - Project: projects/brvin-jarvis
 - Active workstream: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive
-- Canonical programme roadmap: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md
+- Canonical programme roadmap (V2): projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md
+- Product vision and architecture: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PRODUCT_VISION_AND_ARCHITECTURE_V2.md
+- Capability acquisition design: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CAPABILITY_ACQUISITION_ENGINE.md
+- V2 acceptance matrix: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/ACCEPTANCE_TEST_MATRIX.md
+- Superseded M0-M11 roadmap archive: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP_V1_SUPERSEDED_2026-12-16.md
 - Three-tier model routing: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/THREE_TIER_MODEL_ROUTING.md
 - Current ChatGPT handoff: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/CHATGPT_HANDOFF.md
 - Current operating architecture: projects/brvin-jarvis/workstreams/jarvis-autonomous-executive/docs/GITHUB_FIRST_GOOGLE_CLOUD_ARCHITECTURE.md

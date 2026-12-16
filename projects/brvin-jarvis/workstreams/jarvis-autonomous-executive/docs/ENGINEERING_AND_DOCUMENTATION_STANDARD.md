@@ -56,3 +56,9 @@ At each milestone completion, phase transition, major decision, failure/rollback
 - docs/CHATGPT_HANDOFF.md with exact repository commit/branch, verified state, evidence, unknowns and next executable action.
 
 Keep docs/CHATGPT_HANDOFF_TEMPLATE.md as the canonical template. Handoff updates must not leave stale claims or imply implementation from a plan alone.
+
+## Per-step ChatGPT handoff cadence — mandatory
+
+Treat the ChatGPT handoff as a live engineering checkpoint, not an end-of-milestone summary. At the start of each new phase, pin the exact documentation and application source commits and write the current objective/next action. After every meaningful implementation step or coherent action batch, update docs/CHATGPT_HANDOFF.md, memory/current-state.md and project/workstream progress before starting the next distinct step. Update accepted decisions when the Owner makes a durable decision and update the relevant design/acceptance document when behavior or criteria change. Update immediately after tests, failures, blockers, rollback, dependency discovery, benchmark, PR/merge/deployment, context compaction or any process/VM restart.
+
+A handoff update must state exact changed paths, branch/commit, commands/exit codes, test names/counts, evidence paths, status vocabulary, unresolved uncertainty, rollback and one next action. Do not document every trivial shell command separately; document every meaningful action/result boundary. Never imply that a plan or a model's claim is implementation evidence.

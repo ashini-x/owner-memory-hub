@@ -2,6 +2,25 @@
 
 Last updated: 2026-12-16 (Asia/Kolkata)
 
+## AUTHORITATIVE PROGRAMME V2 OVERRIDE — 2026-12-16
+
+The Owner has confirmed a broader final product direction: B.R.V.I.N. is to become a persistent, autonomous, general-purpose creation and problem-solving intelligence for feasible software, AI/data, infrastructure, integration, automation, research and technical objectives. It must discover and acquire missing capabilities, coordinate specialist work, execute persistently, independently verify outcomes and accumulate tested knowledge. “Build anything” is the north-star ambition, bounded by real access, compute, legal/safety and cost constraints; it is not a guarantee of unlimited compute or universal success.
+
+The active product programme is now V2-00 through V2-14 in docs/PROGRAMME_ROADMAP.md. This explicitly supersedes the former M0–M11 roadmap as the active execution sequence. The former roadmap and matrix are preserved in:
+- docs/PROGRAMME_ROADMAP_V1_SUPERSEDED_2026-12-16.md
+- docs/ACCEPTANCE_TEST_MATRIX_LEGACY_M0_M11_2026-12-16.md
+
+Do not reuse legacy M0–M11 issue IDs #15–#26 for V2 work. Old code/test evidence remains historical and must be refreshed before transfer to a V2 acceptance claim.
+
+**Owner Memory integration is a separate accepted workstream:** Phases 2–5 read/write integration/publication and VM-native PR #36 round-trip are recorded complete. The specified persistent one-command GitHub round-trip runner remains uninstalled/unaccepted. These facts do not complete the B.R.V.I.N. product or any new V2 phase.
+
+**Historical application baseline only:** the 2026-12-08 campaign reported branch campaign/m1-m5-20261207, commit c6087e97ab3e9063750556f667f082f877181ebd and 412 tests passing in 23.253 seconds. M0 was complete, M1 locally complete, M2 qualified, M3 implemented but semantics alignment pending, M4 partial, M5 controlled lifecycle acceptance passed while production live cancellation was not claimed. M6–M11 were not accepted at that checkpoint. Revalidate all current code, branch, source remote, tests and runtime facts in V2-01; do not claim the old test count is current.
+
+**Next implementation phase:** V2-01 — fresh read-only audit of the existing Google VM, source workspaces, exact repository identity, branches/HEADs, active processes, database/WAL/SHM integrity, backups, sudo/SSH state, model catalogue and cost protections. No destructive migration, cleanup, new Codex campaign, live inference or production service action before this baseline and preservation plan.
+
+**Handoff rule:** update docs/CHATGPT_HANDOFF.md after every meaningful implementation step/action batch and before moving to the next distinct step, as well as on any result, decision, failure, blocker, rollback, context compaction, restart, PR/merge or phase transition. Keep progress/current-state/roadmap/decisions and acceptance matrix synchronized. The handoff must always state exact current evidence and one next action.
+
+
 ## CURRENT AUTHORITATIVE OVERRIDE — Owner Memory GitHub automation accepted (2026-12-15)
 
 Owner Memory Phases 2–5 read/write integration and documentation publication are complete. This overrides older same-day snapshots below that said the VM reader/writer, token authorization or GitHub publication were still pending.

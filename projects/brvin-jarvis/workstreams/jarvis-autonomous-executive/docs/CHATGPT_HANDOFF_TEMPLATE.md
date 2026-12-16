@@ -70,3 +70,16 @@ For each item: observed failure, timestamp, exact log/backup path, rollback resu
 - [ ] Current roadmap and progress agree.
 - [ ] Handoff agrees with current-state and accepted decisions.
 - [ ] Next action is concrete and executable without asking the Owner to repeat known details.
+
+## V2 roadmap and per-step continuity
+- Active V2 phase and objective:
+- Current source-of-truth main SHA and application source SHA:
+- Last completed meaningful action batch:
+- Exact paths changed and resulting commit:
+- Commands/exit codes and tests/counts/evidence:
+- Implemented / tested / merged / deployed / independently verified / Owner accepted:
+- Current blocker, uncertainty, risk and rollback:
+- One next executable action:
+- Confirm roadmap V2 and acceptance matrix are current:
+- Confirm no stale status or unverified completion claim:
+- Confirm handoff was updated before the next distinct task.
