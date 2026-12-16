@@ -1,3 +1,20 @@
+## V2-01 read-only audit batch 1 — 2026-12-16
+
+Owner-supplied VM inventory report received (18:10 IST). Durable redacted report: workstream docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md.
+
+- VM resources and brvin NOPASSWD sudo verified at observation.
+- Legacy sudo/SSH grants remain.
+- Active Codex under brvin and thenewtongs; brvin tmux session remains. No JARVIS systemd unit found.
+- /home/brvin/jarvis has modified source files and untracked Owner Memory integration modules/tests. origin is a local source bundle, not verified application GitHub remote.
+- Legacy workspace path access discrepancy; privileged inventory still found data beneath it.
+- Database/WAL/SHM and backup metadata inventoried; no integrity test.
+- No source tests or provider/cost preflight executed.
+- V2-01 remains in progress. No destructive changes made.
+
+Next: read-only path/permission reconciliation, dirty-file/process mapping, inspect launch/service files; then safe DB/backup, tests and provider-cost plan. Keep the ChatGPT handoff updated after this batch and before the next distinct action.
+
+---
+
 # CURRENT PROGRAMME CHECKPOINT — V2-00 complete / V2-01 next — 2026-12-16
 
 V2-00 documentation/governance phase is complete:

@@ -93,3 +93,8 @@ The target design is a central VM-level Integration & Credential Registry for cu
 ## Superseded proposal — Oracle A1 (2026-12-15)
 
 An Oracle A1 migration proposal was temporarily recorded on 2026-12-15. The Owner subsequently and explicitly corrected the platform direction: remain entirely within Google Cloud on the existing cline-dev-vm. The Oracle proposal is not an active decision or execution plan. No OCI VM, VCN, transfer or cutover is authorized. The Oracle runbook, handoff and session update are retained as historical records with a superseded notice.
+
+
+## V2-01 live audit observation — 2026-12-16
+
+The first read-only audit batch is recorded in workstreams/jarvis-autonomous-executive/docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md. It found that the existing JARVIS worktree is dirty and still has untracked Owner Memory integration modules/tests; its Git origin is a local bundle rather than a verified GitHub source remote. Active Codex processes remain under brvin and thenewtongs, legacy sudo/SSH access persists, the old workspace has a path-visibility/permission discrepancy, and live SQLite WAL/SHM plus backups require careful integrity/recovery checks. No app tests, DB integrity checks or provider-cost preflight were run. Preserve all state; V2-01 remains in progress.

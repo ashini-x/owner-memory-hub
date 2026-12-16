@@ -23,6 +23,30 @@
 - V2-00 is complete as a documentation/governance phase. No application code, VM state, DB, production service, billing, or model inference changed.
 - **Next executable work:** V2-01 read-only VM/runtime/source revalidation, following issue #40. Do not start a new Codex campaign or modify/delete/migrate anything before the audit and preservation plan.
 
+## Latest V2-01 execution checkpoint — read-only audit batch 1 (2026-12-16, 18:10 IST)
+
+Owner supplied read-only report: \`/var/tmp/brvin-v2-01-readonly-20261216T124014Z.txt\`. Redacted durable summary: \`docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md\`. No secrets or personal GECOS/contact fields have been copied into GitHub.
+
+### Confirmed
+- VM: cline-dev-vm, Google Compute Engine, Ubuntu 24.04.5 LTS, x86-64, kernel 7.0.0-1018-gcp; transient hostname set, static hostname unset.
+- brvin UID/GID 1004 and home /home/brvin; sudo -n id -u returned 0; NOPASSWD: ALL is listed.
+- Resources: 2 vCPU, RAM 953 MiB (568 MiB available at observation), zram 572 MiB, 10 GiB swapfile, root disk 29 GiB with 5.3 GiB free (82% used).
+- Legacy sudo state remains: sudo group has ubuntu and thenewtongs; google-sudoers has ashinigogoiofficial and brvin. SSH AllowUsers remains thenewtongs, ashinigogoiofficial and brvin. Password/root SSH are disabled.
+- No JARVIS-specific systemd service was found in the running/loaded inventory.
+- Active Codex processes are still present under brvin and thenewtongs. brvin tmux session brvin-m0-m5 exists; no thenewtongs tmux server was found, but thenewtongs Codex processes remain alive. Do not kill/restart/duplicate.
+- /home/brvin/jarvis is on campaign/m1-m5-20261207 at c6087e97ab3e9063750556f667f082f877181ebd and has 3 modified source files plus untracked Owner Memory reader/writer modules and tests.
+- Its origin is /home/brvin/checkpoints/campaign-20261207/source-base.bundle for fetch/push, not a verified application GitHub remote.
+- The shell's directory test for /home/thenewtongs/brvin-tmp failed, but privileged inventory found data and databases beneath that path. Treat this as unresolved access/permissions, not deletion.
+- Live Codex SQLite databases and WAL/SHM files exist under both user homes. Two ~3.0 GB migration archives remain under /var/backups. Integrity/freshness was not tested.
+- /etc/brvin/integrations.d is empty. Protected FreeModel/GitHub credential file metadata exists, but this does not prove active auto-registration.
+- No application tests, DB integrity check or provider/cost preflight was performed.
+
+### V2-01 assessment
+AT-V2-01-01 through AT-V2-01-03 and AT-V2-01-06 are partial; AT-V2-01-04, 05 and 07 were not run; AT-V2-01-08 is partial. V2-01 remains in progress.
+
+### Immediate next action
+Continue read-only inspection: resolve path traversal/permissions for the legacy workspace; review the exact dirty/untracked files and process working directories without exposing cmdline/environment secrets; inspect launch/service configuration; plan safe SQLite integrity and backup checks; then verify test commands/source identity and provider cost/allowance. No source edit, branch reset, push, user cleanup, process termination, DB change, backup deletion, production launch or live inference until preservation and risk plan are agreed.
+
 ## 1. First actions in every new ChatGPT session
 
 1. Resolve the latest owner-memory-hub main commit SHA and pin it. Read all required files below from that exact SHA; do not mix versions.
