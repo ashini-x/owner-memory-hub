@@ -144,3 +144,19 @@ Every executed test record includes ID, date/time (Asia/Kolkata), environment, e
 - Post-merge reads confirmed the V2 roadmap, product vision, capability acquisition design, V2 acceptance matrix, handoff, current-state and progress are present on main.
 - No application source, VM, database, production service, billing setting or model inference was changed.
 - Next: V2-01, tracked by issue #40. This is a separate implementation revalidation phase, not a claim that the product is implemented.
+
+
+## V2-01 execution record — read-only audit batch 1 (2026-12-16)
+
+Source: Owner-supplied report \`/var/tmp/brvin-v2-01-readonly-20261216T124014Z.txt\`; redacted summary in docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md.
+
+- AT-V2-01-01: **PARTIAL** — live Ubuntu/Google VM, CPU/RAM/swap/disk, user, process, tmux and running-service metadata captured.
+- AT-V2-01-02: **PARTIAL** — \`/home/brvin/jarvis\` branch/HEAD/dirty state captured; its only origin is a local bundle path, not a verified app GitHub remote. Access to the legacy workspace is unresolved.
+- AT-V2-01-03: **PARTIAL** — active Codex processes exist under both brvin and thenewtongs; one brvin tmux session is present. Preserve all until task/checkpoint purposes are reconciled.
+- AT-V2-01-04: **NOT RUN** — only SQLite/WAL/SHM and archive metadata inventoried; no integrity test or backup reconciliation.
+- AT-V2-01-05: **NOT RUN** — no application tests executed.
+- AT-V2-01-06: **PARTIAL** — brvin NOPASSWD sudo verified; legacy sudo groups and SSH AllowUsers remain.
+- AT-V2-01-07: **NOT RUN** — no provider catalogue, account quota, multiplier, billing or no-auto-recharge check.
+- AT-V2-01-08: **PARTIAL** — major discrepancies and next inspections documented.
+
+This batch made no source, account, service, process, database, credential or backup changes. V2-01 remains in progress.
