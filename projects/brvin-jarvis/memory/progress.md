@@ -1,4 +1,20 @@
-# CURRENT PROGRAMME CHECKPOINT — V2 adopted 2026-12-16
+# CURRENT PROGRAMME CHECKPOINT — V2-00 complete / V2-01 next — 2026-12-16
+
+V2-00 documentation/governance phase is complete:
+- PR #39: https://github.com/ashini-x/owner-memory-hub/pull/39
+- Exact PR head: \`1a8095786e70c8aa3f30b0490bee4bc2ceac8aca\`
+- Exact-head validation run 49797142684 passed.
+- Merge commit on main: \`c32109611093b93bd5d4ec65e4b9064798c88408\`.
+- Post-merge validation run 49797234104 passed.
+- V2-01 issue: https://github.com/ashini-x/owner-memory-hub/issues/40.
+
+The active programme is docs/PROGRAMME_ROADMAP.md V2-00–V2-14. Legacy M0–M11 roadmap and matrix are archived; issues #15–#26 retain historical meaning. Owner Memory Hub Phases 2–5 and VM PR #36 remain separate from product phase completion.
+
+**Next:** V2-01 read-only live VM/runtime/source revalidation. No code or production changes before the baseline and preservation plan. The 2026-12-08 412-test result remains historical until rerun against an exact current source SHA.
+
+**Per-step rule:** update handoff/current-state/progress after every meaningful action batch/result and before starting the next distinct task. Record paths, branch/commit, commands, tests, evidence, risks and one next action.
+
+---
 
 The Owner has approved the general-purpose creation and problem-solving product direction. Active execution is now governed by workstream docs/PROGRAMME_ROADMAP.md V2 phases V2-00–V2-14. The previous M0–M11 roadmap and acceptance matrix are retained as historical archives; their GitHub issue IDs #15–#26 must not be reused for V2.
 
