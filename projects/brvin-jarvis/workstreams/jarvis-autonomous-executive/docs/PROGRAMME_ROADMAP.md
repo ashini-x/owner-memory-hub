@@ -184,7 +184,7 @@ Exit criteria:
 - Current-state and handoff identify V2-01 as the next implementation action without claiming code progress.
 
 ### V2-01 — Fresh runtime, VM and source-of-truth revalidation
-**Initial status:** Next. Read-only audit first; no migrations or cleanup in this phase without a separate, verified plan.
+**Status: In progress — read-only audit batch 1 received on 2026-12-16; core VM/process/worktree metadata captured, with critical source, permission, database, test and cost checks still open. See docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md and issue #40.
 
 Deliverables:
 - Pin the current owner-memory-hub main SHA and load the active allowlist.
@@ -499,7 +499,7 @@ Proposed, implemented, tested, merged, deployed, independently verified and Owne
 
 ## 14. Immediate next action
 
-After this roadmap PR is merged and its manifest validation passes, begin **V2-01: Fresh runtime, VM and source-of-truth revalidation**. Start with read-only inspection of the existing Google VM, application workspaces, source remotes, Git state, active Codex/tmux processes, databases, backups, sudo/SSH state, model catalogue and cost safeguards. Do not start a new Codex campaign, delete or migrate accounts, clean backups, alter billing, launch production services or dispatch uncertain live inference before the baseline and preservation plan are verified.
+Continue **V2-01: Fresh runtime, VM and source-of-truth revalidation**. Audit batch 1 is recorded; continue only with the read-only checks in docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md before any code or infrastructure change. Start with read-only inspection of the existing Google VM, application workspaces, source remotes, Git state, active Codex/tmux processes, databases, backups, sudo/SSH state, model catalogue and cost safeguards. Do not start a new Codex campaign, delete or migrate accounts, clean backups, alter billing, launch production services or dispatch uncertain live inference before the baseline and preservation plan are verified.
 
 
 ## 15. V2 GitHub execution tracking
