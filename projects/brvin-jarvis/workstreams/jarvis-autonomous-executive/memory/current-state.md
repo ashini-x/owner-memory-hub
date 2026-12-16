@@ -74,6 +74,18 @@ Session evidence: docs/SESSION_UPDATE_2026-12-15_GOOGLE_CLOUD_GITHUB_FIRST.md
 
 Historical baseline last updated: 2026-12-07 (Asia/Kolkata)
 
+## V2-00 documentation/governance closeout — 2026-12-16
+
+- PR #39 merged: https://github.com/ashini-x/owner-memory-hub/pull/39.
+- Exact PR head: \`1a8095786e70c8aa3f30b0490bee4bc2ceac8aca\`.
+- Exact-head validation run 49797142684 passed.
+- Merge commit: \`c32109611093b93bd5d4ec65e4b9064798c88408\`.
+- Post-merge validation run 49797234104 passed.
+- New V2 roadmap, product vision, capability acquisition specification, V2 acceptance matrix and synchronized handoff are verified on main.
+- V2-01 is tracked by https://github.com/ashini-x/owner-memory-hub/issues/40.
+- V2-00 is documentation/governance complete only. No application/runtime code, VM, DB, production service, billing or inference changed in this phase.
+- Next work is V2-01 read-only runtime/VM/source revalidation; preserve active sessions, old workspaces, databases/WAL/SHM and backups.
+
 ## Overall
 
 **M0 documentation baseline complete.** PR #27 is merged into `main` and both exact-head PR validation and post-merge `main` validation passed. This is not a claim that the JARVIS runtime or full product has been implemented.
