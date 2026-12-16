@@ -1,5 +1,7 @@
 ## V2-01 read-only audit batch 1 — 2026-12-16
 
+Published through PR #42, merged at `27501f1d360243c46b4cf7911b3891d879644800`; exact-head validation 49799490441 and post-merge validation 49799550881 passed.
+
 Owner-supplied VM inventory report received (18:10 IST). Durable redacted report: workstream docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md.
 
 - VM resources and brvin NOPASSWD sudo verified at observation.
