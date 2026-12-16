@@ -1,6 +1,16 @@
 # B.R.V.I.N. JARVIS — Project Memory
 
-Last reviewed: 2026-12-15 (Asia/Kolkata)
+Last reviewed: 2026-12-16 (Asia/Kolkata)
+
+## Product direction expansion — Owner-confirmed 2026-12-16
+
+B.R.V.I.N.'s final product ambition is now general-purpose autonomous creation and problem-solving, not only an executive DevOps/AI/systems operator. It should be able to research unfamiliar technologies; architect and build software, AI/data systems, infrastructure, automation, integrations and technical solutions; acquire missing skills/tools through a verified capability lifecycle; coordinate specialist models/agents; preserve durable task/project state; independently test its results; recover from failures; and reuse proven knowledge.
+
+The competitive distinction is not a claim to have a better foundation model than ChatGPT or Claude. Models are replaceable intelligence providers. B.R.V.I.N. owns the persistent executive control plane, execution environment, capability registry/acquisition engine, cross-project knowledge, task recovery and independent verification.
+
+“Build anything” is an ambition for feasible digital, technical and knowledge-work objectives under actual access, compute, legal/safety and budget constraints. It does not authorize unapproved spend, new paid infrastructure, unlimited resources, policy self-modification or guaranteed success.
+
+The active V2 roadmap and phase ordering are in workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md. The previous M0–M11 roadmap is historical and preserved separately. Begin implementation with V2-01 read-only runtime/VM/source revalidation. Update the ChatGPT handoff after each meaningful step/action batch before moving to the next distinct step.
 
 ## Product identity
 
