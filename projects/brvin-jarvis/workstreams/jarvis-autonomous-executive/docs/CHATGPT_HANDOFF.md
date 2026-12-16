@@ -12,6 +12,17 @@
 
 > **Product direction:** B.R.V.I.N. is intended to become a persistent, autonomous, general-purpose creation and problem-solving intelligence for feasible software, AI/data, infrastructure, integrations, automation, research and other digital/technical work. It must research unfamiliar technologies, acquire and validate missing capabilities, coordinate specialists, build, test, recover and independently verify results. The goal is not to compete with ChatGPT/Claude on raw foundation-model intelligence; it is to own a persistent, provider-independent execution, capability and knowledge system around replaceable models.
 
+## Latest verified checkpoint — V2-00 complete (2026-12-16)
+
+- PR #39: https://github.com/ashini-x/owner-memory-hub/pull/39 — merged.
+- Exact PR head: \`1a8095786e70c8aa3f30b0490bee4bc2ceac8aca\`.
+- Exact-head manifest workflow: run \`49797142684\`, job **Validate owner-memory manifests**, conclusion success.
+- Merge commit on main: \`c32109611093b93bd5d4ec65e4b9064798c88408\`.
+- Post-merge manifest workflow: run \`49797234104\`, same validation job, conclusion success.
+- V2-01 GitHub issue: https://github.com/ashini-x/owner-memory-hub/issues/40.
+- V2-00 is complete as a documentation/governance phase. No application code, VM state, DB, production service, billing, or model inference changed.
+- **Next executable work:** V2-01 read-only VM/runtime/source revalidation, following issue #40. Do not start a new Codex campaign or modify/delete/migrate anything before the audit and preservation plan.
+
 ## 1. First actions in every new ChatGPT session
 
 1. Resolve the latest owner-memory-hub main commit SHA and pin it. Read all required files below from that exact SHA; do not mix versions.
@@ -61,7 +72,7 @@ B.R.V.I.N. is not simply a ChatGPT/Claude clone, model router, chat UI, agent lo
 - The former M0–M11 roadmap is preserved as docs/PROGRAMME_ROADMAP_V1_SUPERSEDED_2026-12-16.md.
 - The former M0–M11 test matrix is preserved as docs/ACCEPTANCE_TEST_MATRIX_LEGACY_M0_M11_2026-12-16.md.
 - Do not reuse legacy M0–M11 issue IDs as V2 IDs. Existing issues #15–#26 retain historical meaning.
-- V2-00 is a documentation/governance publication phase. V2-01 is the next implementation phase: fresh read-only VM, workspace, source, process, database, test, access and cost revalidation.
+- V2-00 documentation/governance is complete (PR #39 merged; exact-head and post-merge manifest validation passed). V2-01 is the next implementation phase: fresh read-only VM, workspace, source, process, database, test, access and cost revalidation; tracked in issue #40.
 - Product V2 phases are separate from Owner Memory Hub Phases 2–5. Owner Memory integration completion does not mean the JARVIS product or V2 phases are complete.
 
 ## 4. Verified Owner Memory integration state
@@ -142,7 +153,7 @@ Re-check live state. Do not kill or duplicate active Codex tasks, remove old wor
 - The prior live probe window did not independently establish FreeModel no-auto-recharge/no-top-up guarantees; no purchase/top-up was sent. Cloudflare monthly cost also remains to be verified. Do not infer ₹0/month from free-tier labels.
 - Before live inference or billable provider changes, perform a read-only cost/allowance preflight. If cost or account protection is uncertain, do not send the live request.
 
-## 9. Immediate next phase — V2-01
+## 9. Immediate next phase — V2-01 (GitHub issue #40)
 
 After V2-00 documentation PR is merged and validated:
 
