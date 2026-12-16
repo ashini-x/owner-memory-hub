@@ -184,7 +184,7 @@ Exit criteria:
 - Current-state and handoff identify V2-01 as the next implementation action without claiming code progress.
 
 ### V2-01 — Fresh runtime, VM and source-of-truth revalidation
-**Status: In progress — read-only audit batch 1 received on 2026-12-16; core VM/process/worktree metadata captured, with critical source, permission, database, test and cost checks still open. See docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md and issue #40.
+**Status: In progress — audit batch 1 published by PR #42 (merge `27501f1d360243c46b4cf7911b3891d879644800`; exact-head validation run 49799490441 and post-merge run 49799550881 passed). Core VM/process/worktree metadata captured; critical source, permission, database, test and cost checks remain open. See docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md and issue #40.
 
 Deliverables:
 - Pin the current owner-memory-hub main SHA and load the active allowlist.

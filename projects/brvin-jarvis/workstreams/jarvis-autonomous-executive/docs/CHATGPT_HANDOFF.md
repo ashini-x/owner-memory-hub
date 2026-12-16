@@ -23,6 +23,16 @@
 - V2-00 is complete as a documentation/governance phase. No application code, VM state, DB, production service, billing, or model inference changed.
 - **Next executable work:** V2-01 read-only VM/runtime/source revalidation, following issue #40. Do not start a new Codex campaign or modify/delete/migrate anything before the audit and preservation plan.
 
+## Publication checkpoint — V2-01 audit batch 1 (2026-12-16)
+
+- Audit documentation PR #42: https://github.com/ashini-x/owner-memory-hub/pull/42
+- PR head: \`203b6f4a2a280610889fc18e09daddb224c4da51\`.
+- Exact-head manifest workflow run 49799490441 passed (job: Validate owner-memory manifests).
+- Merged to main at \`27501f1d360243c46b4cf7911b3891d879644800\`.
+- Post-merge main manifest workflow run 49799550881 passed.
+- Audit report: \`docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md\`.
+- V2-01 remains in progress. This merge publishes evidence only; it does not complete database integrity, source verification, application tests or provider-cost checks.
+
 ## Latest V2-01 execution checkpoint — read-only audit batch 1 (2026-12-16, 18:10 IST)
 
 Owner supplied read-only report: \`/var/tmp/brvin-v2-01-readonly-20261216T124014Z.txt\`. Redacted durable summary: \`docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md\`. No secrets or personal GECOS/contact fields have been copied into GitHub.
