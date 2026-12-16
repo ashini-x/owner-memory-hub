@@ -12,7 +12,7 @@ The V2 programme supersedes the former M0–M11 roadmap. Its archive is docs/PRO
 | Phase | Purpose | Status |
 |---|---|---|
 | V2-00 | Product charter and roadmap governance | **Complete** — [PR #39](https://github.com/ashini-x/owner-memory-hub/pull/39), merge \`c32109611093b93bd5d4ec65e4b9064798c88408\`, exact-head and post-merge validation passed |
-| V2-01 | Fresh VM/runtime/source revalidation | **In progress** — audit batch 1 recorded; dirty worktree, active Codex jobs, legacy access and DB/cost checks remain — [Issue #40](https://github.com/ashini-x/owner-memory-hub/issues/40) |
+| V2-01 | Fresh VM/runtime/source revalidation | **In progress** — audit batch 1 published via PR #42 (merge `27501f1d360243c46b4cf7911b3891d879644800`); dirty worktree, active Codex jobs, legacy access and DB/cost checks remain — [Issue #40](https://github.com/ashini-x/owner-memory-hub/issues/40) |
 | V2-02 | Executive orchestrator and durable objective contract | Planned; inspect existing modules first |
 | V2-03 | Model intelligence and provider independence | Historical partial evidence; revalidate |
 | V2-04 | VM execution and integration plane | Partial bootstrap; full acceptance pending |
