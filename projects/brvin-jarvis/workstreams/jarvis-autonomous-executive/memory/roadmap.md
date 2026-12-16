@@ -9,10 +9,10 @@ Acceptance tests: docs/ACCEPTANCE_TEST_MATRIX.md
 
 The V2 programme supersedes the former M0–M11 roadmap. Its archive is docs/PROGRAMME_ROADMAP_V1_SUPERSEDED_2026-12-16.md; legacy issue IDs #15–#26 remain historical and must not be reused.
 
-| Phase | Purpose | Initial status |
+| Phase | Purpose | Status |
 |---|---|---|
-| V2-00 | Product charter and roadmap governance | In progress until docs PR + exact-head validation |
-| V2-01 | Fresh VM/runtime/source revalidation | **Next** |
+| V2-00 | Product charter and roadmap governance | **Complete** — [PR #39](https://github.com/ashini-x/owner-memory-hub/pull/39), merge \`c32109611093b93bd5d4ec65e4b9064798c88408\`, exact-head and post-merge validation passed |
+| V2-01 | Fresh VM/runtime/source revalidation | **Next** — [Issue #40](https://github.com/ashini-x/owner-memory-hub/issues/40) |
 | V2-02 | Executive orchestrator and durable objective contract | Planned; inspect existing modules first |
 | V2-03 | Model intelligence and provider independence | Historical partial evidence; revalidate |
 | V2-04 | VM execution and integration plane | Partial bootstrap; full acceptance pending |
@@ -42,8 +42,8 @@ A persistent, autonomous intelligence that turns a high-level objective into a r
 - Google Cloud only; existing cline-dev-vm; no Oracle/OCI; strict ₹0/month incremental target.
 - Verify live source repo, branch/HEAD, VM identity/access, active sessions, DB/backups, provider allowance and cost in V2-01.
 
-## Mandatory next action
+## V2-01 immediate scope
 
-V2-01 begins with read-only revalidation. Preserve workspaces, active Codex/tmux sessions, databases, WAL/SHM and backups. Do not start a new campaign, clean users, migrate accounts, alter billing or dispatch uncertain live inference until the baseline and recovery plan are verified.
+Read-only revalidation of the VM, source workspaces, exact repository identities, active processes, databases/WAL/SHM, backups, sudo/SSH state, test baseline, provider allowance and cost safeguards. Preserve all active work. No code edits, cleanup, account migration, process termination, production deployment, billing change or uncertain inference until the baseline/preservation plan is verified.
 
-Update handoff/current-state/progress after every meaningful action batch and before the next distinct step. Record exact commit, commands, tests, evidence, unknowns and next action.
+Update the ChatGPT handoff after every meaningful action batch and before moving to the next distinct step. Record exact commit, commands, tests, evidence, unknowns and next action.

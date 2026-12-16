@@ -6,7 +6,7 @@
 **Documentation home:** ashini-x/owner-memory-hub / projects/brvin-jarvis  
 **Execution platform:** Existing Google Cloud Compute Engine VM cline-dev-vm  
 **Canonical product workspace:** Must be re-verified on the VM before implementation  
-**Status:** New product direction accepted; V2 implementation phases are planned, not complete.
+**Status:** V2-00 documentation/governance complete (PR #39 merged and exact-head plus post-merge validation passed); V2-01 is next. V2 implementation phases are not yet complete.
 
 > **Supersession notice:** This V2 roadmap supersedes the prior M0–M11 programme roadmap as the active product direction and execution sequence. The former document is preserved at docs/PROGRAMME_ROADMAP_V1_SUPERSEDED_2026-12-16.md. Its historical milestone IDs, GitHub issues #15–#26, implementation claims and evidence remain historical records; they are not silently relabelled as V2 phases. The current programme phases use IDs V2-00 through V2-14.
 
@@ -167,7 +167,7 @@ The scheduler must:
 All new V2 phases begin as planned/not accepted unless an exact implementation artifact and acceptance evidence is linked. Historical M0–M11 evidence is not automatically transferred to V2 phase completion.
 
 ### V2-00 — Product charter, roadmap and governance reset
-**Initial status:** In progress until this documentation change is merged and its exact-head validation passes.
+**Status: Complete — PR #39 merged to main at `c32109611093b93bd5d4ec65e4b9064798c88408`; exact-head validation passed on run `49797142684` and post-merge main validation passed on run `49797234104`.
 
 Deliverables:
 - Publish this V2 programme roadmap and the product vision/system architecture document.
@@ -500,3 +500,15 @@ Proposed, implemented, tested, merged, deployed, independently verified and Owne
 ## 14. Immediate next action
 
 After this roadmap PR is merged and its manifest validation passes, begin **V2-01: Fresh runtime, VM and source-of-truth revalidation**. Start with read-only inspection of the existing Google VM, application workspaces, source remotes, Git state, active Codex/tmux processes, databases, backups, sudo/SSH state, model catalogue and cost safeguards. Do not start a new Codex campaign, delete or migrate accounts, clean backups, alter billing, launch production services or dispatch uncertain live inference before the baseline and preservation plan are verified.
+
+
+## 15. V2 GitHub execution tracking
+
+Legacy issues #15–#26 retain their M0–M11 meaning and are not reused.
+
+| V2 phase | Tracking |
+|---|---|
+| V2-00 — Product charter and roadmap governance | Complete — [PR #39](https://github.com/ashini-x/owner-memory-hub/pull/39), merge commit \`c32109611093b93bd5d4ec65e4b9064798c88408\` |
+| V2-01 — Fresh runtime, VM and source-of-truth revalidation | [Issue #40](https://github.com/ashini-x/owner-memory-hub/issues/40) |
+
+Create additional V2 phase issues as their dependencies and implementation scope become actionable. The canonical roadmap remains the source for sequencing and exit criteria.
