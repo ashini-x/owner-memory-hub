@@ -12,7 +12,7 @@ The V2 programme supersedes the former M0–M11 roadmap. Its archive is docs/PRO
 | Phase | Purpose | Status |
 |---|---|---|
 | V2-00 | Product charter and roadmap governance | **Complete** — [PR #39](https://github.com/ashini-x/owner-memory-hub/pull/39), merge \`c32109611093b93bd5d4ec65e4b9064798c88408\`, exact-head and post-merge validation passed |
-| V2-01 | Fresh VM/runtime/source revalidation | **Next** — [Issue #40](https://github.com/ashini-x/owner-memory-hub/issues/40) |
+| V2-01 | Fresh VM/runtime/source revalidation | **In progress** — audit batch 1 recorded; dirty worktree, active Codex jobs, legacy access and DB/cost checks remain — [Issue #40](https://github.com/ashini-x/owner-memory-hub/issues/40) |
 | V2-02 | Executive orchestrator and durable objective contract | Planned; inspect existing modules first |
 | V2-03 | Model intelligence and provider independence | Historical partial evidence; revalidate |
 | V2-04 | VM execution and integration plane | Partial bootstrap; full acceptance pending |
@@ -47,3 +47,6 @@ A persistent, autonomous intelligence that turns a high-level objective into a r
 Read-only revalidation of the VM, source workspaces, exact repository identities, active processes, databases/WAL/SHM, backups, sudo/SSH state, test baseline, provider allowance and cost safeguards. Preserve all active work. No code edits, cleanup, account migration, process termination, production deployment, billing change or uncertain inference until the baseline/preservation plan is verified.
 
 Update the ChatGPT handoff after every meaningful action batch and before moving to the next distinct step. Record exact commit, commands, tests, evidence, unknowns and next action.
+
+
+Audit batch 1 summary: `docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md`. This was read-only; no code/VM/data changes, tests, DB integrity checks or provider cost preflight were performed.
