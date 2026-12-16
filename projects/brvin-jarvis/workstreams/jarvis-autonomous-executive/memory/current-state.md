@@ -4,6 +4,8 @@ Last updated: 2026-12-16 (Asia/Kolkata)
 
 ## V2-01 read-only audit batch 1 — 2026-12-16
 
+Publication: PR #42 merged as `27501f1d360243c46b4cf7911b3891d879644800`; exact-head manifest run 49799490441 and post-merge run 49799550881 passed. This is documentation evidence only.
+
 Audit summary: docs/V2_01_READONLY_AUDIT_BATCH_1_2026-12-16.md. Source report remains on VM at /var/tmp/brvin-v2-01-readonly-20261216T124014Z.txt.
 
 - brvin NOPASSWD sudo works; account is UID/GID 1004.
