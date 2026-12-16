@@ -86,3 +86,13 @@ This dated decision supersedes decisions 20–25 only for the new Oracle VM; tho
 44. No new paid infrastructure, new VM, paid GitHub feature, paid storage or additional paid inference is authorized by this architecture. Verify actual cost/eligibility; do not claim ₹0/month without evidence.
 
 The earlier decisions 31–36 describing Oracle A1 are superseded for active execution by decision 37. They remain historical decision records only. The current Google Cloud runbook is docs/GOOGLE_CLOUD_VM_MINIMAL_MIGRATION_RUNBOOK.md.
+
+
+## General-purpose creation intelligence direction — Owner-confirmed 2026-12-16
+
+45. B.R.V.I.N.'s intended final product is a persistent, autonomous, general-purpose creation and problem-solving intelligence for feasible software, AI/data, infrastructure, integrations, automation, research and other digital/technical/knowledge-work objectives. The product is not limited to the original three engineering competencies.
+46. B.R.V.I.N. must be an independent executive control and execution system around replaceable model providers. Its product identity, objective state, task lifecycle, project memory, tool registry, capabilities, recovery and verification must not depend on one model vendor or one chat session.
+47. B.R.V.I.N. must detect capability gaps and be able to research, design, build/configure, test, version, register, reuse and retire capabilities through a controlled acquisition lifecycle. Untrusted content cannot grant authority, change policy, bypass cost controls or access secrets.
+48. The Owner's intended operating relationship is outcome-oriented: B.R.V.I.N. plans and executes routine authorized work without command-by-command approval. Audit, backup, rollback, idempotency, reconciliation, secret isolation and emergency STOP are internal controls. This decision does not authorize new spending, new paid infrastructure, external permissions not already granted, or out-of-scope destructive/production side effects.
+49. The active execution roadmap is V2-00 through V2-14 in workstreams/jarvis-autonomous-executive/docs/PROGRAMME_ROADMAP.md. It supersedes the previous M0–M11 roadmap as the current sequence; old milestone IDs and issues remain historical evidence only.
+50. The ChatGPT handoff must be updated after every meaningful implementation step/action batch and before moving to the next distinct step, and immediately after tests, decisions, failures, blockers, rollbacks, context compaction, restart, PR/merge/deployment or phase transition. Update progress/current-state and relevant decision/design/acceptance documents consistently. Handoffs must record exact evidence and one next action.
